@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kids Quiz House</title>
+<meta name="description" content="A read-aloud learning quiz that mixes cartoon trivia with spelling and maths, and earns stars to build a dream house.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quiz House">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#bfe6ff">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a child's game, bright and warm, never noisy
+   IDEA a toy-box quiz card that earns stickers for a dolls' house
+   PICTURE the big question card (play) and the house (my house)
+   COLOUR sky ground, white card, berry pink lead, sunshine yellow stars, mint for right, coral for try-again
+   TYPE Fredoka display + Nunito text
+   LAYOUT one screen: top bar (stars, levels), the card, bottom tabs; phone stacks the same */
+:root{color-scheme:light;--sky:#bfe6ff;--sky2:#9fd6fb;--card:#ffffff;--ink:#1d2340;--ink2:#5a6185;--berry:#e0457b;--berry2:#c12f64;--sun:#ffc531;--mint:#2bb673;--mintw:#e3f7ec;--coral:#ff7a59;--coralw:#ffeee8;--line:#dfe6f3;--show:#7b5cff;--spell:#ff8a1f;--math:#1fa6e0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 20% 0%,var(--sky2),var(--sky) 60%);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;color:inherit}
+.app{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px max(4vw,16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font:700 24px Fredoka,Nunito,sans-serif;letter-spacing:-.01em;margin-right:auto;color:#1d2340}
+.stars{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px 6px 8px;font:700 20px Fredoka,sans-serif;box-shadow:0 2px 0 rgba(29,35,64,.12)}
+.star{width:26px;height:26px}
+.lv{display:flex;gap:6px}
+.lv span{background:var(--card);border-radius:999px;padding:5px 10px;font:600 13px Fredoka,sans-serif;box-shadow:0 2px 0 rgba(29,35,64,.12)}
+.lv i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+main{flex:1}
+.card{background:var(--card);border-radius:28px;padding:22px clamp(16px,4vw,30px) 24px;box-shadow:0 6px 0 rgba(29,35,64,.14),0 18px 40px rgba(29,35,64,.12);position:relative;overflow:hidden}
+.badge{display:inline-flex;align-items:center;gap:8px;color:#fff;border-radius:999px;padding:6px 14px;font:600 15px Fredoka,sans-serif}
+.qrow{display:flex;align-items:flex-start;gap:12px;margin:14px 0 6px}
+.q{font:600 clamp(24px,5.2vw,34px)/1.2 Fredoka,sans-serif;flex:1}
+.say{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:#eef2ff;display:grid;place-items:center}
+.say svg{width:26px;height:26px}
+.clue{font-size:72px;line-height:1;text-align:center;margin:6px 0 2px}
+.sentence{text-align:center;color:var(--ink2);margin:0 0 8px}
+.think{height:10px;border-radius:5px;background:#eef1f8;overflow:hidden;margin:10px 0 16px}
+.think b{display:block;height:100%;width:0;background:var(--sun);border-radius:5px}
+.thinklbl{font:600 14px Fredoka,sans-serif;color:var(--ink2);margin-top:-10px;margin-bottom:10px;min-height:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+.opt{border:3px solid var(--line);background:#fff;border-radius:20px;padding:16px 14px;font:600 21px Fredoka,sans-serif;min-height:66px;text-align:left;transition:transform .08s}
+.opt:active{transform:scale(.97)}
+.opt:disabled{cursor:default}
+.locked .opt,.locked .tile,.locked .key{opacity:.45}
+.opt.wrong{border-color:var(--coral);background:var(--coralw);opacity:.55;text-decoration:line-through}
+.opt.right{border-color:var(--mint);background:var(--mintw)}
+.slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.slot{width:52px;height:60px;border-radius:14px;border:3px dashed var(--line);display:grid;place-items:center;font:700 30px Fredoka,sans-serif;background:#fff}
+.slot.filled{border-style:solid;border-color:var(--spell)}
+.slot.ok{border-color:var(--mint);background:var(--mintw)}
+.slot.bad{border-color:var(--coral);background:var(--coralw)}
+.tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.tile{width:56px;height:60px;border:0;border-radius:14px;background:var(--spell);color:#fff;font:700 30px Fredoka,sans-serif;box-shadow:0 4px 0 #c96200}
+.tile.used{visibility:hidden}
+.answer{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:12px}
+.answer output{min-width:120px;height:66px;border:3px solid var(--math);border-radius:18px;display:grid;place-items:center;font:700 38px Fredoka,sans-serif}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:0 auto}
+.key{height:56px;border:0;border-radius:14px;background:#e6f4fc;font:700 26px Fredoka,sans-serif;box-shadow:0 3px 0 #b9dcef}
+.key.wide{grid-column:span 2}
+.go{display:block;margin:16px auto 0;border:0;border-radius:999px;background:var(--berry);color:#fff;font:700 22px Fredoka,sans-serif;padding:14px 34px;box-shadow:0 5px 0 var(--berry2)}
+.go:disabled{opacity:.4}
+.explain{margin-top:16px;border-radius:20px;background:var(--coralw);padding:14px 16px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.explain .owl{font-size:36px;line-height:1}
+.explain h3{margin:0 0 4px;font:600 19px Fredoka,sans-serif}
+.explain p{margin:0}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--math)}
+.dots i.b{background:var(--berry)}
+.dots i.x{background:#d9dce6}
+.yay{margin-top:16px;border-radius:20px;background:var(--mintw);padding:14px 16px;font:600 22px Fredoka,sans-serif;color:#137a48;text-align:center}
+.slow{position:absolute;inset:0;background:rgba(255,255,255,.96);display:grid;place-items:center;text-align:center;padding:24px;z-index:3}
+.slow .big{font:700 90px Fredoka,sans-serif;color:var(--berry)}
+.slow h2{font:700 28px Fredoka,sans-serif;margin:6px 0}
+.start{text-align:center;padding:26px 10px}
+.start h1{font:700 clamp(30px,7vw,46px)/1.1 Fredoka,sans-serif;margin:8px 0}
+.start p{color:var(--ink2);max-width:30em;margin:0 auto}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.tabs button{border:0;border-radius:18px;background:rgba(255,255,255,.7);padding:10px 6px;font:600 16px Fredoka,sans-serif}
+.tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 3px 0 rgba(29,35,64,.14);color:var(--berry2)}
+.house svg{display:block;width:100%;height:auto}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:14px}
+.item{border:3px solid var(--line);border-radius:18px;background:#fff;padding:10px 6px;text-align:center}
+.item .e{font-size:36px;line-height:1.1}
+.item .n{font:600 14px Fredoka,sans-serif}
+.item .p{font:700 15px Fredoka,sans-serif;color:#b07d00}
+.item.own{border-color:var(--mint);background:var(--mintw)}
+.item:disabled{opacity:.45}
+.sw{display:inline-block;width:18px;height:18px;border-radius:6px;vertical-align:-3px;border:2px solid rgba(0,0,0,.15)}
+h2.sec{font:700 22px Fredoka,sans-serif;margin:18px 0 4px}
+.muted{color:var(--ink2);font-size:15px}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.form input,.form select,.form textarea{font:16px Nunito,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+.btn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-weight:800}
+.btn.primary{background:var(--berry);border-color:var(--berry);color:#fff}
+.list{display:grid;gap:8px;margin-top:8px}
+.list div{display:flex;gap:10px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.note{font-size:14px;color:var(--ink2);margin-top:12px}
+.pop{position:absolute;right:24px;top:18px;font:700 26px Fredoka,sans-serif;color:#b07d00;animation:pop 1s ease-out forwards;pointer-events:none}
+@keyframes pop{from{transform:translateY(10px);opacity:0}30%{opacity:1}to{transform:translateY(-30px);opacity:0}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .25s 2}
+@media (prefers-reduced-motion:reduce){.pop,.shake{animation:none}}
+html{padding-top:env(safe-area-inset-top,0px)}
+.pipbtn{flex:none;height:52px;border:0;border-radius:999px;background:#fff4d1;display:flex;align-items:center;gap:6px;padding:0 14px 0 8px;font:600 17px Fredoka,sans-serif;box-shadow:0 3px 0 #f0d58a}
+.pipbtn span{font-size:30px;line-height:1}
+.pip{position:fixed;inset:0;margin:0 auto;max-width:760px;background:#fffdf6;z-index:20;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.piphead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.piphead .o{font-size:40px;line-height:1}
+.piphead h3{margin:0;font:700 22px Fredoka,sans-serif;flex:1}
+.piphead button{width:44px;height:44px;border-radius:50%;border:0;background:#f1ecdf;font:700 22px Fredoka,sans-serif}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;font-size:18px;line-height:1.35}
+.msg.owl{align-self:flex-start;background:#fff1c2;border-bottom-left-radius:6px}
+.msg.kid{align-self:flex-end;background:#e6f4fc;border-bottom-right-radius:6px}
+.msg.wait{color:var(--ink2);font-style:italic}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:2px solid #f0d58a;background:#fff;border-radius:999px;padding:8px 14px;font:600 15px Fredoka,sans-serif}
+.ask{display:flex;gap:8px;align-items:center}
+.ask input{flex:1;font:17px Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:16px}
+.mic{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--berry);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--berry2)}
+.mic svg{width:30px;height:30px}
+.mic.on{background:var(--mint);box-shadow:0 4px 0 #1b8a55;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.send{flex:none;height:52px;border:0;border-radius:16px;background:var(--berry);color:#fff;font:700 17px Fredoka,sans-serif;padding:0 16px}
+.heard{min-height:22px;color:var(--ink2);font-size:15px;margin:0 0 6px}
+</style><style>
+.player{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:999px;padding:5px 14px 5px 5px;font:600 16px Fredoka,sans-serif;box-shadow:0 2px 0 rgba(29,35,64,.12)}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 17px Fredoka,sans-serif;flex:none}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.who button{border:3px solid var(--line);background:#fff;border-radius:22px;padding:16px 10px;display:grid;justify-items:center;gap:6px;font:600 19px Fredoka,sans-serif}
+.who button .av{width:64px;height:64px;font-size:32px}
+.who button small{font:600 14px Nunito,sans-serif;color:var(--ink2)}
+.who .add{border-style:dashed;color:var(--berry2)}
+.ages{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.ages button{width:56px;height:56px;border-radius:16px;border:3px solid var(--line);background:#fff;font:700 24px Fredoka,sans-serif}
+.ages button[aria-pressed=true]{border-color:var(--berry);background:#ffe3ee;color:var(--berry2)}
+.namein{font:600 24px Fredoka,sans-serif;padding:12px 16px;border:3px solid var(--line);border-radius:18px;width:100%;max-width:360px}
+.lbl{font:600 19px Fredoka,sans-serif;margin:18px 0 4px;display:block}
+.resume{margin:14px auto 0;max-width:30em;background:#fff4d1;border-radius:18px;padding:12px 16px;font-weight:700}
+.linkbtn{border:0;background:none;color:var(--ink2);text-decoration:underline;font-size:15px;margin-top:14px}
+.topicgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 12px}
+.topicgrid label{display:flex;align-items:center;gap:8px;font-weight:700}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lvgrid label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.lvgrid select{font:16px Nunito,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand">Kids Quiz House</div>
+    <button class="player" id="playerChip" hidden aria-label="Switch player"></button>
+    <div class="stars" id="starsBox" hidden aria-label="Stars"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc531" stroke="#e0a100" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="points">0</span></div>
+  </div>
+
+  <main>
+    <section id="v-play"><div class="card" id="card"></div></section>
+    <section id="v-house" hidden></section>
+    <section id="v-parent" hidden><div class="card" id="parent"></div></section>
+  </main>
+
+  <nav class="tabs" id="tabs" hidden>
+    <button id="t-play" aria-pressed="true">Play</button>
+    <button id="t-house" aria-pressed="false">My house</button>
+    <button id="t-parent" aria-pressed="false">Grown-ups</button>
+  </nav>
+</div>
+
+<script src="questions.js"></script>
+<script>
+{
+// ================================================================== helpers
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TOPICS = window.QUIZ_TOPICS || {}, BANK = window.QUIZ_BANK || {}, WORDS = window.QUIZ_WORDS || {}, TRICKY = window.QUIZ_TRICKY || {};
+const AV_COLOURS = ["#e0457b", "#7b5cff", "#1fa6e0", "#2bb673", "#ff8a1f", "#c77d1a"];
+const band = (age) => age <= 6 ? 0 : age <= 8 ? 1 : age <= 10 ? 2 : 3;
+const startLevel = (age) => band(age) * 3 + 1;
+const qRank = (q) => band(q.age) * 3 + (q.d || 1);
+const KIND_INFO = {math: {name: "Maths", colour: "#1fa6e0"}, spell: {name: "Spelling", colour: "#ff8a1f"}};
+const info = (k) => KIND_INFO[k] || TOPICS[k] || {name: k, colour: "#7b5cff"};
+
+// ================================================================== storage: players on this device
+const KEY = "kidsQuizHouse";
+let store = {players: [], lastId: null};
+let P = null;          // current player
+let S = null;          // current player's state (P.S)
+let saveTimer = null;
+
+function freshState(age) {
+  const L = startLevel(age), topics = {math: true, spell: true};
+  const levels = {math: L, spell: L};
+  for (const t of Object.keys(TOPICS)) { topics[t] = t === "shows" ? age <= 8 : true; levels[t] = L; }
+  return {points: 0, levels, run: {}, miss: {}, owned: [], wall: "#fff1b8", roof: "#e0457b", custom: [],
+    settings: {read: true, pip: true, topics}, stats: {asked: 0, first: 0}, recent: [], pipLog: [], session: null, turn: 0, triviaTurn: 0};
+}
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.players)) store = s; } catch (e) {}
+}
+function saveNow() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 300); }
+addEventListener("pagehide", saveNow);
+document.addEventListener("visibilitychange", () => { if (document.hidden) saveNow(); });
+
+// ================================================================== voice (the device's own)
+const synth = window.speechSynthesis || null;
+let voice = null;
+function pickVoice() {
+  if (!synth) return;
+  const vs = synth.getVoices();
+  voice = vs.find((v) => v.lang === "en-AU") || vs.find((v) => v.lang === "en-GB") || vs.find((v) => /^en/.test(v.lang)) || null;
+}
+if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
+function speak(text, rate = 0.92) {
+  if (!synth || !S || !S.settings.read) return Promise.reject();
+  return new Promise((res, rej) => {
+    try {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : "en-AU"; u.rate = rate; u.pitch = 1.05;
+      u.onend = () => res(); u.onerror = () => rej();
+      synth.speak(u);
+      setTimeout(res, 1500 + text.length * 110);
+    } catch (e) { rej(e); }
+  });
+}
+
+// ================================================================== question makers
+function enabledTrivia() {
+  return Object.keys(TOPICS).filter((t) => S.settings.topics[t] !== false && triviaPool(t).length);
+}
+function allQuestions(t) { return [...(BANK[t] || []), ...S.custom.filter((c) => c.topic === t)]; }
+function triviaPool(t) {
+  const L = S.levels[t] || startLevel(P.age), qs = allQuestions(t);
+  let pool = qs.filter((q) => { const r = qRank(q); return r >= L - 2 && r <= L; });
+  if (pool.length < 4) pool = qs.filter((q) => { const r = qRank(q); return r >= L - 5 && r <= L + 1; });
+  return pool.length >= 3 ? pool : [];
+}
+function nextKind() {
+  const kinds = [];
+  if (S.settings.topics.math !== false) kinds.push("math");
+  if (S.settings.topics.spell !== false) kinds.push("spell");
+  const triv = enabledTrivia();
+  if (triv.length) kinds.push("trivia");
+  if (!kinds.length) return "math";
+  const k = kinds[S.turn++ % kinds.length];
+  if (k !== "trivia") return k;
+  return triv[S.triviaTurn++ % triv.length];
+}
+
+function makeTrivia(t) {
+  const pool = triviaPool(t);
+  let fresh = pool.filter((x) => !S.recent.includes(x.q));
+  if (!fresh.length) { S.recent = S.recent.filter((q) => !pool.some((p) => p.q === q)); fresh = pool; }
+  const it = pick(fresh);
+  S.recent = [...S.recent.slice(-40), it.q];
+  return {kind: t, prompt: it.q, answer: it.a, options: shuffle([it.a, ...it.w.slice(0, 3)]), why: it.why || `The answer is ${it.a}.`, say: it.q};
+}
+
+function makeSpell() {
+  const lv = Math.min(6, Math.max(1, Math.ceil(S.levels.spell / 2)));
+  const list = (WORDS[lv] || WORDS[1]).filter((w) => !S.recent.includes(w[0]));
+  const [w, e, s] = pick(list.length ? list : WORDS[lv]);
+  S.recent = [...S.recent.slice(-40), w];
+  const extra = lv >= 3 ? 2 : lv === 2 ? 1 : 0;
+  const decoys = shuffle("aeioustrnlmcdp".split("").filter((c) => !w.toLowerCase().includes(c))).slice(0, extra);
+  return {kind: "spell", word: w, clue: e, sentence: s, tiles: shuffle([...w.split(""), ...decoys]), prompt: "Spell the word", say: `Spell ${w}. ${s} ${w}.`};
+}
+
+const seq = (from, steps, dir) => Array.from({length: steps}, (_, i) => from + (i + 1) * dir);
+const upTo = (from, steps, dir) => steps <= 1 ? "it's just the very next number!" : seq(from, steps - 1, dir).join(", ") + "… one more!";
+function makeMath() {
+  const L = S.levels.math;
+  const Q = (prompt, answer, why, hints, extra = {}) => ({kind: "math", prompt, answer, why, hints, say: extra.say || prompt.replace("×", "times").replace("÷", "divided by").replace("−", "take away").replace("= ?", ""), dots: extra.dots || null});
+  const add = (a, b) => a + b <= 20
+    ? Q(`${a} + ${b} = ?`, a + b, `Start at ${a} and count on ${b}: ${seq(a, b, 1).join(", ")}. So ${a} + ${b} = ${a + b}.`,
+        [`Start at the bigger number, ${Math.max(a, b)}, and count on ${Math.min(a, b)} with your fingers.`, `Count on from ${Math.max(a, b)}: ${upTo(Math.max(a, b), Math.min(a, b), 1)}`], {dots: {a, b}, say: `What is ${a} plus ${b}?`})
+    : Q(`${a} + ${b} = ?`, a + b, `Tens: ${a - a % 10} + ${b - b % 10} = ${a - a % 10 + b - b % 10}. Ones: ${a % 10} + ${b % 10} = ${a % 10 + b % 10}. Together: ${a + b}.`,
+        ["Add the tens first, then add the ones.", `Tens: ${a - a % 10} + ${b - b % 10}. Ones: ${a % 10} + ${b % 10}. Work out each part, then put them together.`], {say: `What is ${a} plus ${b}?`});
+  const sub = (a, b) => a <= 20
+    ? Q(`${a} − ${b} = ?`, a - b, `Start at ${a} and count back ${b}: ${seq(a, b, -1).join(", ")}. So ${a} − ${b} = ${a - b}.`,
+        [`Start at ${a} and count back ${b}.`, `Count back from ${a}: ${upTo(a, b, -1)}`], {dots: {a, take: b}, say: `What is ${a} take away ${b}?`})
+    : Q(`${a} − ${b} = ?`, a - b, `${a} take away ${b - b % 10} is ${a - (b - b % 10)}. Then take away ${b % 10} more: ${a - b}.`,
+        ["Take away the tens first, then the ones.", `First do ${a} − ${b - b % 10}, then take away ${b % 10} more.`], {say: `What is ${a} take away ${b}?`});
+  const times = (n, m) => Q(`${n} × ${m} = ?`, n * m, `${n} × ${m} means ${n} groups of ${m}. Count in ${m}s: ${seq(0, n, m).join(", ")}. So it's ${n * m}.`,
+        [`Count in ${m}s, ${n} times.`, `Count in ${m}s: ${n > 1 ? seq(0, n - 1, m).join(", ") + "… what comes next?" : "just one group!"}`], {say: `What is ${n} times ${m}?`});
+  const divide = (total, by) => Q(`${total} ÷ ${by} = ?`, total / by, `${total} ÷ ${by} asks how many ${by}s make ${total}. ${total / by} × ${by} = ${total}, so the answer is ${total / by}.`,
+        [`How many groups of ${by} make ${total}?`, `Count in ${by}s until you reach ${total}, and count how many jumps.`], {say: `What is ${total} divided by ${by}?`});
+  const r = Math.random();
+  if (L <= 1) return add(rnd(1, 5), rnd(1, 5));
+  if (L === 2) return r < .5 ? add(rnd(2, 6), rnd(1, 4)) : (() => { const a = rnd(4, 10); return sub(a, rnd(1, a - 1)); })();
+  if (L === 3) return r < .5 ? add(rnd(5, 12), rnd(3, 8)) : (() => { const a = rnd(10, 20); return sub(a, rnd(2, 9)); })();
+  if (L === 4) {
+    if (r < .5) { const a = rnd(2, 9), x = rnd(1, 9), t = a + x;
+      return Q(`${a} + ? = ${t}`, x, `Count up from ${a} to ${t}: ${seq(a, x, 1).join(", ")}. That's ${x} jumps.`, [`Start at ${a} and count up until you get to ${t}.`, `Hold up a finger for each number after ${a}. How many fingers when you reach ${t}?`], {say: `${a} plus what makes ${t}?`}); }
+    const x = rnd(3, 10); return Q(`Double ${x} = ?`, 2 * x, `Double means two lots of the same: ${x} + ${x} = ${2 * x}.`, [`Double ${x} means ${x} plus ${x}.`, `Start at ${x} and count on ${x} more.`], {dots: {a: x, b: x}, say: `What is double ${x}?`});
+  }
+  if (L === 5) {
+    if (r < .5) { const a = rnd(1, 5), b = rnd(1, 4); return Q(`${a * 10} + ${b * 10} = ?`, (a + b) * 10, `${a} tens and ${b} tens make ${a + b} tens, which is ${(a + b) * 10}.`, ["Think of tens as bundles of ten sticks. Count the bundles.", `${a} tens and ${b} tens. How many tens is that?`]); }
+    return times(rnd(1, 6), pick([2, 5, 10]));
+  }
+  if (L === 6) {
+    if (r < .5) { const who = pick(["Sam", "Mia", "Leo", "Zara", "Ava", "Noah"]), what = pick(["balloons", "apples", "stickers", "shells", "cupcakes"]);
+      const a = rnd(6, 15), b = rnd(3, 9);
+      if (Math.random() < .5) return Q(`${who} has ${a} ${what} and gets ${b} more. How many now?`, a + b, `Put them together: ${a} + ${b} = ${a + b}.`, ["Getting more means we add.", `Start at ${a} and count on ${b}.`]);
+      return Q(`${who} has ${a} ${what} and gives away ${Math.min(b, a - 1)}. How many are left?`, a - Math.min(b, a - 1), `Giving away means take away: ${a} − ${Math.min(b, a - 1)} = ${a - Math.min(b, a - 1)}.`, ["Giving away means we take away.", `Start at ${a} and count back ${Math.min(b, a - 1)}.`]); }
+    const fix = (v) => v - (v % 10) + Math.min(v % 10, 4); return add(fix(rnd(11, 45)), fix(rnd(11, 45)));
+  }
+  if (L === 7) {
+    if (r < .4) return add(rnd(15, 59), rnd(15, 39));
+    if (r < .7) { const a = rnd(40, 99), b = rnd(11, a - 10); return sub(a, b - (b % 10) + Math.min(b % 10, a % 10)); }
+    return times(rnd(2, 10), pick([3, 4]));
+  }
+  if (L === 8) return r < .6 ? times(rnd(2, 10), rnd(2, 10)) : (() => { const by = rnd(2, 10), n = rnd(2, 10); return divide(by * n, by); })();
+  if (L === 9) {
+    if (r < .6) return times(rnd(2, 12), rnd(2, 12));
+    const n = rnd(2, 12) * 4;
+    return Math.random() < .5
+      ? Q(`Half of ${n} = ?`, n / 2, `Half means two equal groups. ${n} ÷ 2 = ${n / 2}.`, ["Half means split into 2 equal groups.", `What number doubled makes ${n}?`], {say: `What is half of ${n}?`})
+      : Q(`A quarter of ${n} = ?`, n / 4, `A quarter means four equal groups. Half of ${n} is ${n / 2}, and half again is ${n / 4}.`, ["A quarter means split into 4 equal groups.", `Halve ${n}, then halve it again.`], {say: `What is a quarter of ${n}?`});
+  }
+  if (L === 10) {
+    if (r < .35) return add(rnd(120, 499), rnd(110, 399));
+    if (r < .6) { const a = rnd(300, 899), b = rnd(110, a - 100); return sub(a, b); }
+    const t = rnd(12, 49), m = rnd(3, 9);
+    return Q(`${t} × ${m} = ?`, t * m, `Split ${t} into ${t - t % 10} and ${t % 10}. ${t - t % 10} × ${m} = ${(t - t % 10) * m}, and ${t % 10} × ${m} = ${(t % 10) * m}. Together: ${t * m}.`,
+      ["Split the big number into tens and ones, and times each part.", `Work out ${t - t % 10} × ${m} and ${t % 10} × ${m}, then add them.`], {say: `What is ${t} times ${m}?`});
+  }
+  if (L === 11) {
+    if (r < .35) { const b = pick([3, 4, 5]), a = rnd(1, b - 1), n = b * rnd(2, 10);
+      return Q(`${a}/${b} of ${n} = ?`, a * n / b, `One ${b === 3 ? "third" : b === 4 ? "quarter" : "fifth"} of ${n} is ${n / b}. So ${a}/${b} is ${a} × ${n / b} = ${a * n / b}.`, [`First find one part: ${n} ÷ ${b}.`, `Then times that by ${a}.`], {say: `What is ${a} ${b === 3 ? "thirds" : b === 4 ? "quarters" : "fifths"} of ${n}?`}); }
+    if (r < .65) { const n = rnd(2, 30) * 10, p = pick([10, 50, 25]);
+      return Q(`${p}% of ${n} = ?`, n * p / 100, `${p}% means ${p} out of every 100. ${p === 10 ? `Divide ${n} by 10` : p === 50 ? `Half of ${n}` : `A quarter of ${n}`} = ${n * p / 100}.`,
+        [p === 10 ? "10% means divide by 10." : p === 50 ? "50% means half." : "25% means a quarter.", p === 25 ? `Halve ${n}, then halve again.` : `Work it out from ${n}.`], {say: `What is ${p} percent of ${n}?`}); }
+    const a = rnd(1, 9) + rnd(1, 9) / 10, b = rnd(1, 5) + rnd(1, 9) / 10, ans = Math.round((a + b) * 10) / 10;
+    return Q(`${a} + ${b} = ?`, ans, `Add the whole numbers (${Math.floor(a)} + ${Math.floor(b)}) and the tenths (${Math.round(a % 1 * 10)} + ${Math.round(b % 1 * 10)} tenths), then put them together: ${ans}.`,
+      ["Line up the decimal points. Add the tenths, then the whole numbers.", "If the tenths add up to 10 or more, that makes one more whole."], {say: `What is ${a} plus ${b}?`});
+  }
+  // 12
+  if (r < .35) { const a = rnd(2, 20), b = rnd(2, 9), c = rnd(2, 9);
+    return Q(`${a} + ${b} × ${c} = ?`, a + b * c, `Do the times first: ${b} × ${c} = ${b * c}. Then add ${a}: ${a + b * c}.`, ["Do the times part first, then the plus.", `Work out ${b} × ${c} first.`], {say: `What is ${a} plus ${b} times ${c}?`}); }
+  if (r < .6) { const n = rnd(4, 15); return Q(`${n}² = ?`, n * n, `${n} squared means ${n} × ${n} = ${n * n}.`, [`${n} squared means ${n} times ${n}.`, `Count in ${n}s, ${n} times.`], {say: `What is ${n} squared?`}); }
+  const by = rnd(3, 9), n = rnd(11, 25); return divide(by * n, by);
+}
+
+// ================================================================== play screen
+let cur = null, tries = 0, unlockAt = 0, unlockedAt = 0, quickWrong = 0, input = "", picked = [], lockId = 0;
+
+function renderTop() {
+  const on = !!P;
+  $("playerChip").hidden = $("starsBox").hidden = $("tabs").hidden = !on;
+  if (!on) return;
+  $("playerChip").innerHTML = `<span class="av" style="background:${P.colour}">${esc(P.name[0].toUpperCase())}</span>${esc(P.name)}`;
+  $("points").textContent = S.points;
+}
+
+function rememberSession() {
+  S.session = cur ? {cur, tries, at: Date.now()} : null; save();
+}
+
+function next() {
+  pipMsgs = []; pipAsks = 0; hintStep = 0;
+  tries = 0; input = ""; picked = [];
+  const k = nextKind();
+  cur = k === "math" ? makeMath() : k === "spell" ? makeSpell() : makeTrivia(k);
+  S.stats.asked++;
+  rememberSession();
+  drawQuestion();
+  lockThenRead();
+}
+function resume() {
+  cur = S.session.cur; tries = S.session.tries || 0;
+  pipMsgs = []; pipAsks = 0; hintStep = 0; input = ""; picked = [];
+  drawQuestion(); lockThenRead();
+}
+
+function homeScreen() {
+  tab("play");
+  const s = S.session;
+  $("card").innerHTML = `<div class="start">
+    <svg viewBox="0 0 220 120" width="220" height="120" aria-hidden="true">
+      <rect x="40" y="52" width="140" height="62" rx="8" fill="${S.wall}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+      <path d="M28 58 L110 10 L192 58 Z" fill="${S.roof}"/><rect x="98" y="80" width="24" height="34" rx="4" fill="#7b5cff"/>
+      <rect x="56" y="68" width="28" height="22" rx="4" fill="#bfe6ff"/><rect x="136" y="68" width="28" height="22" rx="4" fill="#bfe6ff"/>
+      <path d="M110 22l3.5 7.6 8.3.9-6.2 5.6 1.8 8.1L110 40l-7.4 4.2 1.8-8.1-6.2-5.6 8.3-.9z" fill="#ffc531"/></svg>
+    <h1>Hi ${esc(P.name)}!</h1>
+    <p>${S.stats.asked ? `You have ⭐ ${S.points} stars and ${S.owned.length} things in your house.` : "Listen to each question and think before you tap. Right answers win stars for your dream house!"}</p>
+    ${s && s.cur ? `<div class="resume">Welcome back! You were on a ${esc(info(s.cur.kind).name)} question.</div>` : ""}
+    <button class="go" id="begin">${s && s.cur ? "Carry on" : "Let's go!"}</button>
+    <button class="linkbtn" id="switchP">Not ${esc(P.name)}? Switch player</button></div>`;
+  $("begin").onclick = () => { $("begin").disabled = true; s && s.cur ? resume() : next(); };
+  $("switchP").onclick = whoScreen;
+  if (s && s.cur) speak(`Welcome back, ${P.name}!`).catch(() => {});
+}
+
+function drawQuestion(extra = "") {
+  const c = cur, K = info(c.kind);
+  const lvl = S.levels[c.kind === "spell" ? "spell" : c.kind] || 1;
+  let body = "";
+  if (c.options) body = `<div class="opts">${c.options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  if (c.kind === "spell") body = `${c.clue ? `<div class="clue" aria-hidden="true">${c.clue}</div>` : ""}<p class="sentence">${esc(c.sentence.replace(new RegExp("\\b" + c.word + "\\b", "i"), "____"))}</p>
+    <div class="slots">${c.word.split("").map((_, i) => `<div class="slot ${picked[i] != null ? "filled" : ""}" data-s="${i}">${picked[i] != null ? esc(c.tiles[picked[i]]) : ""}</div>`).join("")}</div>
+    <div class="tiles">${c.tiles.map((t, i) => `<button class="tile ${picked.includes(i) ? "used" : ""}" data-t="${i}">${esc(t)}</button>`).join("")}</div>
+    <button class="go" id="check" ${picked.length === c.word.length ? "" : "disabled"}>Check</button>`;
+  if (c.kind === "math") body = `<div class="answer"><output id="out">${esc(input || "?")}</output></div>
+    <div class="pad">${[1,2,3,4,5,6,7,8,9,0].map((n) => `<button class="key" data-k="${n}">${n}</button>`).join("")}<button class="key" data-k=".">.</button><button class="key" data-k="del">⌫</button><button class="key" data-k="clr" style="grid-column:span 3">Clear</button></div>
+    <button class="go" id="check" ${input ? "" : "disabled"}>Check</button>`;
+  $("card").innerHTML = `<span class="badge" style="background:${K.colour}">${esc(K.name)} · Level ${lvl}</span>
+    <div class="qrow"><div class="q">${esc(c.prompt)}</div>
+      ${S.settings.pip !== false ? `<button class="pipbtn" id="pipOpen" aria-label="Ask Pip for help"><span aria-hidden="true">🦉</span>Help</button>` : ""}
+      <button class="say" id="say" aria-label="Read it again"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#5a6185"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#5a6185" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+    <div class="think"><b id="bar"></b></div><div class="thinklbl" id="tl"></div>
+    <div id="body">${body}</div>${extra}`;
+  wire();
+  if (Date.now() < unlockAt) $("body").classList.add("locked");
+}
+
+function lockThenRead(text) {
+  const id = ++lockId;
+  const words = (text || cur.say).split(/\s+/).length;
+  const min = Math.max(2500, words * 330);
+  unlockAt = Date.now() + min;
+  $("body").classList.add("locked");
+  $("tl").textContent = "Listen and think…";
+  const bar = $("bar"); bar.style.transition = "none"; bar.style.width = "0";
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `width ${min}ms linear`; bar.style.width = "100%"; }));
+  const done = () => { if (id !== lockId) return; if (Date.now() >= unlockAt) unlock(); else setTimeout(done, unlockAt - Date.now()); };
+  speak(text || cur.say).then(done, () => setTimeout(done, min));
+}
+function unlock() { const b = $("body"); if (!b) return; b.classList.remove("locked"); $("tl").textContent = "Now choose your answer!"; unlockedAt = Date.now(); }
+const isLocked = () => Date.now() < unlockAt || $("body")?.classList.contains("locked");
+
+function wire() {
+  $("say").onclick = () => { speak(cur.say).catch(() => {}); };
+  if ($("pipOpen")) $("pipOpen").onclick = openPip;
+  document.querySelectorAll(".opt").forEach((b) => b.onclick = () => { if (isLocked() || b.classList.contains("wrong")) return; answer(cur.options[+b.dataset.i] === cur.answer, b); });
+  document.querySelectorAll(".tile").forEach((b) => b.onclick = () => { if (isLocked()) return; if (picked.length < cur.word.length) { picked.push(+b.dataset.t); redraw(); } });
+  document.querySelectorAll(".slot").forEach((s) => s.onclick = () => { if (isLocked()) return; const i = +s.dataset.s; if (picked[i] != null) { picked.splice(i, 1); redraw(); } });
+  document.querySelectorAll(".key").forEach((b) => b.onclick = () => { if (isLocked()) return; const k = b.dataset.k;
+    if (k === "." && input.includes(".")) return;
+    input = k === "del" ? input.slice(0, -1) : k === "clr" ? "" : (input + k).slice(0, 6); redraw(); });
+  const chk = $("check");
+  if (chk) chk.onclick = () => { if (isLocked()) return;
+    if (cur.kind === "spell") answer(picked.map((i) => cur.tiles[i]).join("").toLowerCase() === cur.word.toLowerCase(), chk);
+    else answer(Math.abs(parseFloat(input) - cur.answer) < 1e-9, chk); };
+}
+function redraw() { const keep = $("body").classList.contains("locked"); const extra = $("card").querySelector(".explain")?.outerHTML || ""; drawQuestion(extra);
+  if (!keep) { $("body").classList.remove("locked"); $("tl").textContent = "Now choose your answer!"; $("bar").style.width = "100%"; } }
+
+function levelKey() { return cur.kind; }
+function answer(ok, el) {
+  const fast = Date.now() - unlockedAt < 900;
+  tries++;
+  const k = levelKey();
+  S.run[k] = S.run[k] || 0; S.miss[k] = S.miss[k] || 0;
+  if (ok) {
+    quickWrong = 0;
+    let pts = 3;
+    if (tries === 1) {
+      S.stats.first++; S.run[k]++; S.miss[k] = 0;
+      pts = 10 + 2 * (S.levels[k] - 1) + (S.run[k] >= 3 ? 5 : 0);
+      if (hintStep >= 2) pts = Math.ceil(pts / 2);
+      if (S.run[k] >= 3 && S.levels[k] < 12) { S.levels[k]++; S.run[k] = 0; }
+    }
+    S.points += pts; S.session = null; save(); renderTop();
+    if (cur.options) el.classList.add("right");
+    if (k === "spell") document.querySelectorAll(".slot").forEach((s) => s.classList.add("ok"));
+    const msg = tries === 1 ? pick(["Brilliant!", "You got it!", "Super thinking!", "Yes! Well done!"]) : "Great, you worked it out!";
+    $("card").querySelector(".explain")?.remove();
+    $("card").insertAdjacentHTML("beforeend", `<div class="yay">${msg} +${pts} ⭐</div><div class="pop">+${pts}</div>`);
+    $("body").classList.add("locked"); unlockAt = Date.now() + 99999; lockId++;
+    speak(msg).catch(() => {});
+    setTimeout(() => { if (!$("v-play").hidden) next(); else cur = null; }, 1700);
+    return;
+  }
+  S.run[k] = 0;
+  if (tries === 1) { S.miss[k]++; const floor = Math.max(1, startLevel(P.age) - 3); if (S.miss[k] >= 2 && S.levels[k] > floor) { S.levels[k]--; S.miss[k] = 0; } }
+  if (fast && cur.options) quickWrong++;
+  rememberSession(); renderTop();
+  el.classList.add("shake");
+  if (cur.options) el.classList.add("wrong");
+  if (k === "spell") document.querySelectorAll(".slot").forEach((s, i) => s.classList.add(cur.tiles[picked[i]] === cur.word[i] ? "ok" : "bad"));
+  const why = k === "spell" ? `Let's sound it out: ${cur.word.split("").join(" · ")}. That spells ${cur.word}. ${TRICKY[cur.word] || ""}` : cur.why;
+  let dots = "";
+  if (k === "math" && cur.dots) {
+    const d = cur.dots;
+    dots = `<div class="dots" aria-hidden="true">${d.take != null ? Array.from({length: d.a}, (_, i) => `<i class="${i >= d.a - d.take ? "x" : ""}"></i>`).join("") : Array.from({length: d.a}, () => "<i></i>").join("") + Array.from({length: d.b}, () => '<i class="b"></i>').join("")}</div>`;
+  }
+  const box = `<div class="explain"><div class="owl" aria-hidden="true">🦉</div><div><h3>Not quite. Here's a tip:</h3><p>${esc(why)}</p>${dots}</div></div>`;
+  if (quickWrong >= 2) { quickWrong = 0; slowDown(why); return; }
+  setTimeout(() => {
+    if (k === "spell") picked = [];
+    if (k === "math") input = "";
+    if (!cur.options) drawQuestion(box); else { $("card").querySelector(".explain")?.remove(); $("card").insertAdjacentHTML("beforeend", box); }
+    lockThenRead(why + " Now try again.");
+  }, cur.options ? 300 : 900);
+}
+
+function slowDown(why) {
+  $("card").insertAdjacentHTML("beforeend", `<div class="slow"><div><div class="big" id="cd">5</div><h2>Detective time! 🔍</h2><p class="muted">Super-fast tapping doesn't win stars.<br>Listen to the whole question, then pick the answer you really think.</p></div></div>`);
+  speak("Detective time! Super fast tapping doesn't win stars. Listen to the whole question, then pick the answer you really think.").catch(() => {});
+  let n = 5;
+  const t = setInterval(() => { n--; if ($("cd")) $("cd").textContent = n; if (n <= 0) { clearInterval(t); $("card").querySelector(".slow")?.remove(); drawQuestion(`<div class="explain"><div class="owl">🦉</div><div><h3>Here's a tip:</h3><p>${esc(why)}</p></div></div>`); lockThenRead(cur.say); } }, 1000);
+}
+
+// ================================================================== Pip the helper owl (built-in hints)
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let pipMsgs = [], pipAsks = 0, hintStep = 0, rec = null, recOn = false;
+
+function explainTask() {
+  const c = cur;
+  if (c.options) return `Listen: ${c.prompt} Then look at the ${c.options.length} answers and pick the one you think is right.`;
+  if (c.kind === "spell") return "Read the sentence. Which word goes in the gap? Tap the orange letters in the right order to spell it.";
+  if (c.prompt.includes("?") && / \? = /.test(c.prompt)) return "The question mark is the missing number. What number makes the sum right?";
+  return "Work out the answer, then tap the numbers to type it and press Check.";
+}
+function hint(kind) {
+  const c = cur;
+  if (kind === "explain") return explainTask();
+  if (kind === "count" && c.kind === "math") { hintStep = Math.max(hintStep, 2); return c.hints[1]; }
+  if (kind === "sound" && c.kind === "spell") { hintStep = Math.max(hintStep, 2); return `It starts with the letter ${c.word[0].toUpperCase()}.`; }
+  hintStep++;
+  if (c.options) {
+    const left = c.options.filter((o, i) => o !== c.answer && !$("card").querySelector(`.opt[data-i="${i}"]`)?.classList.contains("wrong"));
+    if (hintStep === 1) return "Read the question again slowly and think. Which answer sounds right?";
+    if (left.length > 1) { const w = left[0]; $("card").querySelector(`.opt[data-i="${c.options.indexOf(w)}"]`)?.classList.add("wrong"); return `It's not ${w}. I crossed that one out for you!`; }
+    return "You're nearly there! Choose the one you think fits best.";
+  }
+  if (c.kind === "spell") {
+    if (hintStep === 1) { speak(c.word.split("").join(" ... "), 0.6).catch(() => {}); return `Say the word slowly and listen for each sound. It has ${c.word.length} letters.`; }
+    if (hintStep === 2) return `It starts with the letter ${c.word[0].toUpperCase()}.`;
+    return `The first two letters are ${c.word[0].toUpperCase()} and ${c.word[1].toUpperCase()}. What comes next?`;
+  }
+  return c.hints[Math.min(hintStep, 2) - 1];
+}
+function intent(text) {
+  const t = text.toLowerCase();
+  if (/slow|again|repeat|read/.test(t)) return "slow";
+  if (/count|finger/.test(t)) return "count";
+  if (/sound|letter|start|begin/.test(t)) return "sound";
+  if (/don.?t|understand|get it|what do i|how do i|confus|mean/.test(t)) return "explain";
+  if (/hint|help|clue|stuck|hard|tricky/.test(t)) return "hint";
+  return null;
+}
+function pipChips() {
+  const list = [["slow", "Read it slowly"], ["explain", "I don't get it"], ["hint", "Give me a hint"]];
+  if (cur.kind === "math") list.push(["count", "Help me work it out"]);
+  if (cur.kind === "spell") list.push(["sound", "First letter?"]);
+  return list;
+}
+function drawPip() {
+  const box = $("card").querySelector(".pip"); if (!box) return;
+  box.querySelector(".msgs").innerHTML = pipMsgs.map((m) => `<div class="msg ${m.who === "pip" ? "owl" : "kid"}">${esc(m.text)}</div>`).join("");
+  const ms = box.querySelector(".msgs"); ms.scrollTop = ms.scrollHeight;
+}
+function openPip() {
+  if (!pipMsgs.length) pipMsgs.push({who: "pip", text: `Hi ${P.name}! I'm Pip. What do you need help with?`});
+  $("card").insertAdjacentHTML("beforeend", `<div class="pip" role="dialog" aria-label="Pip the helper owl">
+    <div class="piphead"><span class="o" aria-hidden="true">🦉</span><h3>Ask Pip</h3><button id="pipClose" aria-label="Back to the question">✕</button></div>
+    <div class="msgs"></div>
+    <div class="chips">${pipChips().map(([v, l]) => `<button data-ask="${v}">${esc(l)}</button>`).join("")}</div>
+    <p class="heard" id="heard">${Rec ? "Tap the microphone and ask Pip, or tap a button." : ""}</p>
+    ${Rec ? `<div class="ask"><button type="button" class="mic" id="mic" aria-label="Talk to Pip"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0012 0M12 17v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>` : ""}
+  </div>`);
+  drawPip();
+  if (pipMsgs.length === 1) speak(pipMsgs[0].text).catch(() => {});
+  $("pipClose").onclick = closePip;
+  const LABELS = Object.fromEntries(pipChips());
+  $("card").querySelectorAll("[data-ask]").forEach((b) => b.onclick = () => askPip(b.dataset.ask, LABELS[b.dataset.ask]));
+  if ($("mic")) $("mic").onclick = toggleMic;
+}
+function closePip() { stopMic(); $("card").querySelector(".pip")?.remove(); }
+function askPip(kind, said) {
+  S.pipLog = [...(S.pipLog || []).slice(-29), {t: Date.now(), q: said}]; save();
+  pipMsgs.push({who: "kid", text: said});
+  let reply;
+  if (kind === "slow") { reply = "Okay, here it is slowly."; pipMsgs.push({who: "pip", text: reply}); drawPip(); speak(cur.say, 0.7).catch(() => {}); return; }
+  if (!kind) reply = "I can read the question slowly, explain it, or give you a hint. Which one would you like?";
+  else if (++pipAsks > 6) reply = "I think you're ready! Have a go, I believe in you.";
+  else reply = hint(kind);
+  pipMsgs.push({who: "pip", text: reply}); drawPip();
+  speak(reply).catch(() => {});
+}
+function stopMic() { try { rec?.stop(); } catch (e) {} recOn = false; $("mic")?.classList.remove("on"); }
+function toggleMic() {
+  if (recOn) { stopMic(); return; }
+  try { synth?.cancel(); } catch (e) {}
+  rec = new Rec(); rec.lang = "en-AU"; rec.interimResults = true; rec.maxAlternatives = 1;
+  rec.onstart = () => { recOn = true; $("mic")?.classList.add("on"); $("heard").textContent = "Pip is listening…"; };
+  rec.onresult = (e) => { const r = e.results[e.results.length - 1]; const text = r[0].transcript; $("heard").textContent = text;
+    if (r.isFinal) { stopMic(); $("heard").textContent = ""; askPip(intent(text), text.trim()); } };
+  rec.onerror = (e) => { stopMic(); $("heard").textContent = e.error === "not-allowed" ? "The microphone is turned off. Tap a button instead!" : "Pip couldn't hear you. Try again or tap a button."; };
+  rec.onend = () => { recOn = false; $("mic")?.classList.remove("on"); };
+  try { rec.start(); } catch (e) { $("heard").textContent = "Pip couldn't hear you. Tap a button instead!"; }
+}
+
+// ================================================================== players
+function whoScreen() {
+  P = null; S = null; cur = null; renderTop();
+  for (const t of ["play", "house", "parent"]) $("v-" + t).hidden = t !== "play";
+  const list = store.players.map((p) => `<button data-p="${esc(p.id)}"><span class="av" style="background:${p.colour}">${esc(p.name[0].toUpperCase())}</span>${esc(p.name)}<small>Age ${p.age} · ⭐ ${p.S.points}</small></button>`).join("");
+  $("card").innerHTML = `<div class="start" style="padding-bottom:10px"><h1>${store.players.length ? "Who's playing?" : "Welcome!"}</h1>
+    <p>${store.players.length ? "Tap your name to carry on." : "Let's make your player so the quiz knows who you are."}</p></div>
+    <div class="who">${list}<button class="add" id="addP"><span class="av" style="background:#dfe6f3;color:#5a6185">+</span>New player</button></div>`;
+  document.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => choose(b.dataset.p));
+  $("addP").onclick = newPlayerScreen;
+  if (!store.players.length) newPlayerScreen();
+}
+
+function newPlayerScreen() {
+  let age = null;
+  $("card").innerHTML = `<div class="start" style="text-align:left;padding:8px 4px">
+    <h1 style="text-align:left">New player</h1>
+    <label class="lbl" for="pName">What's your name?</label>
+    <input class="namein" id="pName" maxlength="16" autocomplete="off" placeholder="Your name">
+    <span class="lbl">How old are you?</span>
+    <div class="ages" role="group" aria-label="Age">${[4,5,6,7,8,9,10,11,12].map((a) => `<button type="button" data-age="${a}" aria-pressed="false">${a}</button>`).join("")}</div>
+    <p class="muted" id="pErr" style="min-height:22px"></p>
+    <button class="go" id="pGo" style="margin-left:0">Start playing</button>
+    ${store.players.length ? `<button class="linkbtn" id="pBack">Back</button>` : ""}</div>`;
+  document.querySelectorAll("[data-age]").forEach((b) => b.onclick = () => { age = +b.dataset.age; document.querySelectorAll("[data-age]").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
+  if ($("pBack")) $("pBack").onclick = whoScreen;
+  $("pGo").onclick = () => {
+    const name = $("pName").value.trim().replace(/\s+/g, " ");
+    if (!name) { $("pErr").textContent = "Type your name first."; return; }
+    if (!age) { $("pErr").textContent = "Tap how old you are."; return; }
+    const p = {id: "p" + Date.now().toString(36), name, age, colour: AV_COLOURS[store.players.length % AV_COLOURS.length], S: freshState(age)};
+    store.players.push(p); saveNow(); choose(p.id);
+  };
+}
+
+function choose(id) {
+  P = store.players.find((p) => p.id === id); if (!P) return whoScreen();
+  S = P.S;
+  // fill in anything older saves are missing
+  const f = freshState(P.age);
+  for (const k of Object.keys(f)) if (S[k] === undefined) S[k] = f[k];
+  S.settings = Object.assign(f.settings, S.settings); S.settings.topics = Object.assign(f.settings.topics, S.settings.topics || {});
+  S.levels = Object.assign(f.levels, S.levels);
+  store.lastId = id; save(); renderTop(); homeScreen();
+}
+
+// ================================================================== house
+const SHOP = [
+  {id:"sofa",n:"Sofa",e:"🛋️",p:40,x:150,y:330},{id:"lamp",n:"Lamp",e:"💡",p:20,x:90,y:312},{id:"tv",n:"TV",e:"📺",p:90,x:225,y:316},
+  {id:"plant",n:"Plant",e:"🪴",p:20,x:292,y:332},{id:"piano",n:"Piano",e:"🎹",p:150,x:402,y:345},{id:"cake",n:"Cake",e:"🎂",p:30,x:358,y:345},
+  {id:"bed",n:"Bed",e:"🛏️",p:60,x:120,y:212},{id:"teddy",n:"Teddy",e:"🧸",p:25,x:190,y:220},{id:"books",n:"Books",e:"📚",p:30,x:250,y:212},
+  {id:"unicorn",n:"Unicorn",e:"🦄",p:120,x:410,y:212},{id:"picture",n:"Picture",e:"🖼️",p:35,x:470,y:190},{id:"telescope",n:"Telescope",e:"🔭",p:180,x:370,y:212},
+  {id:"tree",n:"Tree",e:"🌳",p:40,x:610,y:300},{id:"flowers",n:"Flowers",e:"🌷",p:15,x:560,y:356},{id:"dog",n:"Puppy",e:"🐶",p:150,x:640,y:356},
+  {id:"cat",n:"Kitten",e:"🐱",p:150,x:30,y:356},{id:"butterfly",n:"Butterfly",e:"🦋",p:30,x:600,y:200},{id:"rainbow",n:"Rainbow",e:"🌈",p:250,x:560,y:80},
+  {id:"rocket",n:"Rocket",e:"🚀",p:400,x:640,y:150},
+];
+const PAINT = {wall:[["#ffd6e0","Pink"],["#fff1b8","Lemon"],["#d6f5e3","Mint"],["#dfe3ff","Lilac"]],roof:[["#e0457b","Berry"],["#7b5cff","Purple"],["#1fa6e0","Blue"],["#ff8a1f","Orange"]]};
+function drawHouse() {
+  const own = new Set(S.owned);
+  const items = SHOP.filter((i) => own.has(i.id)).map((i) => `<text x="${i.x}" y="${i.y}" font-size="${i.id === "rainbow" ? 70 : 40}" text-anchor="middle">${i.e}</text>`).join("");
+  const shop = SHOP.map((i) => { const has = own.has(i.id);
+    return `<button class="item ${has ? "own" : ""}" data-buy="${i.id}" ${!has && S.points < i.p ? "disabled" : ""}><div class="e">${i.e}</div><div class="n">${i.n}</div><div class="p">${has ? "In your house" : "⭐ " + i.p}</div></button>`; }).join("");
+  const paint = (part) => PAINT[part].map(([c, n]) => { const has = S[part] === c;
+    return `<button class="item ${has ? "own" : ""}" data-paint="${part}:${c}" ${!has && S.points < 25 ? "disabled" : ""}><div class="e"><span class="sw" style="background:${c};width:34px;height:34px"></span></div><div class="n">${n} ${part}</div><div class="p">${has ? "Painted" : "⭐ 25"}</div></button>`; }).join("");
+  $("v-house").innerHTML = `<div class="card house">
+    <svg viewBox="0 0 680 400" role="img" aria-label="${esc(P.name)}'s dream house">
+      <rect x="0" y="0" width="680" height="400" fill="#dff3ff"/><circle cx="70" cy="60" r="30" fill="#ffc531"/>
+      <rect x="0" y="360" width="680" height="40" fill="#8fd46b"/>
+      <polygon points="40,150 270,40 500,150" fill="${S.roof}"/>
+      <rect x="60" y="150" width="420" height="215" fill="${S.wall}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+      <line x1="60" y1="250" x2="480" y2="250" stroke="rgba(0,0,0,.15)" stroke-width="4"/>
+      <line x1="330" y1="150" x2="330" y2="365" stroke="rgba(0,0,0,.12)" stroke-width="4"/>
+      <rect x="432" y="300" width="40" height="65" rx="6" fill="#7b5cff"/><circle cx="464" cy="334" r="3" fill="#ffc531"/>
+      <text x="270" y="110" font-family="Fredoka" font-size="20" font-weight="600" fill="rgba(255,255,255,.9)" text-anchor="middle">${esc(P.name)}'s house</text>
+      ${items}
+    </svg>
+    ${S.owned.length ? "" : `<p class="muted" style="text-align:center;margin:8px 0 0">Your house is empty. Win stars and buy your first thing!</p>`}
+  </div>
+  <h2 class="sec">Shop</h2><p class="muted" style="margin:0">You have ⭐ ${S.points}. Tap something to buy it.</p>
+  <div class="shop">${shop}${paint("wall")}${paint("roof")}</div>`;
+  document.querySelectorAll("[data-buy]").forEach((b) => b.onclick = () => { const it = SHOP.find((i) => i.id === b.dataset.buy);
+    if (S.owned.includes(it.id) || S.points < it.p) return; S.points -= it.p; S.owned.push(it.id); save(); renderTop(); drawHouse(); speak(`You bought a ${it.n}!`).catch(() => {}); });
+  document.querySelectorAll("[data-paint]").forEach((b) => b.onclick = () => { const [part, c] = b.dataset.paint.split(":");
+    if (S[part] === c || S.points < 25) return; S.points -= 25; S[part] = c; save(); renderTop(); drawHouse(); });
+}
+
+// ================================================================== grown-ups
+let gate = null;
+function drawParent(open) {
+  if (!open) {
+    const a = rnd(6, 9), b = rnd(6, 9); gate = a * b;
+    $("parent").innerHTML = `<h2 class="sec" style="margin-top:0">For grown-ups</h2><p class="muted">Answer to open the settings: what is ${a} × ${b}?</p>
+      <form class="form" id="gateForm"><div class="row2"><input id="gateIn" inputmode="numeric" autocomplete="off" aria-label="Answer"><button class="btn primary">Open</button></div></form>`;
+    $("gateForm").onsubmit = (e) => { e.preventDefault(); if (+$("gateIn").value === gate) drawParent(true); else $("gateIn").value = ""; };
+    return;
+  }
+  const acc = S.stats.asked ? Math.round(100 * S.stats.first / S.stats.asked) : 0;
+  const keys = ["math", "spell", ...Object.keys(TOPICS)];
+  $("parent").innerHTML = `<h2 class="sec" style="margin-top:0">${esc(P.name)}'s progress</h2>
+    <p class="muted" style="margin:0">${S.stats.asked} questions, ${acc}% right first time · ⭐ ${S.points} stars · ${S.owned.length} things in the house</p>
+    <h2 class="sec">Age</h2>
+    <div class="row2"><select id="pAge" class="btn">${[4,5,6,7,8,9,10,11,12].map((a) => `<option ${P.age === a ? "selected" : ""}>${a}</option>`).join("")}</select>
+      <button class="btn" id="fitAge">Set all levels to match age</button></div>
+    <h2 class="sec">Topics</h2>
+    <div class="topicgrid">${keys.map((k) => `<label><input type="checkbox" data-topic="${k}" ${S.settings.topics[k] !== false ? "checked" : ""}> ${esc(info(k).name)}</label>`).join("")}</div>
+    <p class="note" style="margin-top:6px">Chemistry and history questions start at age 9 and 7. Levels go from 1 (age 5) to 12 (age 12) and move up or down as they play.</p>
+    <h2 class="sec">Levels</h2>
+    <div class="lvgrid">${keys.map((k) => `<label>${esc(info(k).name)}<select data-lv="${k}">${Array.from({length: 12}, (_, i) => `<option ${S.levels[k] === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label>`).join("")}</div>
+    <h2 class="sec">Settings</h2>
+    <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setRead" ${S.settings.read ? "checked" : ""}> Read questions aloud</label>
+    <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setPip" ${S.settings.pip !== false ? "checked" : ""}> Show the Help button (Pip the owl)</label>
+    <h2 class="sec">Add your own question</h2>
+    <form class="form" id="addQ">
+      <div class="row2"><label>Topic<select id="qTopic">${Object.keys(TOPICS).map((t) => `<option value="${t}">${esc(TOPICS[t].name)}</option>`).join("")}</select></label>
+        <label>Age<select id="qAge"><option value="5">5–6</option><option value="7">7–8</option><option value="9">9–10</option><option value="11">11–12</option></select></label></div>
+      <label>Question<input id="qQ" required></label>
+      <label>Right answer<input id="qA" required></label>
+      <div class="row2"><label>Wrong answer 1<input id="qW1" required></label><label>Wrong answer 2<input id="qW2" required></label></div>
+      <label>Wrong answer 3<input id="qW3" required></label>
+      <label>Tip if they get it wrong<input id="qWhy" placeholder="A short explanation"></label>
+      <div><button class="btn primary">Add question</button></div>
+    </form>
+    <div class="list">${S.custom.map((q, i) => `<div><span><b>${esc(info(q.topic).name)}:</b> ${esc(q.q)}</span><button class="btn" data-del="${i}">Remove</button></div>`).join("")}</div>
+    <h2 class="sec">What ${esc(P.name)} asked Pip</h2>
+    <div class="list">${(S.pipLog || []).length ? [...S.pipLog].reverse().slice(0, 12).map((l) => `<div><span>${esc(l.q)}</span><span class="muted" style="white-space:nowrap">${esc(new Date(l.t).toLocaleString("en-AU", {weekday: "short", hour: "numeric", minute: "2-digit"}))}</span></div>`).join("") : `<p class="muted">Nothing yet.</p>`}</div>
+    <h2 class="sec">Start over</h2>
+    <div class="row2"><button class="btn" id="reset">Reset ${esc(P.name)}'s stars, levels and house</button><button class="btn" id="removeP">Remove ${esc(P.name)} from this device</button></div>
+    <p class="note">Everything is saved on this device only. Pip gives step-by-step hints and never the answer; using two or more hints halves the stars for that question.</p>`;
+  $("pAge").onchange = (e) => { P.age = +e.target.value; save(); };
+  $("fitAge").onclick = () => { const L = startLevel(P.age); for (const k of keys) S.levels[k] = L; save(); drawParent(true); };
+  document.querySelectorAll("[data-topic]").forEach((c) => c.onchange = () => { S.settings.topics[c.dataset.topic] = c.checked; S.session = null; save(); });
+  document.querySelectorAll("[data-lv]").forEach((s) => s.onchange = () => { S.levels[s.dataset.lv] = +s.value; save(); });
+  $("setRead").onchange = (e) => { S.settings.read = e.target.checked; save(); };
+  $("setPip").onchange = (e) => { S.settings.pip = e.target.checked; save(); };
+  $("addQ").onsubmit = (e) => { e.preventDefault(); const v = (id) => $(id).value.trim();
+    S.custom.push({topic: v("qTopic"), age: +v("qAge"), d: 2, q: v("qQ"), a: v("qA"), w: [v("qW1"), v("qW2"), v("qW3")], why: v("qWhy") || `The answer is ${v("qA")}.`}); save(); drawParent(true); };
+  document.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { S.custom.splice(+b.dataset.del, 1); save(); drawParent(true); });
+  const twice = (btn, label, fn) => { let armed = false; btn.onclick = () => { if (!armed) { armed = true; btn.textContent = label; return; } fn(); }; };
+  twice($("reset"), "Tap again to reset", () => { const keep = {custom: S.custom, settings: S.settings, pipLog: S.pipLog}; P.S = S = Object.assign(freshState(P.age), keep); save(); renderTop(); drawParent(true); });
+  twice($("removeP"), `Tap again to remove ${P.name}`, () => { store.players = store.players.filter((p) => p !== P); if (store.lastId === P.id) store.lastId = null; saveNow(); whoScreen(); });
+}
+
+// ================================================================== tabs + boot
+function tab(name) {
+  for (const t of ["play", "house", "parent"]) { $("v-" + t).hidden = t !== name; $("t-" + t).setAttribute("aria-pressed", t === name); }
+  if (name !== "play") { lockId++; try { synth?.cancel(); } catch (e) {} }
+  if (name === "house") drawHouse();
+  if (name === "parent") drawParent(false);
+}
+$("t-play").onclick = () => { tab("play"); homeScreen(); };
+$("t-house").onclick = () => tab("house");
+$("t-parent").onclick = () => tab("parent");
+$("playerChip").onclick = whoScreen;
+
+load();
+if (store.lastId && store.players.some((p) => p.id === store.lastId)) choose(store.lastId); else whoScreen();
+}
+</script>
+</body>
+</html>
