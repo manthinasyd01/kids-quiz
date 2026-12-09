@@ -117,7 +117,13 @@ h2.sec{font:700 22px Fredoka,sans-serif;margin:18px 0 4px}
 @media (prefers-reduced-motion:reduce){.pop,.shake{animation:none}}
 html{padding-top:env(safe-area-inset-top,0px)}
 .pipbtn{flex:none;height:52px;border:0;border-radius:999px;background:#fff4d1;display:flex;align-items:center;gap:6px;padding:0 14px 0 8px;font:600 17px Fredoka,sans-serif;box-shadow:0 3px 0 #f0d58a}
-.pipbtn span{font-size:30px;line-height:1}
+.pipbtn .uni{width:36px;height:36px}
+.piphead .o .uni{width:48px;height:48px;display:block}
+.explain .owl .uni{width:44px;height:44px;display:block}
+button.slot{padding:0;cursor:pointer;color:var(--ink)}
+.spellctl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.spellctl .btn{font:600 17px Fredoka,sans-serif;padding:10px 18px;border-radius:999px}
+.spellctl .go{margin:0}
 .pip{position:fixed;inset:0;margin:0 auto;max-width:760px;background:#fffdf6;z-index:20;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .piphead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .piphead .o{font-size:40px;line-height:1}
@@ -190,6 +196,16 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;"
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const shuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const UNI = `<svg class="uni" viewBox="0 0 64 64" aria-hidden="true">
+  <path d="M38 3 L33 21 L43 19 Z" fill="#ffc531" stroke="#e0a100" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M36 9 L41 8 M35 14 L41.5 13" stroke="#e0a100" stroke-width="1.2"/>
+  <circle cx="16" cy="24" r="8" fill="#ff7fb0"/><circle cx="12" cy="34" r="8" fill="#b88cff"/><circle cx="13" cy="45" r="7" fill="#7fd0ff"/><circle cx="22" cy="17" r="7" fill="#b88cff"/>
+  <path d="M28 16 L24 6 L33 14 Z" fill="#fff" stroke="#d9cdf5" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M20 28 C20 18, 34 14, 42 20 C48 24, 56 32, 56 40 C56 47, 50 50, 44 49 C38 48, 34 46, 30 50 L28 58 L18 58 C18 48, 20 40, 20 28 Z" fill="#fff" stroke="#d9cdf5" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="37" cy="29" r="3" fill="#1d2340"/><circle cx="38" cy="28" r="1" fill="#fff"/>
+  <circle cx="50" cy="41" r="1.6" fill="#c9b8e8"/><circle cx="36" cy="38" r="3.5" fill="#ffc2da"/>
+  <path d="M44 45 C47 47, 51 46, 53 44" stroke="#c9b8e8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>`;
 const TOPICS = window.QUIZ_TOPICS || {}, BANK = window.QUIZ_BANK || {}, WORDS = window.QUIZ_WORDS || {}, TRICKY = window.QUIZ_TRICKY || {};
 const AV_COLOURS = ["#e0457b", "#7b5cff", "#1fa6e0", "#2bb673", "#ff8a1f", "#c77d1a"];
 const band = (age) => age <= 6 ? 0 : age <= 8 ? 1 : age <= 10 ? 2 : 3;
@@ -418,15 +434,16 @@ function drawQuestion(extra = "") {
   let body = "";
   if (c.options) body = `<div class="opts">${c.options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
   if (c.kind === "spell") body = `${c.clue ? `<div class="clue" aria-hidden="true">${c.clue}</div>` : ""}<p class="sentence">${esc(c.sentence.replace(new RegExp("\\b" + c.word + "\\b", "i"), "____"))}</p>
-    <div class="slots">${c.word.split("").map((_, i) => `<div class="slot ${picked[i] != null ? "filled" : ""}" data-s="${i}">${picked[i] != null ? esc(c.tiles[picked[i]]) : ""}</div>`).join("")}</div>
+    <div class="slots">${c.word.split("").map((_, i) => `<button type="button" class="slot ${picked[i] != null ? "filled" : ""}" data-s="${i}" aria-label="${picked[i] != null ? "Remove letter " + esc(c.tiles[picked[i]]) : "Empty space"}">${picked[i] != null ? esc(c.tiles[picked[i]]) : ""}</button>`).join("")}</div>
     <div class="tiles">${c.tiles.map((t, i) => `<button class="tile ${picked.includes(i) ? "used" : ""}" data-t="${i}">${esc(t)}</button>`).join("")}</div>
-    <button class="go" id="check" ${picked.length === c.word.length ? "" : "disabled"}>Check</button>`;
+    <div class="spellctl"><button type="button" class="btn" id="undo" ${picked.length ? "" : "disabled"}>↩ Undo</button><button type="button" class="btn" id="clearAll" ${picked.length ? "" : "disabled"}>Start again</button>
+    <button class="go" id="check" ${picked.length === c.word.length ? "" : "disabled"}>Check</button></div>`;
   if (c.kind === "math") body = `<div class="answer"><output id="out">${esc(input || "?")}</output></div>
     <div class="pad">${[1,2,3,4,5,6,7,8,9,0].map((n) => `<button class="key" data-k="${n}">${n}</button>`).join("")}<button class="key" data-k=".">.</button><button class="key" data-k="del">⌫</button><button class="key" data-k="clr" style="grid-column:span 3">Clear</button></div>
     <button class="go" id="check" ${input ? "" : "disabled"}>Check</button>`;
   $("card").innerHTML = `<span class="badge" style="background:${K.colour}">${esc(K.name)} · Level ${lvl}</span>
     <div class="qrow"><div class="q">${esc(c.prompt)}</div>
-      ${S.settings.pip !== false ? `<button class="pipbtn" id="pipOpen" aria-label="Ask Pip for help"><span aria-hidden="true">🦉</span>Help</button>` : ""}
+      ${S.settings.pip !== false ? `<button class="pipbtn" id="pipOpen" aria-label="Ask Ira for help">${UNI}Help</button>` : ""}
       <button class="say" id="say" aria-label="Read it again"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#5a6185"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#5a6185" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
     <div class="think"><b id="bar"></b></div><div class="thinklbl" id="tl"></div>
     <div id="body">${body}</div>${extra}`;
@@ -454,6 +471,8 @@ function wire() {
   if ($("pipOpen")) $("pipOpen").onclick = openPip;
   document.querySelectorAll(".opt").forEach((b) => b.onclick = () => { if (isLocked() || b.classList.contains("wrong")) return; answer(cur.options[+b.dataset.i] === cur.answer, b); });
   document.querySelectorAll(".tile").forEach((b) => b.onclick = () => { if (isLocked()) return; if (picked.length < cur.word.length) { picked.push(+b.dataset.t); redraw(); } });
+  if ($("undo")) $("undo").onclick = () => { if (isLocked() || !picked.length) return; picked.pop(); redraw(); };
+  if ($("clearAll")) $("clearAll").onclick = () => { if (isLocked() || !picked.length) return; picked = []; redraw(); };
   document.querySelectorAll(".slot").forEach((s) => s.onclick = () => { if (isLocked()) return; const i = +s.dataset.s; if (picked[i] != null) { picked.splice(i, 1); redraw(); } });
   document.querySelectorAll(".key").forEach((b) => b.onclick = () => { if (isLocked()) return; const k = b.dataset.k;
     if (k === "." && input.includes(".")) return;
@@ -505,7 +524,7 @@ function answer(ok, el) {
     const d = cur.dots;
     dots = `<div class="dots" aria-hidden="true">${d.take != null ? Array.from({length: d.a}, (_, i) => `<i class="${i >= d.a - d.take ? "x" : ""}"></i>`).join("") : Array.from({length: d.a}, () => "<i></i>").join("") + Array.from({length: d.b}, () => '<i class="b"></i>').join("")}</div>`;
   }
-  const box = `<div class="explain"><div class="owl" aria-hidden="true">🦉</div><div><h3>Not quite. Here's a tip:</h3><p>${esc(why)}</p>${dots}</div></div>`;
+  const box = `<div class="explain"><div class="owl" aria-hidden="true">${UNI}</div><div><h3>Not quite. Here's a tip:</h3><p>${esc(why)}</p>${dots}</div></div>`;
   if (quickWrong >= 2) { quickWrong = 0; slowDown(why); return; }
   setTimeout(() => {
     if (k === "spell") picked = [];
@@ -519,7 +538,7 @@ function slowDown(why) {
   $("card").insertAdjacentHTML("beforeend", `<div class="slow"><div><div class="big" id="cd">5</div><h2>Detective time! 🔍</h2><p class="muted">Super-fast tapping doesn't win stars.<br>Listen to the whole question, then pick the answer you really think.</p></div></div>`);
   speak("Detective time! Super fast tapping doesn't win stars. Listen to the whole question, then pick the answer you really think.").catch(() => {});
   let n = 5;
-  const t = setInterval(() => { n--; if ($("cd")) $("cd").textContent = n; if (n <= 0) { clearInterval(t); $("card").querySelector(".slow")?.remove(); drawQuestion(`<div class="explain"><div class="owl">🦉</div><div><h3>Here's a tip:</h3><p>${esc(why)}</p></div></div>`); lockThenRead(cur.say); } }, 1000);
+  const t = setInterval(() => { n--; if ($("cd")) $("cd").textContent = n; if (n <= 0) { clearInterval(t); $("card").querySelector(".slow")?.remove(); drawQuestion(`<div class="explain"><div class="owl" aria-hidden="true">${UNI}</div><div><h3>Here's a tip:</h3><p>${esc(why)}</p></div></div>`); lockThenRead(cur.say); } }, 1000);
 }
 
 // ================================================================== Pip the helper owl (built-in hints)
@@ -573,13 +592,13 @@ function drawPip() {
   const ms = box.querySelector(".msgs"); ms.scrollTop = ms.scrollHeight;
 }
 function openPip() {
-  if (!pipMsgs.length) pipMsgs.push({who: "pip", text: `Hi ${P.name}! I'm Pip. What do you need help with?`});
-  $("card").insertAdjacentHTML("beforeend", `<div class="pip" role="dialog" aria-label="Pip the helper owl">
-    <div class="piphead"><span class="o" aria-hidden="true">🦉</span><h3>Ask Pip</h3><button id="pipClose" aria-label="Back to the question">✕</button></div>
+  if (!pipMsgs.length) pipMsgs.push({who: "pip", text: `Hi ${P.name}! I'm Ira the unicorn. What do you need help with?`});
+  $("card").insertAdjacentHTML("beforeend", `<div class="pip" role="dialog" aria-label="Ira the helper unicorn">
+    <div class="piphead"><span class="o">${UNI}</span><h3>Ask Ira</h3><button id="pipClose" aria-label="Back to the question">✕</button></div>
     <div class="msgs"></div>
     <div class="chips">${pipChips().map(([v, l]) => `<button data-ask="${v}">${esc(l)}</button>`).join("")}</div>
-    <p class="heard" id="heard">${Rec ? "Tap the microphone and ask Pip, or tap a button." : ""}</p>
-    ${Rec ? `<div class="ask"><button type="button" class="mic" id="mic" aria-label="Talk to Pip"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0012 0M12 17v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>` : ""}
+    <p class="heard" id="heard">${Rec ? "Tap the microphone and ask Ira, or tap a button." : ""}</p>
+    ${Rec ? `<div class="ask"><button type="button" class="mic" id="mic" aria-label="Talk to Ira"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0012 0M12 17v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>` : ""}
   </div>`);
   drawPip();
   if (pipMsgs.length === 1) speak(pipMsgs[0].text).catch(() => {});
@@ -605,12 +624,12 @@ function toggleMic() {
   if (recOn) { stopMic(); return; }
   try { synth?.cancel(); } catch (e) {}
   rec = new Rec(); rec.lang = "en-AU"; rec.interimResults = true; rec.maxAlternatives = 1;
-  rec.onstart = () => { recOn = true; $("mic")?.classList.add("on"); $("heard").textContent = "Pip is listening…"; };
+  rec.onstart = () => { recOn = true; $("mic")?.classList.add("on"); $("heard").textContent = "Ira is listening…"; };
   rec.onresult = (e) => { const r = e.results[e.results.length - 1]; const text = r[0].transcript; $("heard").textContent = text;
     if (r.isFinal) { stopMic(); $("heard").textContent = ""; askPip(intent(text), text.trim()); } };
-  rec.onerror = (e) => { stopMic(); $("heard").textContent = e.error === "not-allowed" ? "The microphone is turned off. Tap a button instead!" : "Pip couldn't hear you. Try again or tap a button."; };
+  rec.onerror = (e) => { stopMic(); $("heard").textContent = e.error === "not-allowed" ? "The microphone is turned off. Tap a button instead!" : "Ira couldn't hear you. Try again or tap a button."; };
   rec.onend = () => { recOn = false; $("mic")?.classList.remove("on"); };
-  try { rec.start(); } catch (e) { $("heard").textContent = "Pip couldn't hear you. Tap a button instead!"; }
+  try { rec.start(); } catch (e) { $("heard").textContent = "Ira couldn't hear you. Tap a button instead!"; }
 }
 
 // ================================================================== players
@@ -723,7 +742,7 @@ function drawParent(open) {
     <div class="lvgrid">${keys.map((k) => `<label>${esc(info(k).name)}<select data-lv="${k}">${Array.from({length: 12}, (_, i) => `<option ${S.levels[k] === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label>`).join("")}</div>
     <h2 class="sec">Settings</h2>
     <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setRead" ${S.settings.read ? "checked" : ""}> Read questions aloud</label>
-    <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setPip" ${S.settings.pip !== false ? "checked" : ""}> Show the Help button (Pip the owl)</label>
+    <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setPip" ${S.settings.pip !== false ? "checked" : ""}> Show the Help button (Ira the unicorn)</label>
     <h2 class="sec">Add your own question</h2>
     <form class="form" id="addQ">
       <div class="row2"><label>Topic<select id="qTopic">${Object.keys(TOPICS).map((t) => `<option value="${t}">${esc(TOPICS[t].name)}</option>`).join("")}</select></label>
@@ -736,11 +755,11 @@ function drawParent(open) {
       <div><button class="btn primary">Add question</button></div>
     </form>
     <div class="list">${S.custom.map((q, i) => `<div><span><b>${esc(info(q.topic).name)}:</b> ${esc(q.q)}</span><button class="btn" data-del="${i}">Remove</button></div>`).join("")}</div>
-    <h2 class="sec">What ${esc(P.name)} asked Pip</h2>
+    <h2 class="sec">What ${esc(P.name)} asked Ira the unicorn</h2>
     <div class="list">${(S.pipLog || []).length ? [...S.pipLog].reverse().slice(0, 12).map((l) => `<div><span>${esc(l.q)}</span><span class="muted" style="white-space:nowrap">${esc(new Date(l.t).toLocaleString("en-AU", {weekday: "short", hour: "numeric", minute: "2-digit"}))}</span></div>`).join("") : `<p class="muted">Nothing yet.</p>`}</div>
     <h2 class="sec">Start over</h2>
     <div class="row2"><button class="btn" id="reset">Reset ${esc(P.name)}'s stars, levels and house</button><button class="btn" id="removeP">Remove ${esc(P.name)} from this device</button></div>
-    <p class="note">Everything is saved on this device only. Pip gives step-by-step hints and never the answer; using two or more hints halves the stars for that question.</p>`;
+    <p class="note">Everything is saved on this device only. Ira the unicorn gives step-by-step hints and never the answer; using two or more hints halves the stars for that question.</p>`;
   $("pAge").onchange = (e) => { P.age = +e.target.value; save(); };
   $("fitAge").onclick = () => { const L = startLevel(P.age); for (const k of keys) S.levels[k] = L; save(); drawParent(true); };
   document.querySelectorAll("[data-topic]").forEach((c) => c.onchange = () => { S.settings.topics[c.dataset.topic] = c.checked; S.session = null; save(); });

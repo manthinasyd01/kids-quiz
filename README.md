@@ -1,6 +1,6 @@
 # Kids Quiz House
 
-A read-aloud learning quiz for ages 4 to 12: maths, spelling, science, geography, space, animals, chemistry, history, words and cartoon trivia. Each child creates a player with their name and age, questions start at their age level and adjust as they play, and the game picks up where they left off. Pip the owl gives hints, and stars buy things for a dream house. It runs entirely in the browser, with no login and no server. Progress is saved on the device it's played on.
+A read-aloud learning quiz for ages 4 to 12: maths, spelling, science, geography, space, animals, chemistry, history, words and cartoon trivia. Each child creates a player with their name and age, questions start at their age level and adjust as they play, and the game picks up where they left off. Ira the unicorn gives hints, and stars buy things for a dream house. It runs entirely in the browser, with no login and no server. Progress is saved on the device it's played on.
 
 ## Put it online with GitHub Pages
 
@@ -13,7 +13,7 @@ A read-aloud learning quiz for ages 4 to 12: maths, spelling, science, geography
 
 1. Open the link in **Safari**.
 2. Tap **Share** → **Add to Home Screen**. It opens full screen with its own icon.
-3. The first time she taps the microphone in Pip, Safari asks for permission. Tap Allow.
+3. The first time she taps the microphone in the Help screen, Safari asks for permission. Tap Allow.
 
 ## Adding questions
 
