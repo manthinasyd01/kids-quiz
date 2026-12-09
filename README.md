@@ -5,7 +5,7 @@ A read-aloud learning quiz for ages 4 to 12: maths, spelling, science, geography
 ## Put it online with GitHub Pages
 
 1. On github.com, click **+** → **New repository**. Name it `kids-quiz`, choose **Public**, and click **Create repository**.
-2. Click **uploading an existing file**, drag in all six files (`index.html`, `questions.js`, `icon.png`, `icon-512.png`, `manifest.webmanifest`, `README.md`), and click **Commit changes**.
+2. Click **uploading an existing file**, drag in all seven files (`index.html`, `questions.js`, `lessons.js`, `icon.png`, `icon-512.png`, `manifest.webmanifest`, `README.md`), and click **Commit changes**.
 3. Go to **Settings** → **Pages**. Under "Build and deployment", set **Source** to **Deploy from a branch**, choose **main** and **/ (root)**, and click **Save**.
 4. After a minute or two, it's live at `https://<your-username>.github.io/kids-quiz/`
 
@@ -24,3 +24,7 @@ All the built-in questions live in `questions.js`. Open it on GitHub, click the 
 - `why`: the short tip shown after a wrong answer
 
 Questions added in the Grown-ups tab are saved on that device only.
+
+## Lessons
+
+The Learn tab's lessons live in `lessons.js`. Each lesson has a title, an age range, and 3 or 4 short steps (a picture and a sentence) that Ira reads aloud, followed by 3 practice questions. To add a lesson, copy one in the same subject and change it.
