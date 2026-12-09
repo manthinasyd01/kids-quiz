@@ -316,6 +316,65 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .wbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .wlog{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.wlog span{background:#f1f4fb;border-radius:999px;padding:3px 10px;font:600 13px Fredoka,sans-serif;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){.mcard>span{transition:none}.bub.popped,.bub.nope,.tcell.win{animation:none}}
+.chsvg{display:block;overflow:visible}
+.chsvg.face{width:100%;height:100%;overflow:hidden}
+.avt.chav{overflow:hidden;padding:0}
+.chpick button{padding:2px;overflow:hidden}
+.mkav{display:flex!important;flex-direction:column;align-items:center;justify-content:center;border-style:dashed!important;background:#fff8e6!important}
+.mkav span{font:700 26px Fredoka,sans-serif;color:var(--berry);line-height:1}.mkav small{font:600 11px/1.1 Fredoka,sans-serif}
+.chtile:disabled{opacity:.55}
+.thing.ch .chsvg{width:1.7em;height:2.3em}
+.tthing.chtt{display:grid;place-items:center;padding:0}.tthing.chtt .chsvg{width:40px;height:54px}
+.tthing.mk{border-style:dashed;background:#fff8e6}.tthing.mk small{position:static;display:block;color:var(--ink2)}
+.ghost .chsvg{width:56px;height:76px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.chtile{border:3px solid var(--line);background:#fff;border-radius:20px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.chtile b{font:700 17px Fredoka,sans-serif}.chtile small{color:var(--ink2);font-size:13px}
+.chtile.new{border-style:dashed;justify-content:center;min-height:150px;background:#fff8e6}.chtile .plus{font:700 44px Fredoka,sans-serif;color:var(--berry)}
+.chmake{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:start}
+@media (max-width:560px){.chmake{grid-template-columns:1fr}}
+.chstage{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff,#eaf4ff);border-radius:22px;padding:10px;min-height:210px}
+.chcats{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chcats button{flex:none;border:0;border-radius:999px;background:#eef2ff;padding:8px 13px;font:600 15px Fredoka,sans-serif}
+.chcats button[aria-selected=true]{background:var(--berry);color:#fff}
+.chopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chopt{border:3px solid var(--line);background:#fff;border-radius:16px;padding:4px;min-width:60px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chopt.on{border-color:var(--berry);background:#fff0f5}
+.chopt .chsvg{width:46px;height:62px}.chem{font-size:30px;line-height:1}.chopt small{font:600 12px Fredoka,sans-serif}
+.chsw{width:36px;height:36px;border-radius:50%;border:2px solid rgba(0,0,0,.15)}
+.chrow{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:4px}
+.intro .intropic{font-size:96px;line-height:1.1;min-height:120px;display:grid;place-items:center;animation:bpop .4s}
+.introuni{width:130px;height:130px;margin:0 auto}.introuni .uni{width:100%;height:100%}.introuni.small{width:84px;height:84px}
+.introsay{font-size:19px!important}
+.introdots{display:flex;gap:6px;justify-content:center;margin-bottom:6px}.introdots i{width:9px;height:9px;border-radius:50%;background:#d9dfef}.introdots i.on{background:var(--berry);width:22px;border-radius:5px}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px auto 0;max-width:620px}
+.hubtile{border:0;border-radius:20px;background:#fff;box-shadow:0 4px 0 rgba(29,35,64,.12),inset 0 0 0 3px var(--line);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 16px Fredoka,sans-serif}
+.hubtile span{font-size:38px;line-height:1}
+.hubtile:active{transform:translateY(2px)}
+.hswitch{display:flex;gap:6px;background:rgba(255,255,255,.6);border-radius:999px;padding:4px;margin:0 auto 12px;max-width:420px}
+.hswitch button{flex:1;border:0;border-radius:999px;background:none;padding:9px 6px;font:700 16px Fredoka,sans-serif;color:var(--ink2)}
+.hswitch button[aria-selected=true]{background:#fff;color:var(--berry2);box-shadow:0 2px 0 rgba(29,35,64,.12)}
+.townhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.townname{border:0;background:none;padding:0;font:700 24px Fredoka,sans-serif;color:var(--ink);margin-right:auto;text-align:left}
+.tlv{background:var(--sun);border-radius:999px;padding:3px 12px;font:700 15px Fredoka,sans-serif}
+.tbar{height:10px;border-radius:5px;background:#eef1f8;overflow:hidden;margin-top:8px}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#2bb673,#7bd88f);border-radius:5px}
+.townwrap{position:relative;max-width:620px;margin:0 auto;container-type:inline-size}
+.town{display:grid;grid-template-columns:repeat(var(--n),1fr);border-radius:18px;overflow:hidden;box-shadow:0 4px 0 #5e9e48,inset 0 0 0 2px rgba(0,0,0,.05);touch-action:manipulation}
+.tc{position:relative;aspect-ratio:1;border:0;padding:0;background:#8fd46b;display:grid;place-items:center;font-size:calc(70cqw / var(--n));line-height:1;overflow:visible}
+.tc.g2{background:#86cc62}
+.tc.road{background:#86cc62}.tc .rd{position:absolute;inset:0;width:100%;height:100%}
+.tc .tbe{position:relative;z-index:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.tc .tbh{position:absolute;inset:6% 2%;z-index:1}.tc .tbh svg,.tpal .tbh svg{width:100%;height:100%;display:block}
+.tc:active{filter:brightness(1.08)}
+.walkers{position:absolute;inset:0;pointer-events:none}
+.walker{position:absolute;width:calc(60cqw / var(--n, 8));height:calc(60cqw / var(--n, 8));min-width:22px;min-height:22px;max-width:44px;max-height:44px;transform:translate(-50%,-70%);border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);overflow:hidden;transition:left 1.7s linear,top 1.7s linear;z-index:5}
+.townwrap .walker{width:calc(60cqw / 8);height:calc(60cqw / 8)}
+.ttools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tsub{font:700 17px Fredoka,sans-serif;margin:14px 0 4px}
+.tpal{flex:0 0 auto;width:82px;min-height:82px;border:3px solid var(--line);background:#fff;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:34px;line-height:1;padding:4px}
+.tpal .tbh{display:block;width:70px;height:42px}.tpal small{font:600 11px/1.1 Fredoka,sans-serif;text-align:center}
+.tpal.on{border-color:var(--berry);background:#fff0f5}
+.item.lockd{background:#f4f5f9}
 details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-serif;cursor:pointer}
 .avt{position:relative;border-radius:50%;display:inline-grid;place-items:center;flex:none;line-height:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
 .avt i{position:absolute;top:-10%;right:-12%;font-style:normal;line-height:1}
@@ -850,6 +909,9 @@ function goalHtml() {
 
 // ---------- badges
 const BADGES = [
+  {id: "town3", e: "🏘️", n: "Town level 3", ok: () => !!S.town && townLevel() >= 3},
+  {id: "mayor", e: "🏙️", n: "Mayor: town level 6", ok: () => !!S.town && townLevel() >= 6},
+  {id: "maker", e: "🧸", n: "Made a character", ok: () => (S.chars || []).length >= 1},
   {id: "gamer", e: "🎮", n: "Played 10 games", ok: () => (S.games?.played || 0) >= 10},
   {id: "ttt_hard", e: "😎", n: "Beat Hard Robo", ok: () => !!S.games?.tttHard},
   {id: "word_wiz", e: "🔠", n: "15-point word", ok: () => (S.games?.bestWord || 0) >= 15},
@@ -914,6 +976,7 @@ function roundEnd() {
 }
 
 function homeScreen() {
+  if (!S.introDone) return introScreen(0);
   tab("play");
   const s = S.session, tricky = allMistakes().length, due = dueMistakes().length;
   const kinds = [["math", "Maths"], ["spell", "Spelling"], ["telugu", "Telugu"], ...enabledTrivia().map((t) => [t, TOPICS[t].name])].filter(([k]) => S.settings.topics[k] !== false);
@@ -924,7 +987,8 @@ function homeScreen() {
     ${s && s.cur ? `<div class="resume">Welcome back! You were in the middle of a ${esc(info(s.cur.kind).name)} question.</div><button class="go" id="carry">Carry on</button>`
       : `<button class="go" id="begin">Play a round</button>`}
     ${tricky ? `<button class="alt" id="review">Practise my tricky ones (${due || tricky})</button>` : ""}
-    <p class="muted" style="margin-top:16px">Or choose a topic:</p>
+    ${hubTiles(true)}
+    <p class="muted" style="margin-top:16px">Or play a round on one topic:</p>
     <div class="choices">${kinds.map(([k, n]) => `<button data-kind="${k}" style="background:${info(k).colour}">${esc(n)}</button>`).join("")}</div>
     <button class="linkbtn" id="switchP">Not ${esc(P.name)}? Switch player</button>
     <p style="margin:6px 0 0"><a class="linkbtn" href="privacy.html">Privacy & security</a></p></div>`;
@@ -934,6 +998,7 @@ function homeScreen() {
   document.querySelectorAll("[data-kind]").forEach((b) => b.onclick = () => startRound("topic", {topic: b.dataset.kind}));
   $("switchP").onclick = whoScreen;
   $("avEdit").onclick = () => avatarScreen(false);
+  wireHub();
   if (s && s.cur) speak(`Welcome back, ${P.name}!`).catch(() => {});
 }
 
@@ -1183,6 +1248,8 @@ const AV_ACCS = [{e: "", n: "Nothing", p: 0}, {e: "🎀", n: "Bow", p: 0}, {e: "
 function avatarHtml(p, size = 32) {
   const a = p.avatar;
   if (!a) return `<span class="av" style="background:${p.colour};width:${size}px;height:${size}px;font-size:${Math.round(size * .5)}px">${esc(p.name[0].toUpperCase())}</span>`;
+  const chr = a.ch && (p.S.chars || []).find((x) => x.id === a.ch);
+  if (chr) return `<span class="avt chav" style="width:${size}px;height:${size}px;background:${a.bg}" aria-hidden="true">${charSvg(chr, "face")}</span>`;
   return `<span class="avt" style="width:${size}px;height:${size}px;background:${a.bg};font-size:${Math.round(size * .6)}px" aria-hidden="true">${a.a}${a.acc ? `<i style="font-size:${Math.round(size * .4)}px">${a.acc}</i>` : ""}</span>`;
 }
 function avatarScreen(fromNew) {
@@ -1192,7 +1259,9 @@ function avatarScreen(fromNew) {
   $("card").innerHTML = `<div class="start" style="padding-top:8px">
     <div style="display:flex;justify-content:center">${avatarHtml(P, 130)}</div>
     <h1 style="margin-top:10px">${fromNew ? `Pick your character, ${esc(P.name)}!` : "My character"}</h1>
-    <h2 class="sec">Animal</h2><div class="avgrid">${AV_ANIMALS.map((x) => `<button type="button" data-ava="${x}" aria-pressed="${a.a === x}">${x}</button>`).join("")}</div>
+    <h2 class="sec">My characters</h2>
+    <div class="avgrid chpick">${(S.chars || []).map((x) => `<button type="button" data-avch="${x.id}" aria-pressed="${a.ch === x.id}" aria-label="${esc(x.name)}">${charSvg(x, "face")}</button>`).join("")}<button type="button" id="avMake" class="mkav"><span>＋</span><small>${(S.chars || []).length ? "Make or add" : "Make one or pick a friend"}</small></button></div>
+    <h2 class="sec">Or an animal</h2><div class="avgrid">${AV_ANIMALS.map((x) => `<button type="button" data-ava="${x}" aria-pressed="${!a.ch && a.a === x}">${x}</button>`).join("")}</div>
     <h2 class="sec">Colour</h2><div class="avgrid">${AV_BGS.map((c) => `<button type="button" data-avb="${c}" aria-pressed="${a.bg === c}" style="background:${c}" aria-label="Colour"></button>`).join("")}</div>
     <h2 class="sec">Extras</h2><p class="muted" style="margin:0 0 6px">You have ⭐ ${S.points}. Buy an extra once and keep it forever.</p>
     <div class="avgrid acc">${AV_ACCS.map((x) => { const own = !x.p || S.accOwned.includes(x.e);
@@ -1200,7 +1269,9 @@ function avatarScreen(fromNew) {
     <p class="muted" id="avMsg" style="min-height:20px"></p>
     <button class="go" id="avDone">${fromNew ? "Let's play!" : "Done"}</button></div>`;
   const redraw = () => { save(); renderTop(); avatarScreen(fromNew); };
-  document.querySelectorAll("[data-ava]").forEach((b) => b.onclick = () => { a.a = b.dataset.ava; tone(700, .08); redraw(); });
+  document.querySelectorAll("[data-ava]").forEach((b) => b.onclick = () => { a.a = b.dataset.ava; delete a.ch; tone(700, .08); redraw(); });
+  document.querySelectorAll("[data-avch]").forEach((b) => b.onclick = () => { a.ch = b.dataset.avch; tone(700, .08); redraw(); });
+  $("avMake").onclick = () => { save(); tab("games"); charHome(); };
   document.querySelectorAll("[data-avb]").forEach((b) => b.onclick = () => { a.bg = b.dataset.avb; redraw(); });
   document.querySelectorAll("[data-avc]").forEach((b) => b.onclick = () => { const x = AV_ACCS.find((y) => y.e === b.dataset.avc);
     if (x.p && !S.accOwned.includes(x.e)) { if (S.points < x.p) return; S.points -= x.p; S.accOwned.push(x.e); tone(880, .2); speak(`You got the ${x.n}!`).catch(() => {}); }
@@ -1422,17 +1493,19 @@ function roomBg(h, rid) {
 let sel = -1, firstDecorVisit = true;
 function drawHouse() {
   migrateHouses();
+  if (S.houseView === "town") return drawTown();
+  stopWalkers();
   const h = houseNow(), T = HOUSES[h.type];
   const rooms = ROOMS[h.type];
   const strip = HOUSE_ORDER.map((type) => {
     const idx = S.houses.findIndex((x) => x.type === type), T2 = HOUSES[type];
-    if (idx >= 0) return `<button class="hcard ${idx === S.active ? "on" : ""}" data-go="${idx}">${houseSvg(S.houses[idx], false)}<b>${esc(T2.name)}</b><small>${placedIn(S.houses[idx])} things</small></button>`;
+    if (idx >= 0) return `<button class="hcard ${idx === S.active ? "on" : ""}" data-go="${idx}">${houseSvg(S.houses[idx], false)}<b>${esc(T2.name)}</b><small>${placedIn(S.houses[idx])} thing${placedIn(S.houses[idx]) === 1 ? "" : "s"}</small></button>`;
     return `<button class="hcard locked" data-buyhouse="${type}">${houseSvg({type, wall: "#eeeeee", roof: "#bbbbbb"}, false)}<b>${esc(T2.name)}</b><small>${S.points >= T2.price ? "Buy for" : "Save up"} ⭐ ${T2.price}</small></button>`;
   }).join("");
   const shop = SHOP.map((i) => `<button class="item" data-buy="${i.id}" ${S.points < i.p ? "disabled" : ""}><div class="e">${i.e}</div><div class="n">${i.n}</div><div class="p">⭐ ${i.p}</div>${S.inventory[i.id] ? `<div class="have">You have ${S.inventory[i.id]}</div>` : ""}</button>`).join("");
   const paints = (list, part) => list.map(([c, n]) => { const own = S.paints.includes(c), on = h[part] === c;
     return `<button class="item ${on ? "own" : ""}" data-paint="${part}:${c}" ${!own && S.points < PAINT_PRICE ? "disabled" : ""}><div class="e"><span class="sw" style="background:${c};width:34px;height:34px"></span></div><div class="n">${n}</div><div class="p">${on ? "Using" : own ? "Free" : "⭐ " + PAINT_PRICE}</div></button>`; }).join("");
-  $("v-house").innerHTML = `
+  $("v-house").innerHTML = `${houseSwitch("home")}
   <div class="card">
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px">
       <h2 class="sec" style="margin:0">${esc(P.name)}'s ${esc(T.name.toLowerCase())}</h2>
@@ -1450,7 +1523,7 @@ function drawHouse() {
   <div class="shop">${shop}</div>
   ${placedIn(h) ? `<p style="text-align:center;margin-top:16px"><button class="btn" id="clearHouse">Put everything in this room away</button></p>` : ""}`;
 
-  renderStage(); renderTray();
+  renderStage(); renderTray(); wireHouseSwitch();
   if (firstDecorVisit) { firstDecorVisit = false; speak(`Let's decorate, ${P.name}! Drag your things into the room.`).catch(() => {}); }
 
   document.querySelectorAll("[data-room]").forEach((b) => b.onclick = () => { h.room = b.dataset.room; sel = -1; save(); drawHouse(); });
@@ -1478,8 +1551,8 @@ function addToRoom(id, x, y) {
 
 function renderStage() {
   const h = houseNow(), list = h.rooms[h.room], st = $("stage"); if (!st) return;
-  st.innerHTML = roomBg(h, h.room) + list.map((t, i) => { const it = shopItem(t.id); if (!it) return "";
-    return `<div class="thing ${i === sel ? "sel" : ""}" data-t="${i}" style="left:${t.x}%;top:${t.y}%;--s:${t.s};z-index:${10 + i}"><span style="transform:scaleX(${t.f ? -1 : 1})">${it.e}</span></div>`; }).join("")
+  st.innerHTML = roomBg(h, h.room) + list.map((t, i) => { const look = thingHtml(t.id); if (!look) return "";
+    return `<div class="thing ${isChar(t.id) ? "ch" : ""} ${i === sel ? "sel" : ""}" data-t="${i}" style="left:${t.x}%;top:${t.y}%;--s:${t.s};z-index:${10 + i}"><span style="transform:scaleX(${t.f ? -1 : 1})">${look}</span></div>`; }).join("")
     + (list.length ? "" : `<div class="empty">Drag something here!</div>`);
   st.querySelectorAll(".thing").forEach((el) => el.onpointerdown = (e) => startMove(e, el));
   st.onpointerdown = (e) => { if (e.target === st || !e.target.closest(".thing")) { sel = -1; renderStage(); renderTools(); } };
@@ -1517,9 +1590,12 @@ function startMove(e, el) {
 
 function renderTray() {
   const tray = $("tray"); if (!tray) return;
-  const spare = SHOP.filter((i) => storedCount(i.id) > 0);
-  tray.innerHTML = spare.length ? spare.map((i) => `<button class="tthing" data-tt="${i.id}" aria-label="${esc(i.n)}"><span>${i.e}</span><small>${storedCount(i.id)}</small></button>`).join("")
-    : `<p class="muted" style="margin:6px">${itemsTotal() ? "Everything you own is already in your homes. Buy more in the shop below!" : "Win stars, then buy things in the shop below!"}</p>`;
+  const spare = SHOP.filter((i) => storedCount(i.id) > 0), chars = (S.chars || []).filter((c) => !placedCount("c:" + c.id));
+  tray.innerHTML = (spare.length || chars.length ? chars.map((c) => `<button class="tthing chtt" data-tt="c:${c.id}" aria-label="${esc(c.name)}">${charSvg(c, 40)}</button>`).join("")
+      + spare.map((i) => `<button class="tthing" data-tt="${i.id}" aria-label="${esc(i.n)}"><span>${i.e}</span><small>${storedCount(i.id)}</small></button>`).join("")
+    : `<p class="muted" style="margin:6px">${itemsTotal() || (S.chars || []).length ? "Everything you own is already in your homes. Buy more in the shop below!" : "Win stars, then buy things in the shop below!"}</p>`)
+    + `<button class="tthing mk" id="mkChar" type="button" aria-label="Make a character"><span>🧸</span><small>Make</small></button>`;
+  $("mkChar").onclick = () => { tab("games"); charHome(); };
   tray.querySelectorAll("[data-tt]").forEach((b) => b.onpointerdown = (e) => trayDrag(e, b));
 }
 
@@ -1529,7 +1605,7 @@ function trayDrag(e, b) {
   const move = (ev) => {
     if (!ghost) {
       if (sy - ev.clientY < 12 || Math.abs(ev.clientX - sx) > Math.abs(sy - ev.clientY)) return;
-      ghost = document.createElement("div"); ghost.className = "ghost"; ghost.textContent = shopItem(id).e; document.body.append(ghost);
+      ghost = document.createElement("div"); ghost.className = "ghost"; ghost.innerHTML = thingHtml(id, 56); document.body.append(ghost);
       try { b.setPointerCapture(ev.pointerId); } catch (x) {}
     }
     ev.preventDefault(); ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px";
@@ -1630,10 +1706,13 @@ function drawParent(open) {
       <button class="btn primary" id="rsGo" type="button">Restore</button></div>
     <p class="muted" id="rsMsg" style="min-height:20px;margin:6px 0 0"></p>
     <p class="note"><a href="privacy.html">Privacy & security</a></p>
+    <h2 class="sec">Welcome tour</h2>
+    <button class="btn" id="replayIntro" type="button">Show ${esc(P.name)} the welcome tour again</button>
     <h2 class="sec">Start over</h2>
     <div class="row2"><button class="btn" id="reset">Reset ${esc(P.name)}'s stars, levels and homes</button><button class="btn" id="removeP">Remove ${esc(P.name)} from this device</button></div>
     <p class="note">Everything is saved on this device only. Ira the unicorn gives step-by-step hints and never the answer; using two or more hints halves the stars for that question.</p>`;
   $("pAge").onchange = (e) => { P.age = +e.target.value; save(); };
+  $("replayIntro").onclick = () => { S.introDone = false; save(); introScreen(0); };
   $("fitAge").onclick = () => { const L = startLevel(P.age); for (const k of keys) if (k !== "telugu") S.levels[k] = L; save(); drawParent(true); };
   document.querySelectorAll("[data-topic]").forEach((c) => c.onchange = () => { S.settings.topics[c.dataset.topic] = c.checked; S.session = null; save(); });
   document.querySelectorAll("[data-lv]").forEach((s) => s.onchange = () => { S.levels[s.dataset.lv] = +s.value; save(); });
@@ -1777,6 +1856,7 @@ const GAMES = [
   {id: "simon", e: "🎵", n: "Copy the colours", d: "Watch, listen, then copy"},
   {id: "ttt", e: "⭕", n: "Tic-tac-toe", d: "Three in a row against Robo", best: "Wins"},
   {id: "words", e: "🔠", n: "Word tiles", d: "Make words and beat Robo", best: "Best score"},
+  {id: "chars", e: "🧸", n: "Character maker", d: "Design characters for your house", best: "Made"},
 ];
 let G = null; // the game that's running
 function gameDay() { const d = todayKey(); if (!S.gameDay || S.gameDay.d !== d) S.gameDay = {d, n: 0}; return S.gameDay; }
@@ -1798,7 +1878,7 @@ function drawGames() {
   $("games").innerHTML = `<h2 class="sec" style="margin-top:0">Games</h2>
     <p class="muted" style="margin:0 0 12px">${left ? `You can win up to ⭐ ${left} more from games today.` : "You've won all your game stars for today. Games are still fun, and quiz rounds win more stars!"}</p>
     <div class="gamegrid">${GAMES.map((x) => `<button type="button" class="gametile" data-game="${x.id}"><span class="e" aria-hidden="true">${x.e}</span><b>${x.n}</b><small>${x.d}</small>${st[x.id] ? `<i>${x.best || "Best"}: ${st[x.id]}</i>` : ""}</button>`).join("")}</div>`;
-  document.querySelectorAll("[data-game]").forEach((b) => b.onclick = () => ({memory: memoryMenu, bubbles: bubbleGame, simon: simonGame, ttt: tttMenu, words: wordGame})[b.dataset.game]());
+  document.querySelectorAll("[data-game]").forEach((b) => b.onclick = () => ({memory: memoryMenu, bubbles: bubbleGame, simon: simonGame, ttt: tttMenu, words: wordGame, chars: charHome})[b.dataset.game]());
 }
 
 // shared end screen: give capped stars, record a best score, maybe a badge
@@ -2096,11 +2176,407 @@ function wordGame() {
   render();
 }
 
+// ================================================================== character maker
+// Children design their own characters; each one can live in one spot in one of their homes.
+const CH = {
+  types: [["kid", "🧒", "Person"], ["cat", "🐱", "Cat"], ["puppy", "🐶", "Puppy"], ["bear", "🐻", "Bear"], ["bunny", "🐰", "Bunny"], ["fox", "🦊", "Fox"], ["koala", "🐨", "Koala"],
+    ["panda", "🐼", "Panda"], ["unicorn", "🦄", "Unicorn"], ["dragon", "🐲", "Dragon"], ["alien", "👽", "Alien"], ["robot", "🤖", "Robot"]],
+  skins: ["#fbe0c8", "#f1c39b", "#d99a6c", "#a86b45", "#6e4429", "#ffb3c7", "#b9e4ff", "#bdeeb6", "#d9c4ff", "#ffe08a", "#d3d5de", "#ff9f6e"],
+  hairc: ["#2b1d14", "#6b3e1f", "#c98b3c", "#f3d36b", "#e84a2f", "#ff7ab8", "#7b5cff", "#1fa6e0", "#f4f4f4"],
+  outc: ["#e0457b", "#1fa6e0", "#2bb673", "#ffc531", "#7b5cff", "#ff8a1f", "#2b3256", "#ffffff"],
+  eyes: ["round", "happy", "sparkle", "sleepy", "wink"],
+  mouths: ["smile", "grin", "oh", "tongue", "cat"],
+  hairs: ["none", "short", "long", "bunches", "curly", "spiky"],
+  outfits: ["tee", "dress", "overalls", "cape", "hero", "raincoat", "pyjamas", "explorer"],
+  accs: ["none", "crown", "bow", "cap", "glasses", "flower", "headphones", "wizard", "wand", "guitar", "binoculars", "chef", "helmet", "flowercrown", "hearts"],
+  names: ["Sparkle", "Bubbles", "Pickle", "Ziggy", "Coco", "Pip", "Biscuit", "Luna", "Rocket", "Peaches", "Noodle", "Sunny", "Mochi", "Pebble"],
+};
+const CH_MAX = 12;
+const FRIENDS = [
+  {id: "f_nova", name: "Nova", bio: "A space fox who counts the stars", t: "fox", c: "#ff9f6e", e: "sparkle", m: "smile", h: "none", hc: "#f4f4f4", o: "hero", oc: "#7b5cff", a: "helmet"},
+  {id: "f_juniper", name: "Juniper", bio: "A koala explorer who loves the bush", t: "koala", c: "#d3d5de", e: "round", m: "grin", h: "none", hc: "#6b3e1f", o: "explorer", oc: "#2bb673", a: "binoculars"},
+  {id: "f_ember", name: "Ember", bio: "A baby dragon who bakes cupcakes", t: "dragon", c: "#8fdcc0", e: "happy", m: "tongue", h: "none", hc: "#2b1d14", o: "tee", oc: "#ffc531", a: "chef"},
+  {id: "f_twinkle", name: "Twinkle", bio: "A unicorn who grants tiny wishes", t: "unicorn", c: "#f3eaff", e: "sparkle", m: "smile", h: "long", hc: "#ff7ab8", o: "dress", oc: "#b28dff", a: "wand"},
+  {id: "f_bolt", name: "Bolt", bio: "A helpful robot who fixes anything", t: "robot", c: "#cfe8ff", e: "round", m: "grin", h: "none", hc: "#2b1d14", o: "overalls", oc: "#ff8a1f", a: "none"},
+  {id: "f_mochi", name: "Mochi", bio: "A sleepy panda who tells bedtime stories", t: "panda", c: "#ffffff", e: "sleepy", m: "smile", h: "none", hc: "#2b1d14", o: "pyjamas", oc: "#1fa6e0", a: "none"},
+  {id: "f_rosie", name: "Rosie", bio: "A rock star who plays the guitar", t: "kid", c: "#d99a6c", e: "wink", m: "grin", h: "curly", hc: "#e84a2f", o: "tee", oc: "#2b3256", a: "guitar"},
+  {id: "f_sunny", name: "Sunny", bio: "A puppy who loves splashing in the rain", t: "puppy", c: "#f3c77a", e: "round", m: "tongue", h: "none", hc: "#2b1d14", o: "raincoat", oc: "#ffc531", a: "none"},
+  {id: "f_kai", name: "Kai", bio: "A superhero who helps his friends", t: "kid", c: "#a86b45", e: "happy", m: "smile", h: "spiky", hc: "#2b1d14", o: "hero", oc: "#1fa6e0", a: "none"},
+  {id: "f_poppy", name: "Poppy", bio: "A bunny who grows flowers", t: "bunny", c: "#fbe0c8", e: "round", m: "smile", h: "none", hc: "#2b1d14", o: "overalls", oc: "#ff7ab8", a: "flowercrown"},
+  {id: "f_zip", name: "Zip", bio: "An alien who's visiting Earth", t: "alien", c: "#bdeeb6", e: "sparkle", m: "oh", h: "none", hc: "#2b1d14", o: "cape", oc: "#ff6b8b", a: "hearts"},
+  {id: "f_maple", name: "Maple", bio: "A cat who loves reading books", t: "cat", c: "#c9a27a", e: "happy", m: "cat", h: "none", hc: "#2b1d14", o: "dress", oc: "#2bb673", a: "glasses"},
+];
+const randomChar = () => ({t: pick(CH.types)[0], c: pick(CH.skins), e: pick(CH.eyes), m: pick(CH.mouths), h: pick(CH.hairs), hc: pick(CH.hairc), o: pick(CH.outfits), oc: pick(CH.outc), a: pick(CH.accs)});
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return "#" + [n >> 16, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, "0")).join(""); };
+
+function charSvg(c, size = 120) {
+  const sk = c.c, dk = shade(sk, .8), hc = c.hc, oc = c.oc, ink = "#2b2340", robot = c.t === "robot";
+  let back = "", ears = "", body = "", head = "", hairBack = "", hairTop = "", face = "", acc = "";
+  // clothes and body
+  const boots = c.o === "raincoat";
+  const legs = boots ? `<rect x="38" y="100" width="10" height="16" rx="3" fill="${shade(c.oc, .7)}"/><rect x="52" y="100" width="10" height="16" rx="3" fill="${shade(c.oc, .7)}"/>`
+    : c.o === "pyjamas" ? `<rect x="39" y="100" width="9" height="15" rx="4" fill="#fff"/><rect x="52" y="100" width="9" height="15" rx="4" fill="#fff"/><rect x="39" y="106" width="9" height="3" fill="${c.oc}"/><rect x="52" y="106" width="9" height="3" fill="${c.oc}"/>`
+    : c.o === "dress" ? `<rect x="40" y="100" width="7" height="14" rx="3" fill="${sk}"/><rect x="53" y="100" width="7" height="14" rx="3" fill="${sk}"/>`
+    : `<rect x="39" y="100" width="9" height="15" rx="4" fill="${c.o === "overalls" ? oc : "#3b4370"}"/><rect x="52" y="100" width="9" height="15" rx="4" fill="${c.o === "overalls" ? oc : "#3b4370"}"/>`;
+  const arms = `<rect x="22" y="72" width="10" height="26" rx="5" fill="${c.o === "tee" || c.o === "cape" ? sk : sk}"/><rect x="68" y="72" width="10" height="26" rx="5" fill="${sk}"/>`;
+  if (c.o === "cape") back = `<path d="M30 70 L18 112 Q50 120 82 112 L70 70Z" fill="${oc}"/>`;
+  const top = c.o === "overalls" ? "#ffffff" : c.o === "cape" ? "#ffffff" : oc;
+  body = `${arms}<rect x="29" y="68" width="42" height="36" rx="13" fill="${top}" stroke="rgba(0,0,0,.08)" stroke-width="1.5"/>`;
+  if (c.o === "dress") body = `${arms}<path d="M33 68 h34 l10 40 q-27 8 -54 0z" fill="${oc}"/>`;
+  if (c.o === "overalls") body += `<rect x="33" y="82" width="34" height="22" rx="6" fill="${oc}"/><rect x="35" y="68" width="5" height="16" fill="${oc}"/><rect x="60" y="68" width="5" height="16" fill="${oc}"/><circle cx="37.5" cy="83" r="2" fill="#ffc531"/><circle cx="62.5" cy="83" r="2" fill="#ffc531"/>`;
+  if (c.o === "cape") body += `<path d="M44 80 l6 -6 l6 6 l-6 8z" fill="${oc}"/>`;
+  if (c.o === "hero") { back = `<path d="M30 70 L20 110 Q50 118 80 110 L70 70Z" fill="${shade(oc, .75)}"/>`;
+    body = `<rect x="22" y="72" width="10" height="26" rx="5" fill="${oc}"/><rect x="68" y="72" width="10" height="26" rx="5" fill="${oc}"/><rect x="29" y="68" width="42" height="36" rx="13" fill="${oc}"/>`
+      + `<path d="M50 74 l3 6.5 7 .7 -5.3 4.7 1.6 7 -6.3-3.7 -6.3 3.7 1.6-7 -5.3-4.7 7-.7z" fill="#ffc531"/><rect x="30" y="96" width="40" height="5" fill="#ffc531"/>`; }
+  if (c.o === "raincoat") body = `<rect x="22" y="72" width="10" height="26" rx="5" fill="${oc}"/><rect x="68" y="72" width="10" height="26" rx="5" fill="${oc}"/><path d="M31 68 h38 l5 40 h-48z" fill="${oc}"/>`
+      + `<line x1="50" y1="70" x2="50" y2="106" stroke="${shade(oc, .75)}" stroke-width="1.5"/>${[78, 88, 98].map((y) => `<circle cx="54" cy="${y}" r="1.8" fill="${shade(oc, .6)}"/>`).join("")}`;
+  if (c.o === "pyjamas") body = `${arms}<rect x="29" y="68" width="42" height="36" rx="13" fill="#fff"/>${[73, 81, 89, 97].map((y) => `<rect x="29" y="${y}" width="42" height="4" fill="${oc}" opacity=".75"/>`).join("")}<circle cx="50" cy="72" r="2" fill="${oc}"/>`;
+  if (c.o === "explorer") body = `${arms}<rect x="29" y="68" width="42" height="36" rx="13" fill="#f3ead2"/><path d="M31 70 h12 v34 h-12z M57 70 h12 v34 h-12z" fill="${oc}"/><rect x="32" y="84" width="9" height="7" rx="1.5" fill="${shade(oc, .8)}"/><rect x="59" y="84" width="9" height="7" rx="1.5" fill="${shade(oc, .8)}"/>`;
+  if (robot) body = body.replace(/rx="13"/, 'rx="5"');
+  // ears and head shape
+  if (c.t === "cat") ears = `<path d="M27 30 L30 8 L46 22Z" fill="${sk}"/><path d="M73 30 L70 8 L54 22Z" fill="${sk}"/><path d="M31 25 L32 14 L41 22Z" fill="#ffb3c7"/><path d="M69 25 L68 14 L59 22Z" fill="#ffb3c7"/>`;
+  if (c.t === "bear") ears = `<circle cx="29" cy="22" r="9" fill="${sk}"/><circle cx="71" cy="22" r="9" fill="${sk}"/><circle cx="29" cy="22" r="4.5" fill="${dk}"/><circle cx="71" cy="22" r="4.5" fill="${dk}"/>`;
+  if (c.t === "bunny") ears = `<ellipse cx="39" cy="10" rx="6" ry="17" fill="${sk}"/><ellipse cx="61" cy="10" rx="6" ry="17" fill="${sk}"/><ellipse cx="39" cy="11" rx="3" ry="12" fill="#ffb3c7"/><ellipse cx="61" cy="11" rx="3" ry="12" fill="#ffb3c7"/>`;
+  if (c.t === "alien") ears = `<line x1="40" y1="22" x2="33" y2="5" stroke="${dk}" stroke-width="2.5"/><line x1="60" y1="22" x2="67" y2="5" stroke="${dk}" stroke-width="2.5"/><circle cx="33" cy="5" r="4" fill="#ffc531"/><circle cx="67" cy="5" r="4" fill="#ffc531"/>`;
+  if (c.t === "robot") ears = `<line x1="50" y1="18" x2="50" y2="6" stroke="${dk}" stroke-width="3"/><circle cx="50" cy="5" r="4.5" fill="#ff6b8b"/><rect x="20" y="38" width="6" height="14" rx="2" fill="${dk}"/><rect x="74" y="38" width="6" height="14" rx="2" fill="${dk}"/>`;
+  if (c.t === "puppy") ears = `<path d="M26 28 Q14 34 18 58 Q26 60 30 48Z" fill="${dk}"/><path d="M74 28 Q86 34 82 58 Q74 60 70 48Z" fill="${dk}"/>`;
+  if (c.t === "fox") ears = `<path d="M26 32 L28 6 L47 22Z" fill="${sk}"/><path d="M74 32 L72 6 L53 22Z" fill="${sk}"/><path d="M28 12 L29 6 L35 11Z" fill="#fff"/><path d="M72 12 L71 6 L65 11Z" fill="#fff"/>`;
+  if (c.t === "koala") ears = `<circle cx="24" cy="30" r="13" fill="${sk}"/><circle cx="76" cy="30" r="13" fill="${sk}"/><circle cx="24" cy="30" r="7" fill="#fff" opacity=".7"/><circle cx="76" cy="30" r="7" fill="#fff" opacity=".7"/>`;
+  if (c.t === "panda") ears = `<circle cx="29" cy="22" r="9" fill="#2b2340"/><circle cx="71" cy="22" r="9" fill="#2b2340"/>`;
+  if (c.t === "unicorn") ears = `<path d="M32 26 L34 12 L42 22Z" fill="${sk}"/><path d="M68 26 L66 12 L58 22Z" fill="${sk}"/><path d="M45 20 L50 -6 L55 20Z" fill="#ffd166" stroke="#e0a100" stroke-width="1"/><path d="M46.5 14 L53.5 12 M47.5 7 L52.5 5.5" stroke="#e0a100" stroke-width="1"/>`;
+  if (c.t === "dragon") { ears = `<path d="M33 24 Q30 10 38 6 Q36 16 40 22Z" fill="#fff4d1"/><path d="M67 24 Q70 10 62 6 Q64 16 60 22Z" fill="#fff4d1"/>`;
+    back += `<path d="M30 74 Q8 58 6 80 Q16 76 18 88 Q24 80 30 86Z" fill="${dk}"/><path d="M70 74 Q92 58 94 80 Q84 76 82 88 Q76 80 70 86Z" fill="${dk}"/>`; }
+  if (c.t === "kid") ears = `<circle cx="25" cy="46" r="5" fill="${sk}"/><circle cx="75" cy="46" r="5" fill="${sk}"/>`;
+  head = robot ? `<rect x="24" y="18" width="52" height="50" rx="10" fill="${sk}" stroke="${dk}" stroke-width="2"/>`
+    : c.t === "alien" ? `<ellipse cx="50" cy="42" rx="27" ry="26" fill="${sk}"/>` : `<circle cx="50" cy="44" r="26" fill="${sk}"/>`;
+  if (c.t === "bear" || c.t === "puppy") head += `<ellipse cx="50" cy="55" rx="11" ry="8" fill="${shade(sk, 1.12)}"/>`;
+  if (c.t === "fox") head += `<path d="M30 50 Q50 72 70 50 Q60 60 50 60 Q40 60 30 50Z" fill="#fff"/>`;
+  if (c.t === "panda") head += `<ellipse cx="40" cy="45" rx="7" ry="8" fill="#2b2340" transform="rotate(-20 40 45)"/><ellipse cx="60" cy="45" rx="7" ry="8" fill="#2b2340" transform="rotate(20 60 45)"/>`;
+  if (c.t === "dragon") head += `<path d="M44 18 l3 -6 l3 6 l3 -6 l3 6" fill="#fff4d1"/><ellipse cx="45" cy="54" rx="1.6" ry="1.2" fill="${dk}"/><ellipse cx="55" cy="54" rx="1.6" ry="1.2" fill="${dk}"/>`;
+  if (c.t === "koala") head += `<ellipse cx="50" cy="51" rx="6" ry="7.5" fill="#3b3346"/>`;
+  if (c.t === "cat" || c.t === "bunny" || c.t === "bear" || c.t === "puppy" || c.t === "fox") head += `<ellipse cx="50" cy="51" rx="3" ry="2.2" fill="${c.t === "bear" ? ink : "#ff7aa2"}"/>`;
+  if (c.t === "cat") head += `<g stroke="${ink}" stroke-width="1" opacity=".55"><line x1="30" y1="52" x2="40" y2="53"/><line x1="30" y1="57" x2="40" y2="56"/><line x1="70" y1="52" x2="60" y2="53"/><line x1="70" y1="57" x2="60" y2="56"/></g>`;
+  // hair (people and aliens look best with it, animals can have a tuft)
+  if (c.h === "long") hairBack = `<path d="M24 40 Q22 82 34 86 L66 86 Q78 82 76 40 Q50 10 24 40Z" fill="${hc}"/>`;
+  if (c.h === "short") hairTop = `<path d="M25 40 Q26 15 50 16 Q74 15 75 40 Q66 26 50 28 Q36 27 25 40Z" fill="${hc}"/>`;
+  if (c.h === "long") hairTop = `<path d="M25 42 Q24 15 50 16 Q76 15 75 42 Q70 28 56 26 Q46 34 30 32Z" fill="${hc}"/>`;
+  if (c.h === "bunches") hairTop = `<circle cx="22" cy="34" r="9" fill="${hc}"/><circle cx="78" cy="34" r="9" fill="${hc}"/><path d="M25 38 Q27 16 50 17 Q73 16 75 38 Q62 27 50 29 Q38 27 25 38Z" fill="${hc}"/>`;
+  if (c.h === "curly") hairTop = [[28, 30], [36, 21], [46, 17], [56, 17], [65, 21], [72, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="${hc}"/>`).join("");
+  if (c.h === "spiky") hairTop = `<path d="M25 38 L28 18 L36 28 L41 12 L48 26 L54 10 L59 26 L66 13 L68 28 L76 20 L75 38 Q50 26 25 38Z" fill="${hc}"/>`;
+  // face
+  const E = {
+    round: `<circle cx="40" cy="44" r="4" fill="${ink}"/><circle cx="60" cy="44" r="4" fill="${ink}"/><circle cx="41.3" cy="42.6" r="1.3" fill="#fff"/><circle cx="61.3" cy="42.6" r="1.3" fill="#fff"/>`,
+    happy: `<path d="M35 45 Q40 39 45 45" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M55 45 Q60 39 65 45" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+    sparkle: `<circle cx="40" cy="44" r="6" fill="${ink}"/><circle cx="60" cy="44" r="6" fill="${ink}"/><circle cx="42" cy="41.5" r="2.2" fill="#fff"/><circle cx="62" cy="41.5" r="2.2" fill="#fff"/><circle cx="38.5" cy="46.5" r="1" fill="#fff"/><circle cx="58.5" cy="46.5" r="1" fill="#fff"/>`,
+    sleepy: `<path d="M35 44 Q40 48 45 44" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M55 44 Q60 48 65 44" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+    wink: `<circle cx="40" cy="44" r="4" fill="${ink}"/><circle cx="41.3" cy="42.6" r="1.3" fill="#fff"/><path d="M55 45 Q60 39 65 45" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+  };
+  const M = {
+    smile: `<path d="M43 56 Q50 63 57 56" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+    grin: `<path d="M41 55 Q50 55 59 55 Q57 66 50 66 Q43 66 41 55Z" fill="${ink}"/><path d="M43 56 L57 56 L56 59 L44 59Z" fill="#fff"/>`,
+    oh: `<ellipse cx="50" cy="59" rx="4" ry="5" fill="${ink}"/>`,
+    tongue: `<path d="M42 55 Q50 64 58 55" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M47 59 Q50 66 53 59Z" fill="#ff7aa2"/>`,
+    cat: `<path d="M42 56 Q46 60 50 56 Q54 60 58 56" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+  };
+  const my = ["bear", "cat", "bunny", "puppy", "fox", "koala"].includes(c.t) ? 3 : 0;
+  if (c.t === "panda") head += `<circle cx="40" cy="44" r="5.2" fill="#fff"/><circle cx="60" cy="44" r="5.2" fill="#fff"/>`;
+  face = E[c.e] + `<g transform="translate(0 ${my})">${M[c.m]}</g>` + (robot ? "" : `<circle cx="33" cy="53" r="4" fill="#ff9fb8" opacity=".55"/><circle cx="67" cy="53" r="4" fill="#ff9fb8" opacity=".55"/>`);
+  // extras
+  const A = {
+    none: "",
+    crown: `<path d="M34 20 L36 6 L43 14 L50 3 L57 14 L64 6 L66 20Z" fill="#ffc531" stroke="#e0a100" stroke-width="1.5" stroke-linejoin="round"/>`,
+    bow: `<path d="M64 22 L74 15 L75 29Z M64 22 L54 15 L53 29Z" fill="#ff5c93"/><circle cx="64" cy="22" r="3.2" fill="#e0457b"/>`,
+    cap: `<path d="M26 32 Q27 12 50 12 Q73 12 74 32Z" fill="${oc === "#ffffff" ? "#e0457b" : oc}"/><path d="M60 30 Q78 28 86 33 L74 34Z" fill="${shade(oc === "#ffffff" ? "#e0457b" : oc, .8)}"/>`,
+    glasses: `<g fill="rgba(255,255,255,.25)" stroke="${ink}" stroke-width="2"><circle cx="40" cy="44" r="8"/><circle cx="60" cy="44" r="8"/></g><line x1="48" y1="44" x2="52" y2="44" stroke="${ink}" stroke-width="2"/>`,
+    flower: `<g transform="translate(70 24)">${[0, 72, 144, 216, 288].map((r) => `<ellipse cx="0" cy="-6" rx="4" ry="6" fill="#ff8fb7" transform="rotate(${r})"/>`).join("")}<circle r="3.5" fill="#ffc531"/></g>`,
+    headphones: `<path d="M24 44 Q24 14 50 14 Q76 14 76 44" stroke="${ink}" stroke-width="4" fill="none"/><rect x="18" y="38" width="10" height="16" rx="4" fill="#7b5cff"/><rect x="72" y="38" width="10" height="16" rx="4" fill="#7b5cff"/>`,
+    wand: `<line x1="80" y1="96" x2="92" y2="66" stroke="#7a4b2a" stroke-width="3" stroke-linecap="round"/><path d="M92 58 l2.4 5 5.5.6 -4.1 3.7 1.2 5.4 -5-2.9 -5 2.9 1.2-5.4 -4.1-3.7 5.5-.6z" fill="#ffc531" stroke="#e0a100" stroke-width="1"/>`,
+    guitar: `<g transform="rotate(-30 50 90)"><rect x="48" y="58" width="4" height="26" fill="#7a4b2a"/><ellipse cx="50" cy="92" rx="11" ry="10" fill="#ff8a1f"/><ellipse cx="50" cy="84" rx="8" ry="7" fill="#ff8a1f"/><circle cx="50" cy="90" r="3" fill="#2b2340"/></g>`,
+    binoculars: `<rect x="38" y="70" width="10" height="13" rx="3" fill="#2b2340"/><rect x="52" y="70" width="10" height="13" rx="3" fill="#2b2340"/><rect x="46" y="73" width="8" height="5" fill="#2b2340"/><circle cx="43" cy="82" r="3" fill="#7fc7ff"/><circle cx="57" cy="82" r="3" fill="#7fc7ff"/>`,
+    chef: `<rect x="34" y="12" width="32" height="12" fill="#fff" stroke="#d9dce6"/><circle cx="38" cy="8" r="8" fill="#fff"/><circle cx="50" cy="4" r="9" fill="#fff"/><circle cx="62" cy="8" r="8" fill="#fff"/>`,
+    helmet: `<circle cx="50" cy="44" r="34" fill="rgba(190,230,255,.35)" stroke="#d3dbe8" stroke-width="3"/><path d="M28 24 Q36 16 46 14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`,
+    flowercrown: [26, 36, 50, 64, 74].map((x, i) => `<circle cx="${x}" cy="${[24, 17, 14, 17, 24][i]}" r="5" fill="${["#ff8fb7", "#ffc531", "#b28dff", "#7fd0ff", "#ff8fb7"][i]}"/><circle cx="${x}" cy="${[24, 17, 14, 17, 24][i]}" r="1.8" fill="#fff"/>`).join(""),
+    hearts: `<path d="M40 40 c-4-5-11-1-8 4 l8 8 l8-8 c3-5-4-9-8-4z" fill="#ff4f8b" opacity=".9"/><path d="M60 40 c-4-5-11-1-8 4 l8 8 l8-8 c3-5-4-9-8-4z" fill="#ff4f8b" opacity=".9"/><line x1="48" y1="44" x2="52" y2="44" stroke="#ff4f8b" stroke-width="2"/>`,
+    wizard: `<path d="M30 24 L52 -14 L70 24Z" fill="#5b3fd6"/><ellipse cx="50" cy="24" rx="26" ry="5" fill="#4a32b8"/><circle cx="50" cy="6" r="2.2" fill="#ffc531"/><circle cx="58" cy="14" r="1.6" fill="#ffc531"/>`,
+  };
+  acc = A[c.a] || "";
+  if (size === "face") return `<svg class="chsvg face" viewBox="8 -6 84 84" aria-hidden="true">${back}${hairBack}${ears}${head}${face}${hairTop}${acc}</svg>`;
+  return `<svg class="chsvg" viewBox="0 -16 100 136" width="${size}" height="${size * 1.36}" aria-hidden="true">${back}${legs}${body}${hairBack}${ears}${head}${face}${hairTop}${acc}</svg>`;
+}
+const charById = (id) => (S.chars || []).find((x) => x.id === id);
+const isChar = (id) => String(id).startsWith("c:");
+function thingHtml(id, size) { if (isChar(id)) { const c = charById(id.slice(2)); return c ? charSvg(c, size || 40) : ""; } return shopItem(id)?.e || ""; }
+
+// the character maker screens live in the Games card
+function charHome() {
+  stopGame();
+  const list = S.chars || [];
+  $("games").innerHTML = `${gameHead("Character maker")}
+    <p class="muted" style="margin:0 0 12px">Make your own characters, then put them in your house! ${list.length ? `You have ${list.length} of ${CH_MAX}.` : ""}</p>
+    <div class="chgrid">${list.length < CH_MAX ? `<button type="button" class="chtile new" id="chNew"><span class="plus">＋</span><b>Make a new one</b></button>` : ""}
+    ${list.map((x) => `<button type="button" class="chtile" data-ch="${x.id}">${charSvg(x, 70)}<b>${esc(x.name)}</b><small>${placedCount("c:" + x.id) ? "🏠 In a home" : "Not in a home yet"}</small></button>`).join("")}</div>
+    <h2 class="sec">Ready-made friends</h2><p class="muted" style="margin:0 0 10px">Tap a friend to add them. You can change anything about them afterwards.</p>
+    <div class="chgrid">${FRIENDS.map((x) => { const have = list.some((y) => y.from === x.id);
+      return `<button type="button" class="chtile" data-fr="${x.id}" ${have || list.length >= CH_MAX ? "disabled" : ""}>${charSvg(x, 70)}<b>${esc(x.name)}</b><small>${have ? "✓ Added" : esc(x.bio)}</small></button>`; }).join("")}</div>`;
+  wireBack();
+  document.querySelectorAll("[data-fr]").forEach((b) => b.onclick = () => { const f = FRIENDS.find((x) => x.id === b.dataset.fr);
+    const c = {...f, id: Date.now().toString(36), from: f.id}; delete c.bio; S.chars = S.chars || []; if (S.chars.length >= CH_MAX) return;
+    S.chars.push(c); gameStats().chars = (gameStats().chars || 0) + 1; const got = checkBadges(null); save(); sndFanfare(); confetti(); charSaved(c, got); });
+  if ($("chNew")) $("chNew").onclick = () => charMaker(null);
+  document.querySelectorAll("[data-ch]").forEach((b) => b.onclick = () => charMaker(b.dataset.ch));
+}
+function charMaker(editId) {
+  stopGame();
+  const old = editId ? charById(editId) : null;
+  const c = old ? {...old} : {...randomChar(), name: ""};
+  let cat = "body";
+  const CATS = [["body", "Body"], ["colour", "Colour"], ["eyes", "Eyes"], ["mouth", "Mouth"], ["hair", "Hair"], ["clothes", "Clothes"], ["extras", "Extras"]];
+  const opt = (key, val, html, label) => `<button type="button" class="chopt ${c[key] === val ? "on" : ""}" data-k="${key}" data-v="${esc(val)}" aria-label="${esc(label || val)}" aria-pressed="${c[key] === val}">${html}</button>`;
+  const prev = (key, val) => opt(key, val, charSvg({...c, [key]: val}, 46), val);
+  const sw = (key, col) => opt(key, col, `<span class="chsw" style="background:${col}"></span>`, "colour");
+  const panel = () => ({
+    body: CH.types.map(([v, e, n]) => opt("t", v, `<span class="chem">${e}</span><small>${n}</small>`, n)).join(""),
+    colour: CH.skins.map((x) => sw("c", x)).join(""),
+    eyes: CH.eyes.map((x) => prev("e", x)).join(""),
+    mouth: CH.mouths.map((x) => prev("m", x)).join(""),
+    hair: CH.hairs.map((x) => prev("h", x)).join("") + `<div class="chrow">${CH.hairc.map((x) => sw("hc", x)).join("")}</div>`,
+    clothes: CH.outfits.map((x) => prev("o", x)).join("") + `<div class="chrow">${CH.outc.map((x) => sw("oc", x)).join("")}</div>`,
+    extras: CH.accs.map((x) => prev("a", x)).join(""),
+  })[cat];
+  const render = () => {
+    $("games").innerHTML = `${gameHead(old ? "Change character" : "New character")}
+      <div class="chmake"><div class="chstage" id="chStage">${charSvg(c, 150)}</div>
+      <div class="chside"><div class="chcats" role="tablist">${CATS.map(([k, n]) => `<button type="button" role="tab" data-cat="${k}" aria-selected="${k === cat}">${n}</button>`).join("")}</div>
+      <div class="chopts">${panel()}</div></div></div>
+      <label class="lbl" for="chName" style="margin-top:12px">Name</label>
+      <input class="namein" id="chName" maxlength="14" autocomplete="off" placeholder="${esc(pick(CH.names))}" value="${esc(c.name || "")}">
+      <div class="row2" style="margin-top:12px"><button type="button" class="btn" id="chRand">🎲 Surprise me</button><button type="button" class="btn primary" id="chSave">${old ? "Save changes" : "Done!"}</button></div>
+      ${old ? `<button type="button" class="linkbtn" id="chDel" style="margin-top:10px">Delete ${esc(old.name)}</button>` : ""}`;
+    wireBack();
+    $("chName").oninput = (e) => { c.name = e.target.value; };
+    document.querySelectorAll("[data-cat]").forEach((b) => b.onclick = () => { cat = b.dataset.cat; render(); });
+    document.querySelectorAll(".chopt").forEach((b) => b.onclick = () => { c[b.dataset.k] = b.dataset.v; tone(600 + Math.random() * 300, .07); render(); });
+    $("chRand").onclick = () => { Object.assign(c, randomChar()); tone(880, .12); render(); };
+    $("chSave").onclick = () => {
+      c.name = ($("chName").value.trim() || $("chName").placeholder).slice(0, 14);
+      S.chars = S.chars || [];
+      if (old) Object.assign(old, c); else { c.id = Date.now().toString(36); S.chars.push(c); }
+      gameStats().chars = (gameStats().chars || 0) + (old ? 0 : 1);
+      const got = checkBadges(null); save(); sndFanfare(); if (!old) confetti();
+      charSaved(old ? old : c, got);
+    };
+    if ($("chDel")) { let armed = false; $("chDel").onclick = () => {
+      if (!armed) { armed = true; $("chDel").textContent = `Tap again to delete ${old.name}`; return; }
+      S.chars = S.chars.filter((x) => x.id !== old.id); if (P.avatar && P.avatar.ch === old.id) delete P.avatar.ch;
+      for (const h of S.houses) for (const r of Object.keys(h.rooms)) h.rooms[r] = h.rooms[r].filter((t) => t.id !== "c:" + old.id);
+      save(); charHome(); }; }
+  };
+  render();
+}
+function charSaved(c, got) {
+  const placed = placedCount("c:" + c.id);
+  $("games").innerHTML = `<div class="start">${charSvg(c, 150)}<h1>${esc(c.name)} is ready!</h1>
+    <p>${placed ? `${esc(c.name)} already lives in one of your homes.` : `Put ${esc(c.name)} in your house! They'll be waiting in "My things".`}</p>
+    ${got.length ? `<div class="newb" style="justify-content:center;margin-top:10px">${got.map((b) => `<div class="badge2"><div class="e">${b.e}</div><small>${esc(b.n)}</small></div>`).join("")}</div>` : ""}
+    ${placed ? "" : `<button class="go" id="chHouse" type="button">🏠 Put ${esc(c.name)} in my house</button>`}
+    <button class="alt" id="chMe" type="button">😊 Use ${esc(c.name)} as my picture</button>
+    <div class="row2" style="max-width:420px;margin:14px auto 0"><button class="btn" id="chAll" type="button">My characters</button><button class="btn" id="chMore" type="button">Make another</button></div></div>`;
+  speak(`${c.name} is ready!`).catch(() => {});
+  if ($("chHouse")) $("chHouse").onclick = () => { tab("house"); const h = houseNow(); h.rooms[h.room].push({id: "c:" + c.id, x: 50, y: 70, s: 1, f: 0}); save(); drawHouse(); };
+  $("chAll").onclick = charHome;
+  $("chMe").onclick = () => { P.avatar = P.avatar || {}; P.avatar.ch = c.id; save(); renderTop(); $("chMe").textContent = `✓ ${c.name} is your picture now`; $("chMe").disabled = true; tone(880, .15); };
+  $("chMore").onclick = () => (S.chars || []).length < CH_MAX ? charMaker(null) : charHome();
+}
+
+// ================================================================== first-time welcome and the "what shall we do?" chooser
+const INTRO = [
+  {pic: () => `<div class="introuni">${UNI}</div>`, t: (n) => `Hi ${n}! I'm Ira the unicorn.`, s: "Welcome to Kids Quiz House! Let me show you around."},
+  {pic: () => "🎯", t: () => "Play", s: "Answer questions to win stars. Listen, think, then tap!"},
+  {pic: () => "📚", t: () => "Learn", s: "Short lessons teach you clever tricks. I'll read them to you."},
+  {pic: () => "🎮", t: () => "Games", s: "Play tic-tac-toe, word tiles and more against Robo the robot."},
+  {pic: () => "🧸", t: () => "Make characters", s: "Design your very own characters."},
+  {pic: () => "🏠", t: () => "My house", s: "Spend your stars on homes and things, and decorate them with your characters!"},
+  {pic: () => "🏙️", t: () => "My town", s: "Build a whole town with roads, parks and shops. Your characters will walk around it!"},
+  {pic: () => "💡", t: () => "Stuck?", s: "Tap me under any question and I'll give you a hint."},
+];
+function introScreen(step = 0) {
+  tab("play");
+  const it = INTRO[step], last = step === INTRO.length - 1;
+  $("card").innerHTML = `<div class="start intro">
+    <div class="introdots" aria-hidden="true">${INTRO.map((_, i) => `<i class="${i === step ? "on" : ""}"></i>`).join("")}</div>
+    <div class="intropic">${it.pic()}</div>
+    <h1>${esc(it.t(P.name))}</h1><p class="introsay">${esc(it.s)}</p>
+    <div class="row2" style="max-width:420px;margin:22px auto 0">${step ? `<button class="btn" id="inBack" type="button">‹ Back</button>` : `<button class="btn" id="inSkip" type="button">Skip</button>`}
+    <button class="btn primary" id="inNext" type="button">${last ? "Let's go! ✨" : "Next ›"}</button></div></div>`;
+  speak(`${it.t(P.name)} ${it.s}`).catch(() => {});
+  if ($("inBack")) $("inBack").onclick = () => introScreen(step - 1);
+  if ($("inSkip")) $("inSkip").onclick = () => { S.introDone = true; save(); chooserScreen(); };
+  $("inNext").onclick = () => { if (last) { S.introDone = true; save(); chooserScreen(); } else introScreen(step + 1); };
+}
+function hubTiles(noRound) {
+  const list = [...(noRound ? [] : [["round", "🎯", "Play a round"]]), ["learn", "📚", "Learn"]];
+  if (S.settings.games !== false) list.push(["games", "🎮", "Games"]);
+  list.push(["chars", "🧸", "Make a character"], ["house", "🏠", "My house"], ["town", "🏙️", "My town"]);
+  return `<div class="hub">${list.map(([k, e, n]) => `<button type="button" class="hubtile" data-hub="${k}"><span aria-hidden="true">${e}</span>${n}</button>`).join("")}</div>`;
+}
+function wireHub() {
+  document.querySelectorAll("[data-hub]").forEach((b) => b.onclick = () => {
+    const k = b.dataset.hub;
+    if (k === "round") return startRound("mix");
+    if (k === "chars") { tab("games"); return charHome(); }
+    if (k === "town") { S.houseView = "town"; return tab("house"); }
+    if (k === "house") S.houseView = "home";
+    tab(k);
+  });
+}
+function chooserScreen() {
+  tab("play");
+  $("card").innerHTML = `<div class="start"><div class="introuni small">${UNI}</div><h1>What would you like to do?</h1>
+    <p>You can always switch using the buttons at the bottom.</p>${hubTiles()}</div>`;
+  speak("What would you like to do?").catch(() => {});
+  wireHub();
+}
+
+// ================================================================== my town
+// Stars build a whole town: roads, parks and buildings, the child's own homes, and their characters walking about.
+// The town grows a level as more buildings go up, which unlocks bigger land and fancier buildings.
+const TOWN_LEVELS = [{need: 0, size: 6}, {need: 3, size: 7}, {need: 6, size: 8}, {need: 10, size: 9}, {need: 15, size: 9}, {need: 22, size: 10}];
+const BUILDINGS = [
+  {id: "tree", e: "🌳", n: "Tree", p: 5, lv: 1, deco: true}, {id: "pine", e: "🌲", n: "Pine tree", p: 5, lv: 1, deco: true},
+  {id: "flowers", e: "🌷", n: "Flower bed", p: 5, lv: 1, deco: true}, {id: "bench", e: "🪑", n: "Bench", p: 8, lv: 1, deco: true},
+  {id: "playground", e: "🛝", n: "Playground", p: 30, lv: 1}, {id: "bakery", e: "🥐", n: "Bakery", p: 40, lv: 1},
+  {id: "shop", e: "🏪", n: "Corner shop", p: 50, lv: 2}, {id: "school", e: "🏫", n: "School", p: 80, lv: 2},
+  {id: "library", e: "📚", n: "Library", p: 60, lv: 2}, {id: "pond", e: "🦆", n: "Duck pond", p: 30, lv: 2},
+  {id: "icecream", e: "🍦", n: "Ice-cream shop", p: 60, lv: 3}, {id: "fountain", e: "⛲", n: "Fountain", p: 70, lv: 3},
+  {id: "fire", e: "🚒", n: "Fire station", p: 100, lv: 3}, {id: "hospital", e: "🏥", n: "Hospital", p: 120, lv: 3},
+  {id: "carousel", e: "🎠", n: "Carousel", p: 150, lv: 4}, {id: "museum", e: "🏛️", n: "Museum", p: 180, lv: 4},
+  {id: "zoo", e: "🦒", n: "Zoo", p: 200, lv: 4}, {id: "stadium", e: "🏟️", n: "Stadium", p: 250, lv: 4},
+  {id: "ferris", e: "🎡", n: "Big wheel", p: 220, lv: 5}, {id: "aquarium", e: "🐠", n: "Aquarium", p: 300, lv: 5},
+  {id: "tower", e: "🗼", n: "Lookout tower", p: 300, lv: 5}, {id: "circus", e: "🎪", n: "Circus", p: 350, lv: 5},
+  {id: "castle", e: "🏰", n: "Castle", p: 450, lv: 6}, {id: "rocket", e: "🚀", n: "Rocket base", p: 500, lv: 6},
+];
+const bld = (id) => BUILDINGS.find((b) => b.id === id);
+let townTool = null, townPick = null, walkT = null;
+
+function townState() {
+  if (!S.town) S.town = {name: "", tiles: {}, owned: {}};
+  return S.town;
+}
+const townBuilt = () => Object.values(townState().tiles).filter((t) => t.k !== "road" && !(bld(t.id) && bld(t.id).deco)).length;
+function townLevel() { const n = townBuilt(); let L = 1; TOWN_LEVELS.forEach((x, i) => { if (n >= x.need) L = i + 1; }); return L; }
+const townSize = () => TOWN_LEVELS[townLevel() - 1].size;
+const townSpare = (id) => (townState().owned[id] || 0) - Object.values(townState().tiles).filter((t) => t.id === id).length;
+const homePlaced = (i) => Object.values(townState().tiles).some((t) => t.id === "home:" + i);
+function townThing(t, i) {
+  if (t.k === "road") return "";
+  if (String(t.id).startsWith("home:")) { const h = S.houses[+t.id.slice(5)]; return h ? `<span class="tbh">${houseSvg(h, false)}</span>` : ""; }
+  return bld(t.id) ? `<span class="tbe">${bld(t.id).e}</span>` : "";
+}
+function roadSvg(x, y) {
+  const T = townState().tiles, r = (a, b) => T[`${a},${b}`] && T[`${a},${b}`].k === "road";
+  const up = r(x, y - 1), rt = r(x + 1, y), dn = r(x, y + 1), lf = r(x - 1, y);
+  const arms = [[up, "M30 0 h40 v50 h-40z", "M50 4 v26"], [rt, "M50 30 h50 v40 h-50z", "M70 50 h26"], [dn, "M30 50 h40 v50 h-40z", "M50 70 v26"], [lf, "M0 30 h50 v40 h-50z", "M4 50 h26"]];
+  return `<svg viewBox="0 0 100 100" class="rd" aria-hidden="true"><rect x="28" y="28" width="44" height="44" rx="${up || rt || dn || lf ? 2 : 14}" fill="#8e94a8"/>`
+    + arms.filter((a) => a[0]).map((a) => `<path d="${a[1]}" fill="#8e94a8"/><path d="${a[2]}" stroke="#fff" stroke-width="3" stroke-dasharray="7 6" opacity=".8"/>`).join("") + `</svg>`;
+}
+
+function drawTown() {
+  stopWalkers();
+  const T = townState(), L = townLevel(), N = townSize(), next = TOWN_LEVELS[L];
+  const pop = (S.chars || []).length + Object.values(T.tiles).filter((t) => String(t.id).startsWith("home:")).length * 3 + townBuilt();
+  let cells = "";
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const t = T.tiles[`${x},${y}`];
+    cells += `<button type="button" class="tc ${(x + y) % 2 ? "g2" : ""} ${t && t.k === "road" ? "road" : ""} ${t && t.k !== "road" ? "full" : ""}" data-x="${x}" data-y="${y}" aria-label="${t ? (t.k === "road" ? "Road" : esc(t.k === "home" ? "Home" : (bld(t.id) || {}).n || "")) : "Empty land"}">${t && t.k === "road" ? roadSvg(x, y) : ""}${t ? townThing(t) : ""}</button>`;
+  }
+  const homes = S.houses.map((h, i) => homePlaced(i) ? "" : `<button type="button" class="tpal ${townPick === "home:" + i ? "on" : ""}" data-pick="home:${i}"><span class="tbh">${houseSvg(h, false)}</span><small>${esc(HOUSES[h.type].name)}</small></button>`).join("");
+  const mine = BUILDINGS.filter((b) => townSpare(b.id) > 0).map((b) => `<button type="button" class="tpal ${townPick === b.id ? "on" : ""}" data-pick="${b.id}"><span>${b.e}</span><small>${esc(b.n)} ×${townSpare(b.id)}</small></button>`).join("");
+  const shop = BUILDINGS.map((b) => { const lock = b.lv > L;
+    return `<button type="button" class="item ${lock ? "lockd" : ""}" data-tbuy="${b.id}" ${lock || S.points < b.p ? "disabled" : ""}><div class="e">${lock ? "🔒" : b.e}</div><div class="n">${esc(b.n)}</div><div class="p">${lock ? `Town level ${b.lv}` : "⭐ " + b.p}</div></button>`; }).join("");
+  $("v-house").innerHTML = `${houseSwitch("town")}
+  <div class="card">
+    <div class="townhead"><button type="button" class="townname" id="tName">${esc(T.name || `${P.name}'s Town`)} ✏️</button>
+      <span class="tlv">Level ${L}</span><span class="muted">👥 ${pop} people</span></div>
+    <div class="tbar"><i style="width:${next ? Math.min(100, (townBuilt() - TOWN_LEVELS[L - 1].need) / (next.need - TOWN_LEVELS[L - 1].need) * 100) : 100}%"></i></div>
+    <p class="muted" style="margin:4px 0 10px">${next ? `Build ${next.need - townBuilt()} more building${next.need - townBuilt() === 1 ? "" : "s"} to reach level ${L + 1}: bigger land and new buildings!` : "Your town is the biggest it can be. Amazing!"} (Trees and flowers don't count.)</p>
+    <div class="townwrap"><div class="town" id="town" style="--n:${N}">${cells}</div><div class="walkers" id="walkers"></div></div>
+    <p class="sline" id="tMsg">${townTool === "road" ? "Tap the land to lay roads. Tap a road to remove it." : townTool === "move" ? "Tap a building to pick it up." : townPick ? "Now tap empty land to build it!" : "Pick something below, then tap where it goes. Tap a building to see it."}</p>
+    <div class="ttools"><button type="button" class="btn ${townTool === "road" ? "primary" : ""}" id="tRoad">🛣️ Roads (free)</button><button type="button" class="btn ${townTool === "move" ? "primary" : ""}" id="tMove">✋ Move</button>${townTool || townPick ? `<button type="button" class="btn" id="tDone">✓ Done</button>` : ""}</div>
+    ${homes || mine ? `<h3 class="tsub">Ready to build</h3><div class="tray">${homes}${mine}</div>` : ""}
+  </div>
+  <h2 class="sec">Town shop</h2><p class="muted" style="margin:0">You have ⭐ ${S.points}. New buildings unlock as your town grows.</p>
+  <div class="shop">${shop}</div>`;
+  wireHouseSwitch();
+  $("tName").onclick = () => { const v = prompt("What's your town called?", T.name || `${P.name}'s Town`); if (v && v.trim()) { T.name = v.trim().slice(0, 24); save(); drawTown(); } };
+  $("tRoad").onclick = () => { townTool = townTool === "road" ? null : "road"; townPick = null; drawTown(); };
+  $("tMove").onclick = () => { townTool = townTool === "move" ? null : "move"; townPick = null; drawTown(); };
+  if ($("tDone")) $("tDone").onclick = () => { townTool = null; townPick = null; drawTown(); };
+  document.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { townPick = townPick === b.dataset.pick ? null : b.dataset.pick; townTool = null; drawTown(); });
+  document.querySelectorAll("[data-tbuy]").forEach((b) => b.onclick = () => { const it = bld(b.dataset.tbuy);
+    if (!it || it.lv > townLevel() || S.points < it.p) return;
+    S.points -= it.p; T.owned[it.id] = (T.owned[it.id] || 0) + 1; townPick = it.id; townTool = null; save(); renderTop(); sndRight();
+    speak(`You bought a ${it.n}! Now tap where to build it.`).catch(() => {}); drawTown(); $("town").scrollIntoView({behavior: "smooth", block: "center"}); });
+  document.querySelectorAll(".tc").forEach((c) => c.onclick = () => townTap(+c.dataset.x, +c.dataset.y));
+  startWalkers();
+}
+
+function townTap(x, y) {
+  const T = townState(), key = `${x},${y}`, t = T.tiles[key], before = townLevel();
+  if (townTool === "road") { if (!t) T.tiles[key] = {k: "road"}; else if (t.k === "road") delete T.tiles[key]; else return; tone(520, .05); save(); return drawTown(); }
+  if (townTool === "move") { if (t && t.k !== "road") { delete T.tiles[key]; townPick = t.id; townTool = null; tone(440, .08); save(); drawTown(); } return; }
+  if (townPick) {
+    if (t) { $("tMsg").textContent = "That spot is taken. Pick empty land!"; return; }
+    T.tiles[key] = {k: String(townPick).startsWith("home:") ? "home" : "b", id: townPick};
+    const left = String(townPick).startsWith("home:") ? 0 : townSpare(townPick);
+    if (!left) townPick = null;
+    tone(660, .08); tone(990, .1, .06); save();
+    const after = townLevel();
+    if (after > before) { const got = checkBadges(null); save(); renderTop(); sndFanfare(); confetti();
+      speak(`Hooray! Your town grew to level ${after}. ${TOWN_LEVELS[after - 1].size > TOWN_LEVELS[before - 1].size ? "You've got more land, and " : ""}new buildings are unlocked!`).catch(() => {});
+      drawTown(); $("tMsg").textContent = `🎉 Level ${after}! New buildings unlocked in the shop.${got.length ? " New badge: " + got.map((b) => b.n).join(", ") + "!" : ""}`; return; }
+    return drawTown();
+  }
+  if (t && t.k === "home") { const i = +t.id.slice(5); if (S.houses[i]) { S.active = i; S.houseView = "home"; save(); return drawHouse(); } }
+  if (t && t.k === "b") { const b = bld(t.id); $("tMsg").textContent = `${b.e} ${b.n}. Tap ✋ Move to move it.`; speak(b.n).catch(() => {}); }
+}
+
+// characters stroll along the roads (or the grass if there are no roads yet)
+function stopWalkers() { clearInterval(walkT); walkT = null; }
+function startWalkers() {
+  const box = $("walkers"); if (!box) return;
+  const chars = (S.chars || []).slice(0, 6); if (!chars.length) return;
+  const N = townSize(), T = townState().tiles;
+  const spots = () => { const roads = Object.entries(T).filter(([, t]) => t.k === "road").map(([k]) => k.split(",").map(Number));
+    if (roads.length) return roads; const free = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!T[`${x},${y}`]) free.push([x, y]); return free.length ? free : [[0, 0]]; };
+  const pos = chars.map(() => pick(spots()));
+  box.innerHTML = chars.map((c) => `<span class="walker">${charSvg(c, "face")}</span>`).join("");
+  const els = [...box.children];
+  const place = () => els.forEach((el, i) => { el.style.left = `${(pos[i][0] + .5) / N * 100}%`; el.style.top = `${(pos[i][1] + .5) / N * 100}%`; });
+  place();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  walkT = setInterval(() => {
+    if (!$("walkers")) return stopWalkers();
+    const sp = spots(), set = new Set(sp.map((p) => p.join(",")));
+    pos.forEach((p, i) => { const steps = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [p[0] + dx, p[1] + dy]).filter((q) => set.has(q.join(",")));
+      if (steps.length) pos[i] = pick(steps); else pos[i] = pick(sp); });
+    place();
+  }, 1800);
+}
+
+// switch between inside a home and the whole town
+function houseSwitch(on) {
+  return `<div class="hswitch" role="tablist"><button type="button" role="tab" data-hv="home" aria-selected="${on === "home"}">🏠 My homes</button><button type="button" role="tab" data-hv="town" aria-selected="${on === "town"}">🏙️ My town</button></div>`;
+}
+function wireHouseSwitch() {
+  document.querySelectorAll("[data-hv]").forEach((b) => b.onclick = () => { S.houseView = b.dataset.hv; townTool = null; townPick = null; save(); drawHouse(); });
+}
+
 // ================================================================== tabs + boot
 function tab(name) {
   for (const t of ["play", "learn", "games", "house", "parent"]) { $("v-" + t).hidden = t !== name; $("t-" + t).setAttribute("aria-pressed", t === name); }
   if (name !== "play") { lockId++; try { synth?.cancel(); } catch (e) {} }
   if (name !== "games") stopGame();
+  if (name !== "house") stopWalkers();
   $("t-games").hidden = S.settings.games === false;
   if (name === "games") drawGames();
   if (name === "house") drawHouse();

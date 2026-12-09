@@ -44,3 +44,9 @@ Telugu words, numbers and letters live in `telugu.js`. Check them with a Telugu 
 
 ## Games
 The Games tab has Memory match, Bubble pop, Copy the colours, Tic-tac-toe and Word tiles. `words.js` is the word list for Word tiles (about 10,000 common words, with rude and grown-up words removed). Games give at most 30 stars a day; Grown-ups can hide the tab or unlock it only after a quiz round.
+
+## Characters and welcome tour
+New players see a short welcome tour, then a "What would you like to do?" chooser. The Character maker (in Games, the home screen and My house) lets children design up to 12 characters and place them in their homes like furniture. Grown-ups can replay the tour.
+
+## My town
+In My house, the "My town" switch opens a town map. Children spend stars on town buildings, lay roads for free, and place their own homes. The town levels up as buildings go up, unlocking bigger land and new buildings, and their characters walk around the roads.
