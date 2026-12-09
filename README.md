@@ -5,7 +5,7 @@ A read-aloud learning quiz for ages 4 to 12: maths, spelling, science, geography
 ## Put it online with GitHub Pages
 
 1. On github.com, click **+** → **New repository**. Name it `kids-quiz`, choose **Public**, and click **Create repository**.
-2. Click **uploading an existing file**, drag in everything: the `fonts` folder and the files `index.html`, `privacy.html`, `sw.js`, `questions.js`, `lessons.js`, `icon.png`, `icon-512.png`, `manifest.webmanifest`, `README.md`), and click **Commit changes**.
+2. Click **uploading an existing file**, drag in everything: the `fonts` folder and the files `index.html`, `privacy.html`, `sw.js`, `telugu.js`, `questions.js`, `lessons.js`, `icon.png`, `icon-512.png`, `manifest.webmanifest`, `README.md`), and click **Commit changes**.
 3. Go to **Settings** → **Pages**. Under "Build and deployment", set **Source** to **Deploy from a branch**, choose **main** and **/ (root)**, and click **Save**.
 4. After a minute or two, it's live at `https://<your-username>.github.io/kids-quiz/`
 
@@ -36,3 +36,7 @@ Everything is saved on the device only. See `privacy.html`, which is linked from
 ## Offline
 
 `sw.js` keeps a copy of the game on the device after the first visit, so it works without internet. If you add or rename files, add them to the list in `sw.js` and change `VERSION` (e.g. to `kqh-v2`).
+
+## Telugu
+
+Telugu words, numbers and letters live in `telugu.js`. Check them with a Telugu speaker and edit any line to match how your family says it. Turn Telugu on per child in Grown-ups → Topics, and record your own voice for each word under Grown-ups → Telugu.

@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
 <style>
 @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
@@ -133,6 +133,30 @@ button.slot{padding:0;cursor:pointer;color:var(--ink)}
 .spellctl .btn{font:600 17px Fredoka,sans-serif;padding:10px 18px;border-radius:999px}
 .spellctl .go{margin:0}
 .pip{position:fixed;inset:0;margin:0 auto;max-width:760px;background:#fffdf6;z-index:20;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ira{display:flex;align-items:center;gap:10px;margin:12px 0 2px}
+.iraface{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:#fbe9ff;box-shadow:0 3px 0 #e3c4f0;padding:5px;cursor:pointer}
+.iraface .uni{width:100%;height:100%;display:block;transform-origin:50% 80%}
+.iraacts{display:flex;gap:6px;flex:1;min-width:0}
+.iact{flex:1 1 0;min-width:0;border:0;background:#fff4d1;box-shadow:0 3px 0 #f0d58a;border-radius:14px;padding:6px 2px;min-height:56px;font:600 12.5px/1.1 Fredoka,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;text-align:center}
+.iact span{font-size:22px;line-height:1}
+@media (min-width:600px){.iact{font-size:15px;min-height:60px}}
+.iact:active,.iraface:active{transform:translateY(2px);box-shadow:none}
+.iact.on{background:#ff6b8b;color:#fff;box-shadow:0 3px 0 #d94a6b}
+.bubble{position:relative;margin:10px 0 6px;background:#fbe9ff;border-radius:18px;padding:11px 15px;font:600 17px/1.35 Nunito,sans-serif;color:var(--ink)}
+.bubble::before{content:"";position:absolute;left:22px;top:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#fbe9ff}
+.bubble.pop{animation:bpop .3s ease-out}
+@keyframes bpop{0%{transform:scale(.92);opacity:.3}100%{transform:none;opacity:1}}
+.iraface.wiggle{animation:wig .5s ease-in-out 3}
+@keyframes wig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s ease-in-out infinite}
+@keyframes talk{50%{transform:translateY(-3px) rotate(-5deg) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.iraface.wiggle,body.talking .iraface .uni,body.talking .explain .owl .uni,.bubble.pop{animation:none}}
+.voicebox{margin:10px 0 14px;padding:12px 14px;border-radius:16px;background:#f6f3ff}
+.voicebox h3{margin:0 0 8px;font:700 17px Fredoka,sans-serif}
+.voicebox label{display:flex;align-items:center;gap:10px;margin:6px 0}
+.voicebox select{flex:1;min-width:0;font:inherit;padding:8px;border-radius:10px;border:1px solid #d8d3ea;background:#fff}
+.voicebox input[type=range]{flex:1}
+.voicebox .small{font-size:14px;margin:8px 0 0}
 .piphead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .piphead .o{font-size:40px;line-height:1}
 .piphead h3{margin:0;font:700 22px Fredoka,sans-serif;flex:1}
@@ -221,6 +245,57 @@ button.slot{padding:0;cursor:pointer;color:var(--ink)}
 .house svg{display:block;width:100%;height:auto;border-radius:16px}
 .offline{background:#1d2340;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none}
 @media (max-width:440px){.brand{font-size:21px}}
+.tebig{font-size:84px;line-height:1.15;text-align:center;margin:0 0 10px}
+.opts.te .opt{font-size:32px;text-align:center}
+.optwrap{display:flex;gap:6px}.optwrap .opt{flex:1;overflow-wrap:anywhere}
+@media (max-width:560px){.opts.withhear{grid-template-columns:1fr}}
+.hear{flex:none;width:52px;border:3px solid var(--line);background:#fff4d1;border-radius:16px;font-size:20px}
+.tewords{display:grid;gap:10px;max-width:420px;margin:10px auto 4px}
+.teword{display:grid;grid-template-columns:52px 1fr 30px;align-items:center;gap:10px;text-align:left;border:3px solid var(--line);background:#fff;border-radius:18px;padding:10px 14px}
+.teword .e{font-size:36px;text-align:center}.teword b{font:600 22px Fredoka,sans-serif}.teword small{grid-column:2;color:var(--ink2);font-size:15px;margin-top:-6px}
+.teword span:last-child{grid-row:1/3;grid-column:3;font-size:20px}
+.reclist{display:grid;gap:6px;margin-top:6px}.recrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff}
+.recrow .w{font-weight:800}.recrow .w small{font-weight:600;color:var(--ink2)}.recrow .b{display:flex;gap:6px}.recrow .b button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:800}
+.recrow .b button.rec{background:var(--berry);border-color:var(--berry);color:#fff}.recrow .b button.on{background:#2bb673;border-color:#2bb673}
+details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-serif;cursor:pointer}
+.avt{position:relative;border-radius:50%;display:inline-grid;place-items:center;flex:none;line-height:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.avt i{position:absolute;top:-10%;right:-12%;font-style:normal;line-height:1}
+.player .avt{font-size:20px}
+.avbtn{border:0;background:none;display:inline-grid;justify-items:center;gap:4px;cursor:pointer;padding:0}
+.avbtn small{font:600 13px Fredoka,sans-serif;color:var(--ink2)}
+.avgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.avgrid button{width:56px;height:56px;border-radius:16px;border:3px solid var(--line);background:#fff;font-size:30px;line-height:1}
+.avgrid button[aria-pressed=true]{border-color:var(--berry);box-shadow:0 0 0 3px #ffd6e0}
+.avgrid.acc button{width:84px;height:74px;display:grid;place-items:center;gap:0;padding:4px}
+.avgrid.acc button small{font:600 12px Fredoka,sans-serif;color:var(--ink2)}
+.avgrid button:disabled{opacity:.4}
+.roomtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.roomtabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 15px Fredoka,sans-serif}
+.roomtabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stage{position:relative;aspect-ratio:4/3;width:100%;border-radius:18px;overflow:hidden;container-type:inline-size;touch-action:none;user-select:none;-webkit-user-select:none;background:#fff;box-shadow:inset 0 0 0 3px rgba(0,0,0,.06)}
+.stage>div{position:absolute}
+.rw{inset:0 0 32% 0}.rf{inset:68% 0 0 0;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 14%)!important}
+.rt{left:0;right:0;top:66%;height:2.2%}
+.rwin{top:12%;width:24%;height:28%;background:linear-gradient(#bfe6ff,#e8f7ff);border:1.6cqw solid #fff;border-radius:6px;box-shadow:0 0 0 2px rgba(0,0,0,.08)}
+.rwin.round{border-radius:50%;width:20%;height:26.6%}.rwin.night{background:radial-gradient(circle at 30% 30%,#fff 0 1%,transparent 2%),radial-gradient(circle at 70% 60%,#fff 0 1%,transparent 2%),#1b1f4b}
+.rug{left:30%;right:30%;top:80%;height:12%;border-radius:50%;opacity:.35}
+.rs{inset:0}.rg{left:0;right:0;top:72%;bottom:0}.rsea{left:0;right:0;top:62%;height:14%;background:#4fc3f7}
+.sun{right:8%;top:8%;width:12%;aspect-ratio:1;border-radius:50%;background:#ffc531}
+.earth{left:8%;top:8%;width:10%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2bb673 0 22%,#4fc3f7 23%)}
+.stars{inset:0 0 30% 0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:9% 12%;opacity:.7}
+.rhouse{left:2%;bottom:24%;width:52%;opacity:.95}.rhouse svg{display:block;width:100%;height:auto}
+.empty{left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(255,255,255,.85);border:3px dashed var(--berry);color:var(--berry2);border-radius:16px;padding:8px 14px;font:600 4cqw Fredoka,sans-serif;white-space:nowrap}
+.thing{transform:translate(-50%,-50%) scale(var(--s));font-size:13cqw;line-height:1;cursor:grab;touch-action:none;padding:1cqw;border-radius:12px;transition:filter .15s}
+.thing span{display:block}
+.thing.sel{outline:3px dashed var(--berry);outline-offset:2px;background:rgba(255,255,255,.35)}
+.thing.drag{cursor:grabbing;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}.thing.leaving{opacity:.4}
+.tools{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px;min-height:4px}
+.tools button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:6px 10px;font-size:20px;display:grid;justify-items:center;min-width:64px}
+.tools button small{font:600 12px Fredoka,sans-serif;color:var(--ink2)}
+.tray{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;touch-action:pan-x;scroll-snap-type:x proximity}
+.tthing{flex:0 0 auto;position:relative;width:72px;height:72px;border:3px solid var(--line);background:#fff;border-radius:18px;font-size:38px;line-height:1;touch-action:pan-x;scroll-snap-align:start}
+.tthing small{position:absolute;right:4px;bottom:2px;font:700 12px Fredoka,sans-serif;color:#137a48}
+.ghost{position:fixed;z-index:60;font-size:56px;transform:translate(-50%,-60%);pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
 .lvgrid select{font:16px Nunito,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px}
 </style>
 </head>
@@ -250,6 +325,7 @@ button.slot{padding:0;cursor:pointer;color:var(--ink)}
 
 <script src="questions.js"></script>
 <script src="lessons.js"></script>
+<script src="telugu.js"></script>
 <script>
 {
 // ================================================================== helpers
@@ -273,7 +349,7 @@ const AV_COLOURS = ["#e0457b", "#7b5cff", "#1fa6e0", "#2bb673", "#ff8a1f", "#c77
 const band = (age) => age <= 6 ? 0 : age <= 8 ? 1 : age <= 10 ? 2 : 3;
 const startLevel = (age) => band(age) * 3 + 1;
 const qRank = (q) => band(q.age) * 3 + (q.d || 1);
-const KIND_INFO = {math: {name: "Maths", colour: "#1fa6e0"}, spell: {name: "Spelling", colour: "#ff8a1f"}};
+const KIND_INFO = {math: {name: "Maths", colour: "#1fa6e0"}, spell: {name: "Spelling", colour: "#ff8a1f"}, telugu: {name: "Telugu", colour: "#d35400"}};
 const info = (k) => KIND_INFO[k] || TOPICS[k] || {name: k, colour: "#7b5cff"};
 
 // ================================================================== storage: players on this device
@@ -284,11 +360,11 @@ let S = null;          // current player's state (P.S)
 let saveTimer = null;
 
 function freshState(age) {
-  const L = startLevel(age), topics = {math: true, spell: true};
-  const levels = {math: L, spell: L};
+  const L = startLevel(age), topics = {math: true, spell: true, telugu: false};
+  const levels = {math: L, spell: L, telugu: 1};
   for (const t of Object.keys(TOPICS)) { topics[t] = t === "shows" ? age <= 8 : true; levels[t] = L; }
   return {points: 0, levels, run: {}, miss: {}, owned: [], wall: "#fff1b8", roof: "#e0457b", custom: [],
-    settings: {read: true, pip: true, sounds: true, topics}, stats: {asked: 0, first: 0}, recent: [], pipLog: [], session: null, turn: 0, triviaTurn: 0,
+    settings: {read: true, pip: true, sounds: true, teLetters: false, topics}, stats: {asked: 0, first: 0}, recent: [], pipLog: [], session: null, turn: 0, triviaTurn: 0,
     skills: {}, mistakes: {}, days: {}, lessonsDone: [], badges: [], rounds: 0, graduated: 0, round: null, paused: null};
 }
 function load() {
@@ -301,34 +377,161 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) saveN
 
 // ================================================================== voice (the device's own)
 const synth = window.speechSynthesis || null;
-let voice = null;
+let voice = null, teVoice = null;
+// voice choice is a per-device setting (kept in this browser only)
+const VKEY = "kqhVoice";
+let vPref = {}; try { vPref = JSON.parse(localStorage.getItem(VKEY) || "{}") || {}; } catch (e) {}
+function saveVPref() { try { localStorage.setItem(VKEY, JSON.stringify(vPref)); } catch (e) {} }
+const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|ralph|fred\b|junior|kathy|princess|grandma|grandpa/i;
+function voiceScore(v) {
+  const n = v.name.toLowerCase(); let s;
+  if (v.lang === "en-AU" || v.lang === "en_AU") s = 30; else if (/^en[-_]GB/i.test(v.lang)) s = 22; else if (/^en[-_](NZ|IE|US)/i.test(v.lang)) s = 14; else if (/^en/i.test(v.lang)) s = 8; else return -1;
+  if (NOVELTY.test(n)) return -1;
+  if (/premium/.test(n)) s += 60; else if (/enhanced/.test(n)) s += 45;
+  if (/siri/.test(n)) s += 40; if (/natural|neural|online/.test(n)) s += 50; if (/google/.test(n)) s += 20; if (/compact|espeak/.test(n)) s -= 25;
+  return s;
+}
+const niceVoice = (v) => voiceScore(v) >= 70;
+function englishVoices() { return synth ? synth.getVoices().filter((v) => voiceScore(v) > 0).sort((a, b) => voiceScore(b) - voiceScore(a)) : []; }
 function pickVoice() {
   if (!synth) return;
   const vs = synth.getVoices();
-  voice = vs.find((v) => v.lang === "en-AU") || vs.find((v) => v.lang === "en-GB") || vs.find((v) => /^en/.test(v.lang)) || null;
+  teVoice = vs.find((v) => /^te/i.test(v.lang)) || null;
+  const list = englishVoices();
+  voice = (vPref.name && list.find((v) => v.name === vPref.name)) || list[0] || null;
 }
-if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
-function speak(text, rate = 0.92) {
-  if (!synth || !S || !S.settings.read) return Promise.reject();
+if (synth) { pickVoice(); synth.onvoiceschanged = () => { pickVoice(); if ($("vSel")) fillVoices(); }; }
+function fillVoices() {
+  const sel = $("vSel"); if (!sel) return;
+  const list = englishVoices();
+  sel.innerHTML = list.length ? list.map((v) => `<option value="${esc(v.name)}" ${voice && v.name === voice.name ? "selected" : ""}>${niceVoice(v) ? "⭐ " : ""}${esc(v.name)} (${esc(v.lang)})</option>`).join("") : `<option>Loading voices…</option>`;
+  const good = list.some(niceVoice);
+  $("vTip").innerHTML = (good ? "Voices with ⭐ sound the most natural. " : "This device only has basic voices right now. ")
+    + "<b>To get a much more natural voice on an iPad or iPhone:</b> Settings → Accessibility → Spoken Content → Voices → English → choose a voice marked <b>Enhanced</b> or <b>Premium</b> (for example Karen or Lee) and download it. Then close and reopen the game and pick it here.";
+}
+function wireVoicePicker() {
+  if (!$("vSel")) return;
+  fillVoices();
+  $("vRate").value = vPref.rate || 1; $("vPitch").value = vPref.pitch || 1.1;
+  $("vSel").onchange = (e) => { vPref.name = e.target.value; saveVPref(); pickVoice(); };
+  $("vRate").onchange = (e) => { vPref.rate = +e.target.value; saveVPref(); };
+  $("vPitch").onchange = (e) => { vPref.pitch = +e.target.value; saveVPref(); };
+  $("vTest").onclick = () => { const was = S.settings.read; S.settings.read = true; speak(`Hi ${P.name}! I'm Ira the unicorn. Let's learn something amazing today!`).catch(() => {}); S.settings.read = was; };
+}
+// Ira bounces while anyone is talking
+let talkT = null;
+function markTalking() {
+  document.body.classList.add("talking"); clearInterval(talkT);
+  let quiet = 0; talkT = setInterval(() => { if (synth && (synth.speaking || synth.pending)) quiet = 0; else if (++quiet > 2) { document.body.classList.remove("talking"); clearInterval(talkT); } }, 200);
+}
+function speak(text, rate = 0.95) {
+  if (Array.isArray(text)) return sayAll(text, rate);
+  text = String(text).replace(/[ఀ-౿]+/g, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
+  if (!synth || !S || !S.settings.read || !text) return Promise.reject();
+  // one short sentence at a time sounds much more natural than one long run
+  const parts = text.match(/[^.!?]+[.!?]*["')]*\s*/g) || [text];
   return new Promise((res, rej) => {
     try {
       synth.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "en-AU"; u.rate = rate; u.pitch = 1.05;
-      u.onend = () => res(); u.onerror = () => rej();
-      synth.speak(u);
-      setTimeout(res, 1500 + text.length * 110);
+      parts.forEach((t, i) => {
+        const u = new SpeechSynthesisUtterance(t.trim());
+        if (voice) u.voice = voice;
+        u.lang = voice ? voice.lang : "en-AU"; u.rate = rate * (vPref.rate || 1); u.pitch = vPref.pitch || 1.1;
+        if (i === parts.length - 1) { u.onend = () => res(); u.onerror = () => rej(); }
+        synth.speak(u);
+      });
+      markTalking();
+      setTimeout(res, 1500 + text.length * 110 / (vPref.rate || 1));
     } catch (e) { rej(e); }
   });
 }
 
+// ---------- family voice recordings (kept on this device in IndexedDB)
+let recSet = new Set(), playing = null;
+const adb = (() => { let p; return () => p || (p = new Promise((res, rej) => { const q = indexedDB.open("kqh-audio", 1);
+  q.onupgradeneeded = () => q.result.createObjectStore("clips"); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); })); })();
+function idb(mode, fn) { return adb().then((db) => new Promise((res, rej) => { const tx = db.transaction("clips", mode), req = fn(tx.objectStore("clips"));
+  tx.oncomplete = () => res(req ? req.result : undefined); tx.onerror = () => rej(tx.error); })); }
+const audioGet = (k) => idb("readonly", (st) => st.get(k)), audioPut = (k, b) => idb("readwrite", (st) => st.put(b, k)), audioDel = (k) => idb("readwrite", (st) => st.delete(k));
+function loadRecSet() { try { idb("readonly", (st) => st.getAllKeys()).then((k) => { recSet = new Set(k || []); }).catch(() => {}); } catch (e) {} }
+function playBlob(blob) {
+  return new Promise((res) => { try { playing?.pause(); const url = URL.createObjectURL(blob), a = new Audio(url); playing = a;
+    a.onended = a.onerror = () => { URL.revokeObjectURL(url); res(); }; a.play().catch(() => res()); setTimeout(res, 8000); } catch (e) { res(); } });
+}
+async function playTe(item, rate = 0.85) {
+  if (!item) return;
+  if (recSet.has(item.key)) { try { const b = await audioGet(item.key); if (b) return playBlob(b); } catch (e) {} }
+  if (teVoice && S.settings.read) return new Promise((res) => { try { synth.cancel(); const u = new SpeechSynthesisUtterance(item.te); u.voice = teVoice; u.lang = teVoice.lang; u.rate = rate;
+    u.onend = u.onerror = () => res(); synth.speak(u); setTimeout(res, 4000); } catch (e) { res(); } });
+  return speak(item.tr.replace(/\(.*\)/, ""), 0.8).catch(() => {});
+}
+async function sayAll(parts, rate) {
+  for (const p of parts) { if (p == null) continue; if (typeof p === "string") await speak(p, rate).catch(() => {}); else await playTe(p.te, rate); }
+}
+const sayText = (x) => Array.isArray(x) ? x.map((p) => typeof p === "string" ? p : p && p.te ? p.te.tr : "").join(" ") : String(x || "");
+
+// ================================================================== Telugu (listening first)
+const LESSONS = window.QUIZ_LESSONS || [];
+const TEL = window.QUIZ_TELUGU || {vowels: [], consonants: [], numbers: [], words: {}};
+const TE_ITEMS = {};
+for (const [sk, list] of Object.entries(TEL.words)) TE_ITEMS[sk] = list.map(([te, tr, en, emoji]) => ({key: "te:" + te, te, tr, en, emoji}));
+TE_ITEMS.te_numbers = TEL.numbers.map(([n, te, tr]) => ({key: "te:" + te, te, tr, en: String(n), emoji: String(n), num: n}));
+TE_ITEMS.te_vowels = TEL.vowels.map(([l, snd, ex, exTr, mean, pic]) => ({key: "tl:" + l, te: l, tr: snd, en: `"${snd}" as in ${exTr} (${mean})`, emoji: pic, letter: true, ex: {te: ex, tr: exTr, mean, pic}}));
+TE_ITEMS.te_consonants = TEL.consonants.map(([l, snd]) => ({key: "tl:" + l, te: l, tr: snd, en: `"${snd}"`, emoji: l, letter: true}));
+TE_ITEMS.te_digits = TEL.numbers.map(([n, te, tr, d]) => ({key: "te:" + te, te, tr, en: String(n), emoji: d, digit: d, num: n}));
+const TE_NAMES = {te_family: "Family", te_numbers: "Counting 1 to 10", te_animals: "Animals", te_things: "Food and things", te_colours: "Colours", te_body: "My body", te_phrases: "Saying hello",
+  te_vowels: "Telugu vowels", te_consonants: "Telugu consonants", te_digits: "Telugu number shapes"};
+const TE_PICS = {te_family: "👨‍👩‍👧", te_numbers: "🔢", te_animals: "🐾", te_things: "🥭", te_colours: "🎨", te_body: "👀", te_phrases: "🙏", te_vowels: "అ", te_consonants: "క", te_digits: "౧"};
+const TE_LETTER_SKILLS = ["te_vowels", "te_consonants", "te_digits"];
+// lessons made from the word lists: 3 words a screen, each one playable
+for (const sk of Object.keys(TE_NAMES)) {
+  const items = TE_ITEMS[sk] || [], steps = [];
+  for (let i = 0; i < items.length; i += 3) { const g = items.slice(i, i + 3);
+    steps.push([g.map((x) => x.digit || (x.letter ? x.te : x.emoji)).join(" "), g.map((x) => x.letter ? `${x.te} says ${x.tr}` : x.digit ? `${x.digit} is ${x.en}` : `${x.tr} means ${x.en}`).join(". ") + ".", g]); }
+  LESSONS.push({id: sk, subject: "telugu", ages: [4, 12], pic: TE_PICS[sk], title: TE_NAMES[sk], letters: TE_LETTER_SKILLS.includes(sk),
+    steps: [[TE_PICS[sk], TE_LETTER_SKILLS.includes(sk) ? "Listen to each one, then say it out loud. Tap a word to hear it again." : "Listen to each word, then say it out loud. Tap a word to hear it again."], ...steps]});
+}
+const TE_LEVEL_SKILLS = {1: ["te_family", "te_numbers"], 2: ["te_family", "te_numbers", "te_animals"], 3: ["te_animals", "te_things", "te_numbers"], 4: ["te_things", "te_colours", "te_body"],
+  5: ["te_colours", "te_body", "te_phrases", "te_numbers"]};
+function teSkillsFor(L) {
+  const base = TE_LEVEL_SKILLS[L] || ["te_family", "te_numbers", "te_animals", "te_things", "te_colours", "te_body", "te_phrases"];
+  if (!S.settings.teLetters) return base;
+  return [...base, "te_vowels", ...(L >= 3 ? ["te_digits"] : []), ...(L >= 4 ? ["te_consonants"] : [])];
+}
+function makeTelugu(skill) {
+  const L = S.levels.telugu || 1;
+  skill = skill || pick(teSkillsFor(L));
+  let pool = TE_ITEMS[skill] || TE_ITEMS.te_family;
+  if (skill === "te_numbers" && L <= 2) pool = pool.slice(0, 5);
+  if (skill === "te_vowels" && L <= 2) pool = pool.slice(0, 6);
+  if (skill === "te_consonants") pool = pool.slice(0, L <= 5 ? 8 : L <= 6 ? 18 : pool.length);
+  let fresh = pool.filter((x) => !S.recent.includes(x.key)); if (!fresh.length) fresh = pool;
+  const it = pick(fresh); S.recent = [...S.recent.slice(-40), it.key];
+  const base = (x) => String(x.tr).replace(/\s*\(.*\)/, "").replace(/[^a-z]/gi, "").toLowerCase();
+  const others = shuffle(pool.filter((x) => x !== it && x.en !== it.en && base(x) !== base(it))).slice(0, 3);
+  const choices = shuffle([it, ...others]);
+  const meaning = (x) => x.num ? String(x.num) : `${x.emoji} ${x.en}`;
+  const why = it.letter ? `${it.te} says ${it.tr}${it.ex ? `, like in ${it.ex.tr} (${it.ex.te}), ${it.ex.mean} ${it.ex.pic}` : ""}.`
+    : it.digit ? `${it.digit} is the Telugu way to write ${it.en}. You say it ${it.tr}.` : `${it.tr} (${it.te}) means ${it.en}.`;
+  const q = {kind: "telugu", skill, why, teItem: it};
+  if (it.digit) return Object.assign(q, {prompt: "Which number is this?", big: it.digit, answer: String(it.num), options: choices.map((x) => String(x.num)), say: ["Which number is this?"]});
+  if (it.letter) {
+    if (Math.random() < .5) return Object.assign(q, {prompt: "Listen. Which sound does this letter make?", big: it.te, answer: it.tr, options: choices.map((x) => x.tr), hear: choices,
+      say: ["Which sound does this letter make?"]});
+    return Object.assign(q, {prompt: `Which letter makes the sound "${it.tr}"?`, answer: it.te, options: choices.map((x) => x.te), teOpts: true, say: [`Which letter makes the sound`, {te: it}]});
+  }
+  const listen = Math.random() < (L <= 2 ? 0.7 : 0.5);
+  if (listen) return Object.assign(q, {prompt: "Listen! What does it mean?", listen: true, answer: meaning(it), options: choices.map(meaning), say: ["Listen!", {te: it}, "What does it mean?"]});
+  return Object.assign(q, {prompt: it.num ? `How do you say ${it.num} in Telugu?` : `How do you say ${it.emoji} "${it.en}" in Telugu?`, answer: it.tr, options: choices.map((x) => x.tr), hear: choices,
+    say: [it.num ? `How do you say ${it.num} in Telugu?` : `How do you say ${it.en} in Telugu?`]});
+}
+
 // ================================================================== lessons & skills
-const LESSONS = window.QUIZ_LESSONS || [], TOPIC_LESSON = window.QUIZ_TOPIC_LESSON || {};
+const TOPIC_LESSON = window.QUIZ_TOPIC_LESSON || {};
 const lessonById = (id) => LESSONS.find((l) => l.id === id);
-const SUBJECT_INFO = {maths: {name: "Maths", colour: "#1fa6e0"}, spelling: {name: "Spelling", colour: "#ff8a1f"}};
+const SUBJECT_INFO = {maths: {name: "Maths", colour: "#1fa6e0"}, spelling: {name: "Spelling", colour: "#ff8a1f"}, telugu: {name: "Telugu", colour: "#d35400"}};
 const subjInfo = (s) => SUBJECT_INFO[s] || TOPICS[s] || {name: s, colour: "#7b5cff"};
-const subjectEnabled = (s) => s === "maths" ? S.settings.topics.math !== false : s === "spelling" ? S.settings.topics.spell !== false : S.settings.topics[s] !== false;
+const subjectEnabled = (s) => s === "telugu" ? S.settings.topics.telugu === true : s === "maths" ? S.settings.topics.math !== false : s === "spelling" ? S.settings.topics.spell !== false : S.settings.topics[s] !== false;
 const lessonFits = (l) => P.age >= l.ages[0] - 1 && P.age <= l.ages[1] + 1;
 function lessonFor(topic, text) {
   const t = String(text).toLowerCase();
@@ -364,6 +567,7 @@ function nextKind() {
   const kinds = [];
   if (S.settings.topics.math !== false) kinds.push("math");
   if (S.settings.topics.spell !== false) kinds.push("spell");
+  if (S.settings.topics.telugu === true) kinds.push("telugu");
   const triv = enabledTrivia();
   if (triv.length) kinds.push("trivia");
   if (!kinds.length) return "math";
@@ -475,7 +679,7 @@ function renderTop() {
   const on = !!P;
   $("playerChip").hidden = $("starsBox").hidden = $("tabs").hidden = !on;
   if (!on) return;
-  $("playerChip").innerHTML = `<span class="av" style="background:${P.colour}">${esc(P.name[0].toUpperCase())}</span>${esc(P.name)}`;
+  $("playerChip").innerHTML = `${avatarHtml(P, 32)}${esc(P.name)}`;
   $("points").textContent = S.points;
 }
 
@@ -525,14 +729,14 @@ function buildQuestion() {
   const R = S.round;
   if (R.mode === "review") { while (R.queue.length) { const q = reviewQuestion(R.queue.shift()); if (q) return q; } return null; }
   if (R.mode === "lesson") { const l = lessonById(R.lesson);
-    return l.subject === "maths" ? makeMath(l.id) : l.subject === "spelling" ? makeSpell(l.id) : makeTrivia(l.subject, l.id); }
+    return l.subject === "maths" ? makeMath(l.id) : l.subject === "spelling" ? makeSpell(l.id) : l.subject === "telugu" ? makeTelugu(l.id) : makeTrivia(l.subject, l.id); }
   if (R.mode === "mix") { const due = dueMistakes().filter((k) => !R.used.includes(k));
     if (due.length && Math.random() < 0.25) { const k = pick(due); R.used.push(k); const q = reviewQuestion(k); if (q) return q; } }
   const k = R.mode === "topic" ? R.topic : nextKind();
-  return k === "math" ? makeMath() : k === "spell" ? makeSpell() : makeTrivia(k);
+  return k === "math" ? makeMath() : k === "spell" ? makeSpell() : k === "telugu" ? makeTelugu() : makeTrivia(k);
 }
 function next() {
-  pipMsgs = []; pipAsks = 0; hintStep = 0;
+  pipAsks = 0; hintStep = 0; iraSay = ""; nudged = 0; clearTimeout(nudgeT);
   tries = 0; input = ""; picked = [];
   if (!S.round) S.round = {mode: "mix", n: 0, right: 0, stars: 0, len: ROUND_LEN, used: []};
   if (S.round.n >= S.round.len) { roundEnd(); return; }
@@ -545,7 +749,7 @@ function next() {
 }
 function resume() {
   cur = S.session.cur; tries = S.session.tries || 0;
-  pipMsgs = []; pipAsks = 0; hintStep = 0; input = ""; picked = [];
+  pipAsks = 0; hintStep = 0; iraSay = ""; nudged = 0; clearTimeout(nudgeT); input = ""; picked = [];
   drawQuestion(); lockThenRead();
 }
 
@@ -576,7 +780,8 @@ const BADGES = [
   {id: "spell", e: "🔤", n: "Spelling star", ok: () => skillStatus("spell_tricky") === "mastered" || skillStatus("spell_syllable") === "mastered"},
   {id: "tricky5", e: "🔧", n: "Fixed 5 tricky ones", ok: () => S.graduated >= 5},
   {id: "q100", e: "💪", n: "100 questions", ok: () => S.stats.asked >= 100},
-  {id: "house10", e: "🏡", n: "Home decorator", ok: () => S.inventory && itemsTotal() >= 10},
+  {id: "house10", e: "🏡", n: "Home decorator", ok: () => S.houses && S.houses.reduce((n, h) => n + placedIn(h), 0) >= 10},
+  {id: "dress", e: "🎩", n: "Dressed up", ok: () => (S.accOwned || []).length >= 1},
   {id: "home2", e: "🏖️", n: "Second home", ok: () => S.houses && S.houses.length >= 2},
   {id: "home5", e: "🏰", n: "Property tycoon", ok: () => S.houses && S.houses.length >= 5},
 ];
@@ -621,13 +826,9 @@ function roundEnd() {
 function homeScreen() {
   tab("play");
   const s = S.session, tricky = allMistakes().length, due = dueMistakes().length;
-  const kinds = [["math", "Maths"], ["spell", "Spelling"], ...enabledTrivia().map((t) => [t, TOPICS[t].name])].filter(([k]) => S.settings.topics[k] !== false);
+  const kinds = [["math", "Maths"], ["spell", "Spelling"], ["telugu", "Telugu"], ...enabledTrivia().map((t) => [t, TOPICS[t].name])].filter(([k]) => S.settings.topics[k] !== false);
   $("card").innerHTML = `<div class="start">
-    <svg viewBox="0 0 220 120" width="200" height="110" aria-hidden="true">
-      <rect x="40" y="52" width="140" height="62" rx="8" fill="${houseNow().wall}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
-      <path d="M28 58 L110 10 L192 58 Z" fill="${houseNow().roof}"/><rect x="98" y="80" width="24" height="34" rx="4" fill="#7b5cff"/>
-      <rect x="56" y="68" width="28" height="22" rx="4" fill="#bfe6ff"/><rect x="136" y="68" width="28" height="22" rx="4" fill="#bfe6ff"/>
-      <path d="M110 22l3.5 7.6 8.3.9-6.2 5.6 1.8 8.1L110 40l-7.4 4.2 1.8-8.1-6.2-5.6 8.3-.9z" fill="#ffc531"/></svg>
+    <button type="button" class="avbtn" id="avEdit" aria-label="Change my character">${avatarHtml(P, 110)}<small>✏️ Change</small></button>
     <h1>Hi ${esc(P.name)}!</h1>
     ${goalHtml()}
     ${s && s.cur ? `<div class="resume">Welcome back! You were in the middle of a ${esc(info(s.cur.kind).name)} question.</div><button class="go" id="carry">Carry on</button>`
@@ -642,6 +843,7 @@ function homeScreen() {
   if ($("review")) $("review").onclick = () => startRound("review");
   document.querySelectorAll("[data-kind]").forEach((b) => b.onclick = () => startRound("topic", {topic: b.dataset.kind}));
   $("switchP").onclick = whoScreen;
+  $("avEdit").onclick = () => avatarScreen(false);
   if (s && s.cur) speak(`Welcome back, ${P.name}!`).catch(() => {});
 }
 
@@ -649,7 +851,9 @@ function drawQuestion(extra = "") {
   const c = cur, K = info(c.kind);
   const lvl = S.levels[c.kind === "spell" ? "spell" : c.kind] || 1;
   let body = "";
-  if (c.options) body = `<div class="opts">${c.options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  if (c.options) body = `${c.big ? `<div class="tebig" aria-hidden="true">${esc(c.big)}</div>` : ""}${c.listen ? `<button class="go" id="bigHear" type="button" style="margin:0 auto 14px">🔊 Hear it again</button>` : ""}
+    <div class="opts${c.teOpts ? " te" : ""}${c.hear ? " withhear" : ""}">${c.options.map((o, i) => c.hear ? `<div class="optwrap"><button class="opt" data-i="${i}">${esc(o)}</button><button class="hear" type="button" data-hear="${i}" aria-label="Hear ${esc(o)}">🔊</button></div>`
+      : `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
   if (c.kind === "spell") body = `${c.clue ? `<div class="clue" aria-hidden="true">${c.clue}</div>` : ""}<p class="sentence">${esc(c.sentence.replace(new RegExp("\\b" + c.word + "\\b", "i"), "____"))}</p>
     <div class="slots">${c.word.split("").map((_, i) => `<button type="button" class="slot ${picked[i] != null ? "filled" : ""}" data-s="${i}" aria-label="${picked[i] != null ? "Remove letter " + esc(c.tiles[picked[i]]) : "Empty space"}">${picked[i] != null ? esc(c.tiles[picked[i]]) : ""}</button>`).join("")}</div>
     <div class="tiles">${c.tiles.map((t, i) => `<button class="tile ${picked.includes(i) ? "used" : ""}" data-t="${i}">${esc(t)}</button>`).join("")}</div>
@@ -661,9 +865,9 @@ function drawQuestion(extra = "") {
   const R = S.round;
   $("card").innerHTML = `<span class="badge" style="background:${K.colour}">${esc(K.name)}${c.review ? " · Tricky one" : ` · Level ${lvl}`}</span>${R ? `<span class="rprog">${R.mode === "lesson" ? "Practice" : "Question"} ${Math.min(R.n + 1, R.len)} of ${R.len}</span>` : ""}
     <div class="qrow"><div class="q">${esc(c.prompt)}</div>
-      ${S.settings.pip !== false ? `<button class="pipbtn" id="pipOpen" aria-label="Ask Ira for help">${UNI}Help</button>` : ""}
       <button class="say" id="say" aria-label="Read it again"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#5a6185"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#5a6185" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
     <div class="think"><b id="bar"></b></div><div class="thinklbl" id="tl"></div>
+    ${iraRow()}
     <div id="body">${body}</div>${extra}`;
   wire();
   if (Date.now() < unlockAt) $("body").classList.add("locked");
@@ -671,7 +875,7 @@ function drawQuestion(extra = "") {
 
 function lockThenRead(text) {
   const id = ++lockId;
-  const words = (text || cur.say).split(/\s+/).length;
+  const words = sayText(text || cur.say).split(/\s+/).length + (Array.isArray(text || cur.say) ? 3 : 0);
   const min = Math.max(2500, words * 330);
   unlockAt = Date.now() + min;
   $("body").classList.add("locked");
@@ -681,12 +885,14 @@ function lockThenRead(text) {
   const done = () => { if (id !== lockId) return; if (Date.now() >= unlockAt) unlock(); else setTimeout(done, unlockAt - Date.now()); };
   speak(text || cur.say).then(done, () => setTimeout(done, min));
 }
-function unlock() { const b = $("body"); if (!b) return; b.classList.remove("locked"); $("tl").textContent = "Now choose your answer!"; unlockedAt = Date.now(); }
+function unlock() { const b = $("body"); if (!b) return; b.classList.remove("locked"); $("tl").textContent = "Now choose your answer!"; unlockedAt = Date.now(); armNudge(); }
 const isLocked = () => Date.now() < unlockAt || $("body")?.classList.contains("locked");
 
 function wire() {
   $("say").onclick = () => { speak(cur.say).catch(() => {}); };
-  if ($("pipOpen")) $("pipOpen").onclick = openPip;
+  if ($("bigHear")) $("bigHear").onclick = () => playTe(cur.teItem);
+  document.querySelectorAll("[data-hear]").forEach((h) => h.onclick = (e) => { e.stopPropagation(); playTe(cur.hear[+h.dataset.hear]); });
+  wireIra();
   document.querySelectorAll("[data-trick]").forEach((t) => t.onclick = () => { S.paused = {round: S.round, session: S.session}; save(); openLesson(t.dataset.trick); });
   document.querySelectorAll(".opt").forEach((b) => b.onclick = () => { if (isLocked() || b.classList.contains("wrong")) return; answer(cur.options[+b.dataset.i] === cur.answer, b); });
   document.querySelectorAll(".tile").forEach((b) => b.onclick = () => { if (isLocked()) return; if (picked.length < cur.word.length) { picked.push(+b.dataset.t); redraw(); } });
@@ -726,7 +932,7 @@ function answer(ok, el) {
     S.points += pts; S.session = null; save(); renderTop(); sndRight();
     if (cur.options) el.classList.add("right");
     if (k === "spell") document.querySelectorAll(".slot").forEach((s) => s.classList.add("ok"));
-    const msg = tries === 1 ? pick(["Brilliant!", "You got it!", "Super thinking!", "Yes! Well done!"]) : "Great, you worked it out!";
+    const msg = tries === 1 ? pick([`Brilliant, ${P.name}!`, "You got it!", "Super thinking!", `Yes! Well done, ${P.name}!`, "Wow, you're a star!", "Woohoo! That's right!"]) : pick(["Great, you worked it out!", "Yay! You kept trying and got it!"]);
     $("card").querySelector(".explain")?.remove();
     $("card").insertAdjacentHTML("beforeend", `<div class="yay">${msg} +${pts} ⭐</div><div class="pop">+${pts}</div>`);
     $("body").classList.add("locked"); unlockAt = Date.now() + 99999; lockId++;
@@ -738,7 +944,7 @@ function answer(ok, el) {
   sndWrong();
   if (tries === 1) {
     if (cur.skill) { const sk = S.skills[cur.skill] = S.skills[cur.skill] || {r: 0, w: 0}; sk.w++; }
-    const mk = cur.review || (cur.skill || cur.kind) + "|" + (cur.word || cur.prompt);
+    const mk = cur.review || (cur.skill || cur.kind) + "|" + (cur.teItem ? cur.teItem.key + "|" + cur.prompt : cur.word || cur.prompt);
     const snap = JSON.parse(JSON.stringify(cur)); delete snap.review;
     S.mistakes[mk] = {q: snap, box: 0, due: Date.now() + DAY};
     const keys = Object.keys(S.mistakes); if (keys.length > 60) delete S.mistakes[keys[0]];
@@ -756,7 +962,7 @@ function answer(ok, el) {
     dots = `<div class="dots" aria-hidden="true">${d.take != null ? Array.from({length: d.a}, (_, i) => `<i class="${i >= d.a - d.take ? "x" : ""}"></i>`).join("") : Array.from({length: d.a}, () => "<i></i>").join("") + Array.from({length: d.b}, () => '<i class="b"></i>').join("")}</div>`;
   }
   const les = cur.skill && lessonById(cur.skill) && !(S.round && S.round.mode === "lesson");
-  const box = `<div class="explain"><div class="owl" aria-hidden="true">${UNI}</div><div><h3>Not quite. Here's a tip:</h3><p>${esc(why)}</p>${dots}${les ? `<button class="trick" data-trick="${esc(cur.skill)}">Learn the trick with Ira</button>` : ""}</div></div>`;
+  const box = `<div class="explain"><div class="owl" aria-hidden="true">${UNI}</div><div><h3>Ooh, nearly! Here's a tip:</h3><p>${esc(why)}</p>${dots}${les ? `<button class="trick" data-trick="${esc(cur.skill)}">Learn the trick with Ira</button>` : ""}</div></div>`;
   if (quickWrong >= 2) { quickWrong = 0; slowDown(why); return; }
   setTimeout(() => {
     if (k === "spell") picked = [];
@@ -764,7 +970,8 @@ function answer(ok, el) {
     if (!cur.options) drawQuestion(box); else { $("card").querySelector(".explain")?.remove(); $("card").insertAdjacentHTML("beforeend", box); }
     const t = $("card").querySelector("[data-trick]");
     if (t) t.onclick = () => { S.paused = {round: S.round, session: S.session}; save(); openLesson(t.dataset.trick); };
-    lockThenRead(why + " Now try again.");
+    iraBubble(pick(["Want a hint? Tap me!", "You can do it! Tap me if you need help."]), false, true);
+    lockThenRead(why + " " + pick(["Have another go!", "You can do it, try again!", "Give it another try!"]));
   }, cur.options ? 300 : 900);
 }
 
@@ -777,7 +984,7 @@ function slowDown(why) {
 
 // ================================================================== Pip the helper owl (built-in hints)
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-let pipMsgs = [], pipAsks = 0, hintStep = 0, rec = null, recOn = false;
+let pipAsks = 0, hintStep = 0, rec = null, recOn = false, iraSay = "", nudged = 0, nudgeT = null;
 
 function explainTask() {
   const c = cur;
@@ -814,63 +1021,108 @@ function intent(text) {
   if (/hint|help|clue|stuck|hard|tricky/.test(t)) return "hint";
   return null;
 }
-function pipChips() {
-  const list = [["slow", "Read it slowly"], ["explain", "I don't get it"], ["hint", "Give me a hint"]];
-  if (cur.kind === "math") list.push(["count", "Help me work it out"]);
-  if (cur.kind === "spell") list.push(["sound", "First letter?"]);
+function iraActs() {
+  const list = [["slow", "🐢", "Slowly"], ["hint", "💡", "Hint"], ["explain", "❓", "What to do?"]];
+  if (cur.kind === "math" && cur.hints) list.push(["count", "🔢", "Count it"]);
+  if (cur.kind === "spell") list.push(["sound", "🔤", "First letter"]);
   return list;
 }
-function drawPip() {
-  const box = $("card").querySelector(".pip"); if (!box) return;
-  box.querySelector(".msgs").innerHTML = pipMsgs.map((m) => `<div class="msg ${m.who === "pip" ? "owl" : "kid"}">${esc(m.text)}</div>`).join("");
-  const ms = box.querySelector(".msgs"); ms.scrollTop = ms.scrollHeight;
+function iraRow() {
+  if (S.settings.pip === false || !cur) return "";
+  if (!S.metIra) { S.metIra = true; save(); iraSay = `Hi ${P.name}! I'm Ira. If you get stuck, tap me!`; }
+  return `<div class="ira"><button type="button" class="iraface" id="iraFace" aria-label="Ira the unicorn: tap for a hint">${UNI}</button>
+    <div class="iraacts">${iraActs().map(([k, e, l]) => `<button type="button" class="iact" data-ask="${k}"><span aria-hidden="true">${e}</span>${esc(l)}</button>`).join("")}
+    ${Rec ? `<button type="button" class="iact" id="mic"><span aria-hidden="true">🎤</span>Talk</button>` : ""}</div></div>
+    <div class="bubble" id="bubble" role="status" ${iraSay ? "" : "hidden"}>${esc(iraSay)}</div>`;
 }
-function openPip() {
-  if (!pipMsgs.length) pipMsgs.push({who: "pip", text: `Hi ${P.name}! I'm Ira the unicorn. What do you need help with?`});
-  $("card").insertAdjacentHTML("beforeend", `<div class="pip" role="dialog" aria-label="Ira the helper unicorn">
-    <div class="piphead"><span class="o">${UNI}</span><h3>Ask Ira</h3><button id="pipClose" aria-label="Back to the question">✕</button></div>
-    <div class="msgs"></div>
-    <div class="chips">${pipChips().map(([v, l]) => `<button data-ask="${v}">${esc(l)}</button>`).join("")}</div>
-    <p class="heard" id="heard">${Rec ? "Tap the microphone and ask Ira, or tap a button." : ""}</p>
-    ${Rec ? `<div class="ask"><button type="button" class="mic" id="mic" aria-label="Talk to Ira"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0012 0M12 17v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>` : ""}
-  </div>`);
-  drawPip();
-  if (pipMsgs.length === 1) speak(pipMsgs[0].text).catch(() => {});
-  $("pipClose").onclick = closePip;
-  const LABELS = Object.fromEntries(pipChips());
-  $("card").querySelectorAll("[data-ask]").forEach((b) => b.onclick = () => askPip(b.dataset.ask, LABELS[b.dataset.ask]));
+function wireIra() {
+  if (!$("iraFace")) return;
+  const L = Object.fromEntries(iraActs().map(([k, , l]) => [k, l]));
+  $("iraFace").onclick = () => askPip("hint", "Tapped Ira");
+  $("card").querySelectorAll("[data-ask]").forEach((b) => b.onclick = () => askPip(b.dataset.ask, L[b.dataset.ask]));
   if ($("mic")) $("mic").onclick = toggleMic;
 }
-function closePip() { stopMic(); $("card").querySelector(".pip")?.remove(); }
+// show what Ira says in her speech bubble (and say it, unless told not to)
+function iraBubble(text, talk = true, wiggle = false) {
+  iraSay = text;
+  const b = $("bubble"); if (!b) return;
+  b.hidden = false; b.textContent = text; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  if (wiggle) { const f = $("iraFace"); f?.classList.remove("wiggle"); void f?.offsetWidth; f?.classList.add("wiggle"); }
+  if (talk) speak(text).catch(() => {});
+}
+// a gentle offer of help if nothing has been tapped for a while
+function armNudge() {
+  clearTimeout(nudgeT);
+  if (S.settings.pip === false || nudged >= 2) return;
+  nudgeT = setTimeout(() => {
+    if (!cur || $("v-play").hidden || !$("iraFace") || isLocked() || document.querySelector(".slow")) return;
+    nudged++;
+    iraBubble(nudged === 1 ? pick(["Take your time. Tap me if you want a hint!", "Thinking hard? I can help. Tap me!"]) : "Still stuck? Tap 💡 and I'll give you a clue.", nudged === 1, true);
+    armNudge();
+  }, 20000);
+}
 function askPip(kind, said) {
   S.pipLog = [...(S.pipLog || []).slice(-29), {t: Date.now(), q: said}]; save();
-  pipMsgs.push({who: "kid", text: said});
+  armNudge();
+  if (kind === "slow") { iraBubble("Here it is again, nice and slowly.", false); speak(cur.say, 0.72).catch(() => {}); return; }
   let reply;
-  if (kind === "slow") { reply = "Okay, here it is slowly."; pipMsgs.push({who: "pip", text: reply}); drawPip(); speak(cur.say, 0.7).catch(() => {}); return; }
-  if (!kind) reply = "I can read the question slowly, explain it, or give you a hint. Which one would you like?";
-  else if (++pipAsks > 6) reply = "I think you're ready! Have a go, I believe in you.";
+  if (!kind) reply = "I can read it slowly, tell you what to do, or give you a hint. Tap a button!";
+  else if (++pipAsks > 6) reply = `I think you're ready, ${P.name}! Have a go. I believe in you!`;
   else reply = hint(kind);
-  pipMsgs.push({who: "pip", text: reply}); drawPip();
-  speak(reply).catch(() => {});
+  iraBubble(reply);
 }
+function closePip() { stopMic(); }
 function stopMic() { try { rec?.stop(); } catch (e) {} recOn = false; $("mic")?.classList.remove("on"); }
 function toggleMic() {
   if (recOn) { stopMic(); return; }
   try { synth?.cancel(); } catch (e) {}
   rec = new Rec(); rec.lang = "en-AU"; rec.interimResults = true; rec.maxAlternatives = 1;
-  rec.onstart = () => { recOn = true; $("mic")?.classList.add("on"); $("heard").textContent = "Ira is listening…"; };
-  rec.onresult = (e) => { const r = e.results[e.results.length - 1]; const text = r[0].transcript; $("heard").textContent = text;
-    if (r.isFinal) { stopMic(); $("heard").textContent = ""; askPip(intent(text), text.trim()); } };
-  rec.onerror = (e) => { stopMic(); $("heard").textContent = e.error === "not-allowed" ? "The microphone is turned off. Tap a button instead!" : (navigator.onLine ? "Ira couldn't hear you. Try again or tap a button." : "Talking needs the internet. Tap a button instead!"); };
+  rec.onstart = () => { recOn = true; $("mic")?.classList.add("on"); iraBubble("I'm listening…", false); };
+  rec.onresult = (e) => { const r = e.results[e.results.length - 1]; const text = r[0].transcript; iraBubble("“" + text + "”", false);
+    if (r.isFinal) { stopMic(); askPip(intent(text), text.trim()); } };
+  rec.onerror = (e) => { stopMic(); iraBubble(e.error === "not-allowed" ? "The microphone is turned off. Tap a button instead!" : (navigator.onLine ? "Ira couldn't hear you. Try again or tap a button." : "Talking needs the internet. Tap a button instead!"), false); };
   rec.onend = () => { recOn = false; $("mic")?.classList.remove("on"); };
-  try { rec.start(); } catch (e) { $("heard").textContent = "Ira couldn't hear you. Tap a button instead!"; }
+  try { rec.start(); } catch (e) { iraBubble("I couldn't hear you. Tap a button instead!", false); }
+}
+
+// ================================================================== avatars
+const AV_ANIMALS = ["🦄", "🐱", "🐶", "🐼", "🦊", "🐰", "🐯", "🐸", "🐵", "🐨", "🐧", "🦁", "🐻", "🐹", "🐙", "🦖", "🐬", "🦋"];
+const AV_BGS = ["#ffd6e0", "#fff1b8", "#d6f5e3", "#dfe3ff", "#ffe0c2", "#c9ecff", "#f3d9ff", "#e8e8e8"];
+const AV_ACCS = [{e: "", n: "Nothing", p: 0}, {e: "🎀", n: "Bow", p: 0}, {e: "⭐", n: "Star", p: 0}, {e: "🌸", n: "Flower", p: 20}, {e: "🎩", n: "Top hat", p: 40},
+  {e: "🕶️", n: "Sunglasses", p: 40}, {e: "🎧", n: "Headphones", p: 50}, {e: "🧢", n: "Cap", p: 50}, {e: "👑", n: "Crown", p: 80}, {e: "🪄", n: "Magic wand", p: 100}, {e: "🚀", n: "Rocket pack", p: 150}];
+function avatarHtml(p, size = 32) {
+  const a = p.avatar;
+  if (!a) return `<span class="av" style="background:${p.colour};width:${size}px;height:${size}px;font-size:${Math.round(size * .5)}px">${esc(p.name[0].toUpperCase())}</span>`;
+  return `<span class="avt" style="width:${size}px;height:${size}px;background:${a.bg};font-size:${Math.round(size * .6)}px" aria-hidden="true">${a.a}${a.acc ? `<i style="font-size:${Math.round(size * .4)}px">${a.acc}</i>` : ""}</span>`;
+}
+function avatarScreen(fromNew) {
+  tab("play");
+  const a = P.avatar = P.avatar || {a: pick(AV_ANIMALS), bg: pick(AV_BGS), acc: ""};
+  S.accOwned = S.accOwned || [];
+  $("card").innerHTML = `<div class="start" style="padding-top:8px">
+    <div style="display:flex;justify-content:center">${avatarHtml(P, 130)}</div>
+    <h1 style="margin-top:10px">${fromNew ? `Pick your character, ${esc(P.name)}!` : "My character"}</h1>
+    <h2 class="sec">Animal</h2><div class="avgrid">${AV_ANIMALS.map((x) => `<button type="button" data-ava="${x}" aria-pressed="${a.a === x}">${x}</button>`).join("")}</div>
+    <h2 class="sec">Colour</h2><div class="avgrid">${AV_BGS.map((c) => `<button type="button" data-avb="${c}" aria-pressed="${a.bg === c}" style="background:${c}" aria-label="Colour"></button>`).join("")}</div>
+    <h2 class="sec">Extras</h2><p class="muted" style="margin:0 0 6px">You have ⭐ ${S.points}. Buy an extra once and keep it forever.</p>
+    <div class="avgrid acc">${AV_ACCS.map((x) => { const own = !x.p || S.accOwned.includes(x.e);
+      return `<button type="button" data-avc="${x.e}" aria-pressed="${a.acc === x.e}" ${!own && S.points < x.p ? "disabled" : ""}><span>${x.e || "✖️"}</span><small>${own ? esc(x.n) : "⭐ " + x.p}</small></button>`; }).join("")}</div>
+    <p class="muted" id="avMsg" style="min-height:20px"></p>
+    <button class="go" id="avDone">${fromNew ? "Let's play!" : "Done"}</button></div>`;
+  const redraw = () => { save(); renderTop(); avatarScreen(fromNew); };
+  document.querySelectorAll("[data-ava]").forEach((b) => b.onclick = () => { a.a = b.dataset.ava; tone(700, .08); redraw(); });
+  document.querySelectorAll("[data-avb]").forEach((b) => b.onclick = () => { a.bg = b.dataset.avb; redraw(); });
+  document.querySelectorAll("[data-avc]").forEach((b) => b.onclick = () => { const x = AV_ACCS.find((y) => y.e === b.dataset.avc);
+    if (x.p && !S.accOwned.includes(x.e)) { if (S.points < x.p) return; S.points -= x.p; S.accOwned.push(x.e); tone(880, .2); speak(`You got the ${x.n}!`).catch(() => {}); }
+    a.acc = x.e; redraw(); });
+  $("avDone").onclick = () => { save(); homeScreen(); };
 }
 
 // ================================================================== players
 function whoScreen() {
   P = null; S = null; cur = null; renderTop();
   for (const t of ["play", "learn", "house", "parent"]) $("v-" + t).hidden = t !== "play";
-  const list = store.players.map((p) => `<button data-p="${esc(p.id)}"><span class="av" style="background:${p.colour}">${esc(p.name[0].toUpperCase())}</span>${esc(p.name)}<small>Age ${p.age} · ⭐ ${p.S.points}</small></button>`).join("");
+  const list = store.players.map((p) => `<button data-p="${esc(p.id)}">${avatarHtml(p, 64)}${esc(p.name)}<small>Age ${p.age} · ⭐ ${p.S.points}</small></button>`).join("");
   $("card").innerHTML = `<div class="start" style="padding-bottom:10px"><h1>${store.players.length ? "Who's playing?" : "Welcome!"}</h1>
     <p>${store.players.length ? "Tap your name to carry on." : "Let's make your player so the quiz knows who you are."}</p></div>
     <div class="who">${list}<button class="add" id="addP"><span class="av" style="background:#dfe6f3;color:#5a6185">+</span>New player</button></div>
@@ -900,7 +1152,8 @@ function newPlayerScreen() {
     if (same) { $("pErr").textContent = `There's already a player called ${same.name} on this device. Add a letter to tell you apart, like ${same.name} S.`; return; }
     if (!age) { $("pErr").textContent = "Tap how old you are."; return; }
     const p = {id: "p" + Date.now().toString(36), name, age, colour: AV_COLOURS[store.players.length % AV_COLOURS.length], S: freshState(age)};
-    store.players.push(p); saveNow(); choose(p.id);
+    p.avatar = {a: pick(AV_ANIMALS), bg: pick(AV_BGS), acc: ""};
+    store.players.push(p); saveNow(); choose(p.id); avatarScreen(true);
   };
 }
 
@@ -918,7 +1171,7 @@ function choose(id) {
 
 // ================================================================== learn
 function drawLearn() {
-  const mine = LESSONS.filter((l) => lessonFits(l) && subjectEnabled(l.subject));
+  const mine = LESSONS.filter((l) => lessonFits(l) && subjectEnabled(l.subject) && (!l.letters || S.settings.teLetters));
   const subjects = [...new Set(mine.map((l) => l.subject))];
   const tricky = allMistakes().length, due = dueMistakes().length;
   const chip = (l) => { const st = skillStatus(l.id); return `<span class="chip ${st === "mastered" ? "m" : st === "learning" ? "l" : ""}">${st === "mastered" ? "★ " : ""}${esc(l.title)}</span>`; };
@@ -942,10 +1195,10 @@ function openLesson(id, i = 0) {
   const l = lessonById(id); if (!l) return;
   for (const t of ["play", "learn", "house", "parent"]) { $("v-" + t).hidden = t !== "learn"; $("t-" + t).setAttribute("aria-pressed", t === "learn"); }
   lockId++;
-  const [pic, text] = l.steps[i], last = i === l.steps.length - 1;
+  const [pic, text, items] = l.steps[i], last = i === l.steps.length - 1;
   $("learn").innerHTML = `<span class="badge" style="background:${subjInfo(l.subject).colour}">${esc(subjInfo(l.subject).name)} lesson</span>
     <h2 class="sec">${esc(l.title)}</h2>
-    <div class="step"><div class="pic" aria-hidden="true">${pic}</div><p>${esc(text)}</p></div>
+    <div class="step">${items ? "" : `<div class="pic" aria-hidden="true">${esc(pic)}</div>`}${items ? `<div class="tewords">${items.map((x, j) => `<button type="button" class="teword" data-tw="${j}"><span class="e">${esc(x.digit || (x.letter ? x.te : x.emoji))}</span><b>${esc(x.letter || x.digit ? x.tr : x.tr)}</b><small>${esc(x.letter ? (x.ex ? `as in ${x.ex.tr}, ${x.ex.mean}` : "") : x.digit ? x.en : x.en)}</small><span aria-hidden="true">🔊</span></button>`).join("")}</div>` : `<p>${esc(text)}</p>`}</div>
     <div class="pdots">${l.steps.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("")}</div>
     <div class="stepnav">
       <button class="btn" id="sAgain">🔊 Hear it again</button>
@@ -953,8 +1206,10 @@ function openLesson(id, i = 0) {
       <button class="go" id="sNext">${last ? "Let's practise!" : "Next"}</button>
     </div>
     <button class="linkbtn" id="sExit" style="display:block;margin:14px auto 0">Leave the lesson</button>`;
-  speak((i === 0 ? l.title + ". " : "") + text).catch(() => {});
-  $("sAgain").onclick = () => speak(text).catch(() => {});
+  const teParts = items ? items.flatMap((x) => [{te: x}, x.letter ? (x.ex ? `as in ${x.ex.tr}, ${x.ex.mean}.` : "") : x.digit ? `is ${x.en}.` : `means ${x.en}.`]) : null;
+  if (items) sayAll(i === 1 ? [l.title + ".", ...teParts] : teParts); else speak((i === 0 ? l.title + ". " : "") + text).catch(() => {});
+  $("sAgain").onclick = () => items ? sayAll(teParts) : speak(text).catch(() => {});
+  document.querySelectorAll("[data-tw]").forEach((b) => b.onclick = () => playTe(items[+b.dataset.tw]));
   if ($("sBack")) $("sBack").onclick = () => openLesson(id, i - 1);
   $("sNext").onclick = () => last ? startRound("lesson", {lesson: id}) : openLesson(id, i + 1);
   $("sExit").onclick = () => { if (S.paused) { S.round = S.paused.round; S.session = S.paused.session; S.paused = null; save(); tab("play"); if (S.session && S.session.cur) resume(); else homeScreen(); } else drawLearn(); };
@@ -1019,43 +1274,70 @@ const HOUSES = {
 };
 const HOUSE_ORDER = ["cottage", "beach", "tree", "castle", "moon"];
 
+// rooms inside each home: [id, name, kind]  kind: in = indoors, out = outdoors
+const ROOMS = {
+  cottage: [["living", "Living room", "in"], ["bedroom", "Bedroom", "in"], ["garden", "Garden", "out"]],
+  beach: [["lounge", "Lounge", "in"], ["bedroom", "Bedroom", "in"], ["beach", "Beach", "out"]],
+  tree: [["room", "Treehouse room", "in"], ["forest", "Forest", "out"]],
+  castle: [["throne", "Throne room", "in"], ["tower", "Tower bedroom", "in"], ["court", "Courtyard", "out"]],
+  moon: [["base", "Moon base", "in"], ["pod", "Sleep pod", "in"], ["surface", "Moon surface", "out"]],
+};
+const FLOORS = {cottage: "#c8a27a", beach: "#ead6ac", tree: "#a87b52", castle: "#a3a8ba", moon: "#b8bccc"};
+
 function migrateHouses() {
   if (!S.houses) {
     const h = {type: "cottage", wall: S.wall || "#fff1b8", roof: S.roof || "#e0457b", slots: {}};
-    S.inventory = {}; (S.owned || []).forEach((id, i) => { S.inventory[id] = (S.inventory[id] || 0) + 1; if (i < HOUSES.cottage.slots.length) h.slots[i] = id; });
+    S.inventory = {}; (S.owned || []).forEach((id) => { S.inventory[id] = (S.inventory[id] || 0) + 1; });
+    (S.owned || []).forEach((id, i) => { h.slots[i] = id; });
     S.houses = [h]; S.active = 0; S.paints = [...new Set([h.wall, h.roof, "#fff1b8", "#e0457b"])];
+  }
+  for (const h of S.houses) {
+    if (!h.rooms) {   // move things from the old fixed spots into the first room, spread out
+      h.rooms = {}; for (const [rid] of ROOMS[h.type]) h.rooms[rid] = [];
+      Object.values(h.slots || {}).forEach((id, n) => h.rooms[ROOMS[h.type][0][0]].push({id, x: 15 + (n % 5) * 17, y: 55 + Math.floor(n / 5) * 18, s: 1, f: 0}));
+      delete h.slots;
+    }
+    if (!h.room || !h.rooms[h.room]) h.room = ROOMS[h.type][0][0];
   }
   if (S.active == null || !S.houses[S.active]) S.active = 0;
 }
 const houseNow = () => S.houses[S.active];
-const placedCount = (id) => S.houses.reduce((n, h) => n + Object.values(h.slots).filter((x) => x === id).length, 0);
+const placedCount = (id) => S.houses.reduce((n, h) => n + Object.values(h.rooms || {}).reduce((m, list) => m + list.filter((x) => x.id === id).length, 0), 0);
 const storedCount = (id) => (S.inventory[id] || 0) - placedCount(id);
 const itemsTotal = () => Object.values(S.inventory).reduce((a, b) => a + b, 0);
+const placedIn = (h) => Object.values(h.rooms || {}).reduce((n, l) => n + l.length, 0);
 const portfolioWorth = () => S.houses.reduce((n, h) => n + HOUSES[h.type].price, 0) + Object.entries(S.inventory).reduce((n, [id, c]) => n + (shopItem(id)?.p || 0) * c, 0);
-function firstEmpty(h) { const n = HOUSES[h.type].slots.length; for (let i = 0; i < n; i++) if (!h.slots[i]) return i; return -1; }
 
-function houseSvg(h, decorate, label) {
+function houseSvg(h, _unused, label) {
   const T = HOUSES[h.type];
-  const slots = T.slots.map(([x, y], i) => {
-    const it = h.slots[i] && shopItem(h.slots[i]);
-    if (it) return `<g data-slot="${i}" style="cursor:${decorate ? "pointer" : "default"}"><circle cx="${x}" cy="${y - 14}" r="28" fill="${decorate ? "rgba(255,255,255,.35)" : "transparent"}"/>
-      <text x="${x}" y="${y}" font-size="${it.id === "rainbow" ? 64 : 40}" text-anchor="middle">${it.e}</text></g>`;
-    return decorate ? `<g data-slot="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y - 14}" r="22" fill="rgba(255,255,255,.75)" stroke="#e0457b" stroke-width="3" stroke-dasharray="6 5"/>
-      <text x="${x}" y="${y - 5}" font-size="26" font-weight="700" fill="#e0457b" text-anchor="middle">+</text></g>` : "";
-  }).join("");
-  return `<svg viewBox="0 0 680 400" role="img" aria-label="${esc(label || T.name)}">${T.draw(h)}${slots}</svg>`;
+  return `<svg viewBox="0 0 680 400" role="img" aria-label="${esc(label || T.name)}">${T.draw(h)}</svg>`;
 }
 
-let decorating = false, pickSlot = null;
+// the room picture behind the furniture
+function roomBg(h, rid) {
+  const [, , kind] = ROOMS[h.type].find((r) => r[0] === rid);
+  if (kind === "in") {
+    const space = h.type === "moon";
+    return `<div class="rw" style="background:${h.wall}"></div><div class="rf" style="background:${FLOORS[h.type]}"></div><div class="rt" style="background:${h.roof}"></div>
+      <div class="rwin ${space ? "round night" : ""}" style="left:${rid === "bedroom" || rid === "tower" || rid === "pod" ? 62 : 10}%"></div>
+      ${rid === "bedroom" || rid === "tower" || rid === "pod" ? "" : `<div class="rwin ${space ? "round night" : ""}" style="left:66%"></div>`}
+      <div class="rug" style="background:${h.roof}"></div>`;
+  }
+  const sky = h.type === "moon" ? "linear-gradient(#0f1335,#2a2f6b)" : "linear-gradient(#9fd6fb,#e6f6ff)";
+  const ground = h.type === "beach" ? `<div class="rsea"></div><div class="rg" style="background:#f3dca4;top:74%"></div>` : h.type === "moon" ? `<div class="rg" style="background:#c9c9d6"></div>` : `<div class="rg" style="background:#8fd46b"></div>`;
+  return `<div class="rs" style="background:${sky}"></div>${h.type === "moon" ? `<div class="stars"></div><div class="earth"></div>` : `<div class="sun"></div>`}
+    <div class="rhouse">${houseSvg(h, false)}</div>${ground}`;
+}
+
+let sel = -1, firstDecorVisit = true;
 function drawHouse() {
   migrateHouses();
-  const h = houseNow(), T = HOUSES[h.type], ownedTypes = S.houses.map((x) => x.type);
-  const stored = SHOP.filter((i) => storedCount(i.id) > 0);
-  const placedHere = Object.keys(h.slots).length;
+  const h = houseNow(), T = HOUSES[h.type];
+  const rooms = ROOMS[h.type];
   const strip = HOUSE_ORDER.map((type) => {
     const idx = S.houses.findIndex((x) => x.type === type), T2 = HOUSES[type];
-    if (idx >= 0) return `<button class="hcard ${idx === S.active ? "on" : ""}" data-go="${idx}">${houseSvg(S.houses[idx], false)}<b>${esc(T2.name)}</b><small>${Object.keys(S.houses[idx].slots).length} things</small></button>`;
-    return `<button class="hcard locked" data-buyhouse="${type}" ${S.points < T2.price ? "aria-disabled=true" : ""}>${houseSvg({type, wall: "#eeeeee", roof: "#bbbbbb", slots: {}}, false)}<b>${esc(T2.name)}</b><small>${S.points >= T2.price ? "Buy for" : "Save up"} ⭐ ${T2.price}</small></button>`;
+    if (idx >= 0) return `<button class="hcard ${idx === S.active ? "on" : ""}" data-go="${idx}">${houseSvg(S.houses[idx], false)}<b>${esc(T2.name)}</b><small>${placedIn(S.houses[idx])} things</small></button>`;
+    return `<button class="hcard locked" data-buyhouse="${type}">${houseSvg({type, wall: "#eeeeee", roof: "#bbbbbb"}, false)}<b>${esc(T2.name)}</b><small>${S.points >= T2.price ? "Buy for" : "Save up"} ⭐ ${T2.price}</small></button>`;
   }).join("");
   const shop = SHOP.map((i) => `<button class="item" data-buy="${i.id}" ${S.points < i.p ? "disabled" : ""}><div class="e">${i.e}</div><div class="n">${i.n}</div><div class="p">⭐ ${i.p}</div>${S.inventory[i.id] ? `<div class="have">You have ${S.inventory[i.id]}</div>` : ""}</button>`).join("");
   const paints = (list, part) => list.map(([c, n]) => { const own = S.paints.includes(c), on = h[part] === c;
@@ -1064,55 +1346,114 @@ function drawHouse() {
   <div class="card">
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px">
       <h2 class="sec" style="margin:0">${esc(P.name)}'s ${esc(T.name.toLowerCase())}</h2>
-      <span class="muted">Portfolio worth ⭐ ${portfolioWorth().toLocaleString("en-AU")} · ${S.houses.length} of ${HOUSE_ORDER.length} homes</span></div>
-    <div class="house" style="margin-top:8px">${houseSvg(h, decorating, `${P.name}'s ${T.name}`)}</div>
-    ${decorating ? `<p class="muted" style="text-align:center;margin:6px 0 0">Tap a <b>+</b> to put something there. Tap a thing to put it away.</p>`
-      : !placedHere ? `<p class="muted" style="text-align:center;margin:6px 0 0">${stored.length ? "Tap Decorate to put your things in this home." : "This home is empty. Win stars and buy something!"}</p>` : ""}
-    <div class="stepnav" style="margin-top:12px">
-      <button class="go" id="decor">${decorating ? "Done decorating" : "Decorate"}</button>
-      ${placedHere ? `<button class="btn" id="clearHouse">Put everything away</button>` : ""}
-    </div>
+      <span class="muted">Portfolio worth ⭐ ${portfolioWorth().toLocaleString("en-AU")}</span></div>
+    <div class="roomtabs" role="tablist">${rooms.map(([rid, name]) => `<button role="tab" data-room="${rid}" aria-selected="${h.room === rid}">${esc(name)}</button>`).join("")}</div>
+    <div class="stage" id="stage" aria-label="${esc(rooms.find((r) => r[0] === h.room)[1])}"></div>
+    <div class="tools" id="tools"></div>
+    <p class="muted" style="margin:8px 0 4px;text-align:center"><b>Drag</b> your things into the room. Drag them around to move them, or drag them down to put them away.</p>
+    <div class="tray" id="tray"></div>
   </div>
   <h2 class="sec">My homes</h2><div class="hstrip">${strip}</div>
-  ${stored.length ? `<h2 class="sec">My things not in a home</h2><p class="muted" style="margin:0">Tap one to put it in this home.</p>
-    <div class="shop">${stored.map((i) => `<button class="item" data-place="${i.id}"><div class="e">${i.e}</div><div class="n">${i.n}</div><div class="have">${storedCount(i.id)} spare</div></button>`).join("")}</div>` : ""}
   <h2 class="sec">Paint this home</h2><p class="muted" style="margin:0">Buy a colour once and use it on any home for free.</p>
   <div class="shop">${paints(WALLS, "wall")}</div><div class="shop">${paints(ROOFS, "roof")}</div>
   <h2 class="sec">Shop</h2><p class="muted" style="margin:0">You have ⭐ ${S.points}. You can buy more than one of anything!</p>
-  <div class="shop">${shop}</div>`;
+  <div class="shop">${shop}</div>
+  ${placedIn(h) ? `<p style="text-align:center;margin-top:16px"><button class="btn" id="clearHouse">Put everything in this room away</button></p>` : ""}`;
 
-  $("decor").onclick = () => { decorating = !decorating; drawHouse(); };
-  if ($("clearHouse")) { let armed = false; $("clearHouse").onclick = (e) => { if (!armed) { armed = true; e.target.textContent = "Tap again to clear this home"; return; } h.slots = {}; save(); decorating = true; drawHouse(); speak("All put away. Let's redesign!").catch(() => {}); }; }
-  document.querySelectorAll("#v-house .house [data-slot]").forEach((g) => g.onclick = () => {
-    if (!decorating) return; const i = +g.dataset.slot;
-    if (h.slots[i]) { delete h.slots[i]; save(); drawHouse(); return; }
-    openPicker(i);
-  });
-  document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { S.active = +b.dataset.go; decorating = false; save(); drawHouse(); });
+  renderStage(); renderTray();
+  if (firstDecorVisit) { firstDecorVisit = false; speak(`Let's decorate, ${P.name}! Drag your things into the room.`).catch(() => {}); }
+
+  document.querySelectorAll("[data-room]").forEach((b) => b.onclick = () => { h.room = b.dataset.room; sel = -1; save(); drawHouse(); });
+  if ($("clearHouse")) { let armed = false; $("clearHouse").onclick = (e) => { if (!armed) { armed = true; e.target.textContent = "Tap again to put everything away"; return; }
+    h.rooms[h.room] = []; sel = -1; save(); drawHouse(); speak("All put away. Let's redesign!").catch(() => {}); }; }
+  document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { S.active = +b.dataset.go; sel = -1; save(); drawHouse(); });
   document.querySelectorAll("[data-buyhouse]").forEach((b) => b.onclick = () => { const type = b.dataset.buyhouse, T2 = HOUSES[type];
     if (S.points < T2.price) { speak(`You need ${T2.price - S.points} more stars for the ${T2.name}. Keep playing!`).catch(() => {}); b.querySelector("small").textContent = `Need ${T2.price - S.points} more ⭐`; return; }
-    S.points -= T2.price; S.houses.push({type, wall: WALLS[0][0], roof: ROOFS[0][0], slots: {}}); S.active = S.houses.length - 1; decorating = true;
-    checkBadges(); save(); renderTop(); drawHouse(); sndFanfare(); confetti(); speak(`You bought a ${T2.name}! Let's decorate it.`).catch(() => {}); });
-  document.querySelectorAll("[data-place]").forEach((b) => b.onclick = () => { const i = firstEmpty(h);
-    if (i < 0) { speak("This home is full! Put something away first.").catch(() => {}); return; }
-    h.slots[i] = b.dataset.place; save(); drawHouse(); });
+    S.points -= T2.price; const nh = {type, wall: WALLS[0][0], roof: ROOFS[0][0], rooms: {}}; for (const [rid] of ROOMS[type]) nh.rooms[rid] = []; nh.room = ROOMS[type][0][0];
+    S.houses.push(nh); S.active = S.houses.length - 1; sel = -1;
+    checkBadges(); save(); renderTop(); drawHouse(); sndFanfare(); confetti(); speak(`Wow, a ${T2.name}! Let's decorate it.`).catch(() => {}); });
   document.querySelectorAll("[data-buy]").forEach((b) => b.onclick = () => { const it = shopItem(b.dataset.buy); if (S.points < it.p) return;
-    S.points -= it.p; S.inventory[it.id] = (S.inventory[it.id] || 0) + 1; const i = firstEmpty(h); if (i >= 0) h.slots[i] = it.id;
-    checkBadges(); save(); renderTop(); drawHouse(); tone(880, .2); speak(`You bought a ${it.n}!${i < 0 ? " Your home is full, so it's in your things." : ""}`).catch(() => {}); });
+    S.points -= it.p; S.inventory[it.id] = (S.inventory[it.id] || 0) + 1; addToRoom(it.id, 50, 60);
+    checkBadges(); save(); renderTop(); drawHouse(); tone(880, .2); speak(`You bought a ${it.n}! It's in your ${rooms.find((r) => r[0] === h.room)[1].toLowerCase()}. Drag it where you like.`).catch(() => {});
+    $("stage")?.scrollIntoView({behavior: "smooth", block: "center"}); });
   document.querySelectorAll("[data-paint]").forEach((b) => b.onclick = () => { const [part, c] = b.dataset.paint.split(":");
     if (h[part] === c) return; if (!S.paints.includes(c)) { if (S.points < PAINT_PRICE) return; S.points -= PAINT_PRICE; S.paints.push(c); }
     h[part] = c; save(); renderTop(); drawHouse(); });
 }
 
-function openPicker(slot) {
-  const h = houseNow(), stored = SHOP.filter((i) => storedCount(i.id) > 0);
-  const box = document.createElement("div"); box.className = "pip"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Choose something to place");
-  box.innerHTML = `<div class="piphead"><h3>What goes here?</h3><button id="pkClose" aria-label="Close">✕</button></div>
-    ${stored.length ? `<div class="shop">${stored.map((i) => `<button class="item" data-pick="${i.id}"><div class="e">${i.e}</div><div class="n">${i.n}</div><div class="have">${storedCount(i.id)} spare</div></button>`).join("")}</div>`
-      : `<p class="muted">All your things are already in your homes. Buy something new in the shop, or put something away first.</p>`}`;
-  document.body.append(box);
-  $("pkClose").onclick = () => box.remove();
-  box.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { h.slots[slot] = b.dataset.pick; save(); box.remove(); drawHouse(); });
+function addToRoom(id, x, y) {
+  const h = houseNow(), list = h.rooms[h.room];
+  list.push({id, x, y, s: 1, f: 0}); sel = list.length - 1; tone(660, .1);
+}
+
+function renderStage() {
+  const h = houseNow(), list = h.rooms[h.room], st = $("stage"); if (!st) return;
+  st.innerHTML = roomBg(h, h.room) + list.map((t, i) => { const it = shopItem(t.id); if (!it) return "";
+    return `<div class="thing ${i === sel ? "sel" : ""}" data-t="${i}" style="left:${t.x}%;top:${t.y}%;--s:${t.s};z-index:${10 + i}"><span style="transform:scaleX(${t.f ? -1 : 1})">${it.e}</span></div>`; }).join("")
+    + (list.length ? "" : `<div class="empty">Drag something here!</div>`);
+  st.querySelectorAll(".thing").forEach((el) => el.onpointerdown = (e) => startMove(e, el));
+  st.onpointerdown = (e) => { if (e.target === st || !e.target.closest(".thing")) { sel = -1; renderStage(); renderTools(); } };
+  renderTools();
+}
+
+function renderTools() {
+  const h = houseNow(), t = h.rooms[h.room][sel], box = $("tools"); if (!box) return;
+  if (!t) { box.innerHTML = ""; return; }
+  box.innerHTML = `<button data-tool="small" aria-label="Smaller">➖<small>Smaller</small></button><button data-tool="big" aria-label="Bigger">➕<small>Bigger</small></button>
+    <button data-tool="flip" aria-label="Flip">↔️<small>Flip</small></button><button data-tool="front" aria-label="Bring to front">⬆️<small>Front</small></button>
+    <button data-tool="away" aria-label="Put away">📦<small>Put away</small></button>`;
+  box.querySelectorAll("[data-tool]").forEach((b) => b.onclick = () => { const list = h.rooms[h.room], k = b.dataset.tool;
+    if (k === "small") t.s = Math.max(0.5, +(t.s - 0.2).toFixed(2));
+    if (k === "big") t.s = Math.min(2.6, +(t.s + 0.2).toFixed(2));
+    if (k === "flip") t.f = t.f ? 0 : 1;
+    if (k === "front") { list.splice(sel, 1); list.push(t); sel = list.length - 1; }
+    if (k === "away") { list.splice(sel, 1); sel = -1; tone(330, .12); save(); drawHouse(); return; }
+    save(); renderStage(); });
+}
+
+function startMove(e, el) {
+  e.preventDefault(); e.stopPropagation();
+  const h = houseNow(), list = h.rooms[h.room], i = +el.dataset.t, t = list[i], st = $("stage");
+  if (sel !== i) { sel = i; st.querySelectorAll(".thing").forEach((x) => x.classList.toggle("sel", x === el)); renderTools(); }
+  el.setPointerCapture(e.pointerId); el.classList.add("drag");
+  const r = st.getBoundingClientRect();
+  const move = (ev) => { t.x = Math.max(3, Math.min(97, (ev.clientX - r.left) / r.width * 100)); t.y = Math.max(5, Math.min(97, (ev.clientY - r.top) / r.height * 100));
+    el.style.left = t.x + "%"; el.style.top = t.y + "%"; el.classList.toggle("leaving", ev.clientY > r.bottom + 8); };
+  const up = (ev) => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.classList.remove("drag");
+    if (ev.clientY > r.bottom + 8) { list.splice(i, 1); sel = -1; tone(330, .12); save(); drawHouse(); return; }
+    save(); };
+  el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+}
+
+function renderTray() {
+  const tray = $("tray"); if (!tray) return;
+  const spare = SHOP.filter((i) => storedCount(i.id) > 0);
+  tray.innerHTML = spare.length ? spare.map((i) => `<button class="tthing" data-tt="${i.id}" aria-label="${esc(i.n)}"><span>${i.e}</span><small>${storedCount(i.id)}</small></button>`).join("")
+    : `<p class="muted" style="margin:6px">${itemsTotal() ? "Everything you own is already in your homes. Buy more in the shop below!" : "Win stars, then buy things in the shop below!"}</p>`;
+  tray.querySelectorAll("[data-tt]").forEach((b) => b.onpointerdown = (e) => trayDrag(e, b));
+}
+
+function trayDrag(e, b) {
+  const id = b.dataset.tt, sx = e.clientX, sy = e.clientY;
+  let ghost = null;
+  const move = (ev) => {
+    if (!ghost) {
+      if (sy - ev.clientY < 12 || Math.abs(ev.clientX - sx) > Math.abs(sy - ev.clientY)) return;
+      ghost = document.createElement("div"); ghost.className = "ghost"; ghost.textContent = shopItem(id).e; document.body.append(ghost);
+      try { b.setPointerCapture(ev.pointerId); } catch (x) {}
+    }
+    ev.preventDefault(); ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px";
+  };
+  const up = (ev) => { document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+    const st = $("stage"), r = st.getBoundingClientRect();
+    if (ghost) { ghost.remove();
+      if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) {
+        addToRoom(id, Math.max(3, Math.min(97, (ev.clientX - r.left) / r.width * 100)), Math.max(5, Math.min(97, (ev.clientY - r.top) / r.height * 100)));
+        save(); renderStage(); renderTray(); }
+      return; }
+    if (Math.abs(ev.clientX - sx) < 8 && Math.abs(ev.clientY - sy) < 8) { addToRoom(id, 35 + Math.random() * 30, 55 + Math.random() * 20); save(); renderStage(); renderTray(); }
+  };
+  document.addEventListener("pointermove", move, {passive: false}); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
 }
 
 // ================================================================== grown-ups
@@ -1126,7 +1467,7 @@ function drawParent(open) {
     return;
   }
   const acc = S.stats.asked ? Math.round(100 * S.stats.first / S.stats.asked) : 0;
-  const keys = ["math", "spell", ...Object.keys(TOPICS)];
+  const keys = ["math", "spell", "telugu", ...Object.keys(TOPICS)];
   $("parent").innerHTML = `<h2 class="sec" style="margin-top:0">${esc(P.name)}'s progress</h2>
     <p class="muted" style="margin:0">${S.stats.asked} questions, ${acc}% right first time · ⭐ ${S.points} stars · ${S.houses.length} homes · ${itemsTotal()} things · portfolio worth ⭐ ${portfolioWorth()}</p>
     <p class="muted" style="margin:4px 0 0">${S.rounds} rounds · ${Object.keys(S.days).length} days played · ${S.days[todayKey()] || 0} rounds today · ${S.lessonsDone.length} lessons done ·
@@ -1143,6 +1484,14 @@ function drawParent(open) {
     <div class="lvgrid">${keys.map((k) => `<label>${esc(info(k).name)}<select data-lv="${k}">${Array.from({length: 12}, (_, i) => `<option ${S.levels[k] === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label>`).join("")}</div>
     <h2 class="sec">Settings</h2>
     <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setRead" ${S.settings.read ? "checked" : ""}> Read questions aloud</label>
+    <div class="voicebox" ${synth ? "" : "hidden"}>
+      <h3>Ira's voice <small class="muted">(this device)</small></h3>
+      <label>Voice <select id="vSel"></select></label>
+      <label>Speed <input type="range" id="vRate" min="0.75" max="1.15" step="0.05"></label>
+      <label>Pitch <input type="range" id="vPitch" min="0.9" max="1.4" step="0.05"></label>
+      <button type="button" class="btn" id="vTest">▶ Test voice</button>
+      <p class="muted small" id="vTip"></p>
+    </div>
     <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setSnd" ${S.settings.sounds !== false ? "checked" : ""}> Sounds and confetti</label>
     <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setPip" ${S.settings.pip !== false ? "checked" : ""}> Show the Help button (Ira the unicorn)</label>
     <h2 class="sec">Add your own question</h2>
@@ -1159,6 +1508,16 @@ function drawParent(open) {
     <div class="list">${S.custom.map((q, i) => `<div><span><b>${esc(info(q.topic).name)}:</b> ${esc(q.q)}</span><button class="btn" data-del="${i}">Remove</button></div>`).join("")}</div>
     <h2 class="sec">What ${esc(P.name)} asked Ira the unicorn</h2>
     <div class="list">${(S.pipLog || []).length ? [...S.pipLog].reverse().slice(0, 12).map((l) => `<div><span>${esc(l.q)}</span><span class="muted" style="white-space:nowrap">${esc(new Date(l.t).toLocaleString("en-AU", {weekday: "short", hour: "numeric", minute: "2-digit"}))}</span></div>`).join("") : `<p class="muted">Nothing yet.</p>`}</div>
+    <h2 class="sec">Telugu</h2>
+    <p class="muted" style="margin:0 0 6px">Turn on <b>Telugu</b> in Topics above. It's listening first: children hear a word and pick the picture, or see a picture and pick the word, written the way it sounds. No reading of Telugu script is needed.</p>
+    <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setTeL" ${S.settings.teLetters ? "checked" : ""}> Also teach Telugu letters and number shapes (for children ready to read)</label>
+    <h3 style="margin:14px 0 4px;font:600 17px Fredoka,sans-serif">Record your family's voice</h3>
+    <p class="muted" style="margin:0">${teVoice ? "This device has a Telugu voice, but your own voice is even better." : "This device has no Telugu voice, so until a word is recorded it's read out using its English spelling (like \"pilli\")."}
+      Tap <b>Record</b>, say the word clearly, then tap <b>Stop</b>. Recordings stay on this device only and aren't included in backups.</p>
+    <p class="muted" id="recMsg" style="min-height:20px;margin:4px 0 0"></p>
+    ${Object.keys(TE_NAMES).filter((sk) => !TE_LETTER_SKILLS.includes(sk) || S.settings.teLetters).map((sk) => { const items = TE_ITEMS[sk]; const done = items.filter((x) => recSet.has(x.key)).length;
+      return `<details class="recg"><summary>${esc(TE_NAMES[sk])} · ${done} of ${items.length} recorded</summary><div class="reclist">${items.map((x) => `<div class="recrow"><span class="w">${esc(x.te)} · ${esc(x.tr)} <small>${esc(x.letter ? "" : x.en)}</small></span>
+        <span class="b"><button type="button" class="rec" data-rec="${esc(x.key)}">Record</button>${recSet.has(x.key) ? `<button type="button" data-play="${esc(x.key)}">▶</button><button type="button" data-rdel="${esc(x.key)}" aria-label="Delete recording">✕</button>` : ""}</span></div>`).join("")}</div></details>`; }).join("")}
     <h2 class="sec">Backup and restore</h2>
     <p class="muted" style="margin:0 0 8px">Progress is saved only on this device. Make a backup to move to a new address or device, or to keep it safe. A backup includes every player on this device (names, ages and progress), so keep it private.</p>
     <button class="btn primary" id="bkMake" type="button">Make a backup</button>
@@ -1177,19 +1536,44 @@ function drawParent(open) {
     <div class="row2"><button class="btn" id="reset">Reset ${esc(P.name)}'s stars, levels and homes</button><button class="btn" id="removeP">Remove ${esc(P.name)} from this device</button></div>
     <p class="note">Everything is saved on this device only. Ira the unicorn gives step-by-step hints and never the answer; using two or more hints halves the stars for that question.</p>`;
   $("pAge").onchange = (e) => { P.age = +e.target.value; save(); };
-  $("fitAge").onclick = () => { const L = startLevel(P.age); for (const k of keys) S.levels[k] = L; save(); drawParent(true); };
+  $("fitAge").onclick = () => { const L = startLevel(P.age); for (const k of keys) if (k !== "telugu") S.levels[k] = L; save(); drawParent(true); };
   document.querySelectorAll("[data-topic]").forEach((c) => c.onchange = () => { S.settings.topics[c.dataset.topic] = c.checked; S.session = null; save(); });
   document.querySelectorAll("[data-lv]").forEach((s) => s.onchange = () => { S.levels[s.dataset.lv] = +s.value; save(); });
   $("setRead").onchange = (e) => { S.settings.read = e.target.checked; save(); };
+  wireVoicePicker();
   $("setPip").onchange = (e) => { S.settings.pip = e.target.checked; save(); };
   $("setSnd").onchange = (e) => { S.settings.sounds = e.target.checked; save(); };
   $("addQ").onsubmit = (e) => { e.preventDefault(); const v = (id) => $(id).value.trim();
     S.custom.push({topic: v("qTopic"), age: +v("qAge"), d: 2, q: v("qQ"), a: v("qA"), w: [v("qW1"), v("qW2"), v("qW3")], why: v("qWhy") || `The answer is ${v("qA")}.`}); save(); drawParent(true); };
   document.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { S.custom.splice(+b.dataset.del, 1); save(); drawParent(true); });
-  wireBackup();
+  wireBackup(); wireRecorder();
+  $("setTeL").onchange = (e) => { S.settings.teLetters = e.target.checked; save(); drawParent(true); };
   const twice = (btn, label, fn) => { let armed = false; btn.onclick = () => { if (!armed) { armed = true; btn.textContent = label; return; } fn(); }; };
   twice($("reset"), "Tap again to reset", () => { const keep = {custom: S.custom, settings: S.settings, pipLog: S.pipLog}; P.S = S = Object.assign(freshState(P.age), keep); migrateHouses(); save(); renderTop(); drawParent(true); });
   twice($("removeP"), `Tap again to remove ${P.name}`, () => { store.players = store.players.filter((p) => p !== P); if (store.lastId === P.id) store.lastId = null; saveNow(); whoScreen(); });
+}
+
+// ================================================================== recorder for Telugu words
+let mediaRec = null, recKey = null;
+function wireRecorder() {
+  const msg = (t) => { if ($("recMsg")) $("recMsg").textContent = t; };
+  document.querySelectorAll("[data-play]").forEach((b) => b.onclick = async () => { const blob = await audioGet(b.dataset.play).catch(() => null); if (blob) playBlob(blob); });
+  document.querySelectorAll("[data-rdel]").forEach((b) => b.onclick = async () => { await audioDel(b.dataset.rdel).catch(() => {}); recSet.delete(b.dataset.rdel); reopen(b); });
+  const reopen = (b) => { const open = [...document.querySelectorAll("details.recg")].map((d) => d.open); drawParent(true); document.querySelectorAll("details.recg").forEach((d, i) => d.open = !!open[i]); };
+  document.querySelectorAll("[data-rec]").forEach((b) => b.onclick = async () => {
+    if (mediaRec && mediaRec.state === "recording") { if (recKey === b.dataset.rec) mediaRec.stop(); return; }
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { msg("This browser can't record audio. Try Safari on the iPad, or Chrome."); return; }
+    let stream; try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { msg("Microphone access was blocked. Allow it in the browser settings to record."); return; }
+    const chunks = []; recKey = b.dataset.rec;
+    try { mediaRec = new MediaRecorder(stream); } catch (e) { msg("Recording isn't supported here."); stream.getTracks().forEach((t) => t.stop()); return; }
+    mediaRec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    mediaRec.onstop = async () => { stream.getTracks().forEach((t) => t.stop());
+      const blob = new Blob(chunks, {type: mediaRec.mimeType || "audio/mp4"});
+      if (blob.size < 500) { msg("That was too short. Try again."); return; }
+      try { await audioPut(recKey, blob); recSet.add(recKey); msg("Saved! Tap ▶ to listen."); playBlob(blob); reopen(b); } catch (e) { msg("Couldn't save the recording on this device."); } };
+    mediaRec.start(); b.textContent = "Stop"; b.classList.add("on"); msg("Recording… say the word, then tap Stop.");
+    setTimeout(() => { if (mediaRec && mediaRec.state === "recording" && recKey === b.dataset.rec) mediaRec.stop(); }, 6000);
+  });
 }
 
 // ================================================================== backup & restore
@@ -1255,6 +1639,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:" || location.h
 const netState = () => { $("offline").hidden = navigator.onLine; };
 addEventListener("online", netState); addEventListener("offline", netState); netState();
 
+loadRecSet();
 load();
 if (store.lastId && store.players.some((p) => p.id === store.lastId)) choose(store.lastId); else whoScreen();
 }
