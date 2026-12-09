@@ -204,6 +204,13 @@ button.slot{padding:0;cursor:pointer;color:var(--ink)}
 .confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.confetti,.mystery{animation:none}.confetti{display:none}}
+.hstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.hcard{flex:0 0 150px;scroll-snap-align:start;border:3px solid var(--line);background:#fff;border-radius:18px;padding:6px;display:grid;gap:2px;text-align:center}
+.hcard svg{width:100%;height:auto;border-radius:12px;display:block}
+.hcard b{font:600 15px Fredoka,sans-serif}.hcard small{color:var(--ink2);font-size:12px}
+.hcard.on{border-color:var(--berry)}.hcard.locked svg{filter:grayscale(1);opacity:.55}
+.item .have{font:600 12px Fredoka,sans-serif;color:#137a48}
+.house svg{display:block;width:100%;height:auto;border-radius:16px}
 .lvgrid select{font:16px Nunito,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px}
 </style>
 </head>
@@ -558,7 +565,9 @@ const BADGES = [
   {id: "spell", e: "🔤", n: "Spelling star", ok: () => skillStatus("spell_tricky") === "mastered" || skillStatus("spell_syllable") === "mastered"},
   {id: "tricky5", e: "🔧", n: "Fixed 5 tricky ones", ok: () => S.graduated >= 5},
   {id: "q100", e: "💪", n: "100 questions", ok: () => S.stats.asked >= 100},
-  {id: "house10", e: "🏡", n: "Home decorator", ok: () => S.owned.length >= 10},
+  {id: "house10", e: "🏡", n: "Home decorator", ok: () => S.inventory && itemsTotal() >= 10},
+  {id: "home2", e: "🏖️", n: "Second home", ok: () => S.houses && S.houses.length >= 2},
+  {id: "home5", e: "🏰", n: "Property tycoon", ok: () => S.houses && S.houses.length >= 5},
 ];
 function checkBadges(R) {
   const got = [];
@@ -604,8 +613,8 @@ function homeScreen() {
   const kinds = [["math", "Maths"], ["spell", "Spelling"], ...enabledTrivia().map((t) => [t, TOPICS[t].name])].filter(([k]) => S.settings.topics[k] !== false);
   $("card").innerHTML = `<div class="start">
     <svg viewBox="0 0 220 120" width="200" height="110" aria-hidden="true">
-      <rect x="40" y="52" width="140" height="62" rx="8" fill="${S.wall}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
-      <path d="M28 58 L110 10 L192 58 Z" fill="${S.roof}"/><rect x="98" y="80" width="24" height="34" rx="4" fill="#7b5cff"/>
+      <rect x="40" y="52" width="140" height="62" rx="8" fill="${houseNow().wall}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+      <path d="M28 58 L110 10 L192 58 Z" fill="${houseNow().roof}"/><rect x="98" y="80" width="24" height="34" rx="4" fill="#7b5cff"/>
       <rect x="56" y="68" width="28" height="22" rx="4" fill="#bfe6ff"/><rect x="136" y="68" width="28" height="22" rx="4" fill="#bfe6ff"/>
       <path d="M110 22l3.5 7.6 8.3.9-6.2 5.6 1.8 8.1L110 40l-7.4 4.2 1.8-8.1-6.2-5.6 8.3-.9z" fill="#ffc531"/></svg>
     <h1>Hi ${esc(P.name)}!</h1>
@@ -888,6 +897,7 @@ function choose(id) {
   for (const k of Object.keys(f)) if (S[k] === undefined) S[k] = f[k];
   S.settings = Object.assign(f.settings, S.settings); S.settings.topics = Object.assign(f.settings.topics, S.settings.topics || {});
   S.levels = Object.assign(f.levels, S.levels);
+  migrateHouses();
   store.lastId = id; save(); renderTop(); homeScreen();
 }
 
@@ -935,44 +945,159 @@ function openLesson(id, i = 0) {
   $("sExit").onclick = () => { if (S.paused) { S.round = S.paused.round; S.session = S.paused.session; S.paused = null; save(); tab("play"); if (S.session && S.session.cur) resume(); else homeScreen(); } else drawLearn(); };
 }
 
-// ================================================================== house
+// ================================================================== houses (a portfolio)
 const SHOP = [
-  {id:"sofa",n:"Sofa",e:"🛋️",p:40,x:150,y:330},{id:"lamp",n:"Lamp",e:"💡",p:20,x:90,y:312},{id:"tv",n:"TV",e:"📺",p:90,x:225,y:316},
-  {id:"plant",n:"Plant",e:"🪴",p:20,x:292,y:332},{id:"piano",n:"Piano",e:"🎹",p:150,x:402,y:345},{id:"cake",n:"Cake",e:"🎂",p:30,x:358,y:345},
-  {id:"bed",n:"Bed",e:"🛏️",p:60,x:120,y:212},{id:"teddy",n:"Teddy",e:"🧸",p:25,x:190,y:220},{id:"books",n:"Books",e:"📚",p:30,x:250,y:212},
-  {id:"unicorn",n:"Unicorn",e:"🦄",p:120,x:410,y:212},{id:"picture",n:"Picture",e:"🖼️",p:35,x:470,y:190},{id:"telescope",n:"Telescope",e:"🔭",p:180,x:370,y:212},
-  {id:"tree",n:"Tree",e:"🌳",p:40,x:610,y:300},{id:"flowers",n:"Flowers",e:"🌷",p:15,x:560,y:356},{id:"dog",n:"Puppy",e:"🐶",p:150,x:640,y:356},
-  {id:"cat",n:"Kitten",e:"🐱",p:150,x:30,y:356},{id:"butterfly",n:"Butterfly",e:"🦋",p:30,x:600,y:200},{id:"rainbow",n:"Rainbow",e:"🌈",p:250,x:560,y:80},
-  {id:"rocket",n:"Rocket",e:"🚀",p:400,x:640,y:150},
+  {id:"sofa",n:"Sofa",e:"🛋️",p:40},{id:"lamp",n:"Lamp",e:"💡",p:20},{id:"tv",n:"TV",e:"📺",p:90},{id:"plant",n:"Plant",e:"🪴",p:20},
+  {id:"piano",n:"Piano",e:"🎹",p:150},{id:"cake",n:"Cake",e:"🎂",p:30},{id:"bed",n:"Bed",e:"🛏️",p:60},{id:"teddy",n:"Teddy",e:"🧸",p:25},
+  {id:"books",n:"Books",e:"📚",p:30},{id:"unicorn",n:"Unicorn",e:"🦄",p:120},{id:"picture",n:"Picture",e:"🖼️",p:35},{id:"telescope",n:"Telescope",e:"🔭",p:180},
+  {id:"guitar",n:"Guitar",e:"🎸",p:80},{id:"paint",n:"Easel",e:"🎨",p:45},{id:"balloons",n:"Balloons",e:"🎈",p:15},{id:"crown",n:"Crown",e:"👑",p:200},
+  {id:"tree",n:"Tree",e:"🌳",p:40},{id:"flowers",n:"Flowers",e:"🌷",p:15},{id:"sunflower",n:"Sunflower",e:"🌻",p:15},{id:"dog",n:"Puppy",e:"🐶",p:150},
+  {id:"cat",n:"Kitten",e:"🐱",p:150},{id:"bunny",n:"Bunny",e:"🐰",p:120},{id:"butterfly",n:"Butterfly",e:"🦋",p:30},{id:"rainbow",n:"Rainbow",e:"🌈",p:250},
+  {id:"rocket",n:"Rocket",e:"🚀",p:400},{id:"boat",n:"Boat",e:"⛵",p:220},
 ];
-const PAINT = {wall:[["#ffd6e0","Pink"],["#fff1b8","Lemon"],["#d6f5e3","Mint"],["#dfe3ff","Lilac"]],roof:[["#e0457b","Berry"],["#7b5cff","Purple"],["#1fa6e0","Blue"],["#ff8a1f","Orange"]]};
+const shopItem = (id) => SHOP.find((i) => i.id === id);
+const WALLS = [["#fff1b8","Lemon"],["#ffd6e0","Pink"],["#d6f5e3","Mint"],["#dfe3ff","Lilac"],["#ffffff","White"],["#ffe0c2","Peach"]];
+const ROOFS = [["#e0457b","Berry"],["#7b5cff","Purple"],["#1fa6e0","Blue"],["#ff8a1f","Orange"],["#2bb673","Green"],["#5b6470","Slate"]];
+const PAINT_PRICE = 25;
+
+const HOUSES = {
+  cottage: {name: "Cottage", price: 0, slots: [[110,236],[185,236],[260,236],[370,236],[445,236],[100,352],[170,352],[240,352],[300,352],[375,352],[545,356],[600,356],[655,356],[600,250],[585,95]],
+    draw: (h) => `<rect width="680" height="400" fill="#dff3ff"/><circle cx="70" cy="60" r="30" fill="#ffc531"/><rect y="360" width="680" height="40" fill="#8fd46b"/>
+      <polygon points="40,150 270,40 500,150" fill="${h.roof}"/><rect x="60" y="150" width="420" height="215" fill="${h.wall}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+      <line x1="60" y1="250" x2="480" y2="250" stroke="rgba(0,0,0,.15)" stroke-width="4"/><line x1="330" y1="150" x2="330" y2="365" stroke="rgba(0,0,0,.12)" stroke-width="4"/>
+      <rect x="432" y="300" width="40" height="65" rx="6" fill="#7b5cff"/><circle cx="464" cy="334" r="3" fill="#ffc531"/>`},
+  beach: {name: "Beach house", price: 300, slots: [[170,212],[250,212],[330,212],[410,212],[170,270],[250,270],[330,270],[410,270],[60,388],[520,390],[600,392],[660,388],[560,330],[600,95]],
+    draw: (h) => `<rect width="680" height="400" fill="#bfe9ff"/><circle cx="600" cy="70" r="30" fill="#ffc531"/>
+      <rect y="300" width="680" height="45" fill="#4fc3f7"/><path d="M0 305 Q 20 296 40 305 T 80 305 T 120 305 T 160 305 T 200 305 T 240 305 T 280 305 T 320 305 T 360 305 T 400 305 T 440 305 T 480 305 T 520 305 T 560 305 T 600 305 T 640 305 T 680 305" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+      <rect y="335" width="680" height="65" fill="#f6dfa4"/>
+      <rect x="140" y="290" width="12" height="70" fill="#a0764a"/><rect x="290" y="290" width="12" height="70" fill="#a0764a"/><rect x="430" y="290" width="12" height="70" fill="#a0764a"/>
+      <rect x="120" y="150" width="340" height="140" fill="${h.wall}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+      <rect x="100" y="128" width="380" height="24" rx="4" fill="${h.roof}"/><rect x="110" y="286" width="360" height="10" fill="#c49a6c"/>
+      <line x1="120" y1="230" x2="460" y2="230" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+      <rect x="640" y="230" width="10" height="130" fill="#a0764a" transform="rotate(8 645 295)"/><path d="M650 230 q-40 -10 -70 15 M650 230 q 30 -20 30 20 M650 230 q -10 -35 -45 -30 M650 230 q 30 -30 50 -15" stroke="#2bb673" stroke-width="12" fill="none" stroke-linecap="round"/>`},
+  tree: {name: "Treehouse", price: 500, slots: [[240,218],[305,218],[375,218],[440,218],[220,95],[460,95],[560,180],[80,388],[180,388],[500,388],[590,388],[650,388]],
+    draw: (h) => `<rect width="680" height="400" fill="#d8f1ff"/><rect y="365" width="680" height="35" fill="#8fd46b"/>
+      <circle cx="230" cy="90" r="70" fill="#4caf50"/><circle cx="340" cy="60" r="80" fill="#5cbf60"/><circle cx="450" cy="90" r="70" fill="#4caf50"/>
+      <rect x="305" y="120" width="70" height="250" fill="#8d5a33"/><path d="M375 200 Q 470 170 560 190" stroke="#8d5a33" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <rect x="180" y="232" width="320" height="14" fill="#a0764a"/>
+      <rect x="200" y="150" width="280" height="84" fill="${h.wall}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+      <polygon points="188,152 340,96 492,152" fill="${h.roof}"/>
+      <g stroke="#a0764a" stroke-width="5"><line x1="200" y1="246" x2="200" y2="365"/><line x1="230" y1="246" x2="230" y2="365"/>
+      <line x1="200" y1="270" x2="230" y2="270"/><line x1="200" y1="300" x2="230" y2="300"/><line x1="200" y1="330" x2="230" y2="330"/></g>`},
+  castle: {name: "Castle", price: 900, slots: [[215,350],[285,350],[395,350],[465,350],[220,262],[300,262],[380,262],[460,262],[140,240],[540,240],[620,388],[665,388],[40,388],[610,90]],
+    draw: (h) => `<rect width="680" height="400" fill="#e3f2ff"/><rect y="362" width="680" height="38" fill="#8fd46b"/>
+      <rect x="150" y="170" width="380" height="195" fill="${h.wall}" stroke="rgba(0,0,0,.15)" stroke-width="3"/>
+      ${Array.from({length: 10}, (_, i) => `<rect x="${152 + i * 38}" y="150" width="22" height="22" fill="${h.wall}" stroke="rgba(0,0,0,.15)" stroke-width="2"/>`).join("")}
+      <rect x="100" y="110" width="80" height="255" fill="${h.wall}" stroke="rgba(0,0,0,.15)" stroke-width="3"/><rect x="500" y="110" width="80" height="255" fill="${h.wall}" stroke="rgba(0,0,0,.15)" stroke-width="3"/>
+      <polygon points="92,112 140,40 188,112" fill="${h.roof}"/><polygon points="492,112 540,40 588,112" fill="${h.roof}"/>
+      <line x1="140" y1="40" x2="140" y2="15" stroke="#5b6470" stroke-width="3"/><path d="M140 15 L162 22 L140 30 Z" fill="${h.roof}"/>
+      <line x1="540" y1="40" x2="540" y2="15" stroke="#5b6470" stroke-width="3"/><path d="M540 15 L562 22 L540 30 Z" fill="${h.roof}"/>
+      <path d="M310 365 L310 315 A30 30 0 0 1 370 315 L370 365 Z" fill="#7b5cff"/><line x1="150" y1="285" x2="530" y2="285" stroke="rgba(0,0,0,.1)" stroke-width="3"/>`},
+  moon: {name: "Moon base", price: 1500, slots: [[200,335],[270,335],[340,335],[410,335],[480,335],[250,255],[340,232],[430,255],[300,180],[380,180],[60,388],[590,388],[655,388],[600,90]],
+    draw: (h) => `<rect width="680" height="400" fill="#1b1f4b"/>
+      ${Array.from({length: 40}, (_, i) => `<circle cx="${(i * 97) % 680}" cy="${(i * 53) % 300}" r="${i % 3 ? 1.3 : 2.2}" fill="#fff" opacity=".8"/>`).join("")}
+      <circle cx="90" cy="80" r="36" fill="#4fc3f7"/><path d="M70 70 q15 -10 25 5 q10 15 -5 25" fill="#2bb673"/>
+      <rect y="345" width="680" height="55" fill="#c9c9d6"/><ellipse cx="560" cy="375" rx="30" ry="8" fill="#b0b0c0"/><ellipse cx="120" cy="385" rx="22" ry="6" fill="#b0b0c0"/>
+      <path d="M120 350 A220 200 0 0 1 560 350 Z" fill="${h.wall}" opacity=".95" stroke="#fff" stroke-width="4"/>
+      <path d="M150 350 A190 170 0 0 1 530 350" fill="none" stroke="${h.roof}" stroke-width="6" opacity=".7"/>
+      <line x1="340" y1="150" x2="340" y2="120" stroke="#fff" stroke-width="3"/><circle cx="340" cy="116" r="6" fill="${h.roof}"/>`},
+};
+const HOUSE_ORDER = ["cottage", "beach", "tree", "castle", "moon"];
+
+function migrateHouses() {
+  if (!S.houses) {
+    const h = {type: "cottage", wall: S.wall || "#fff1b8", roof: S.roof || "#e0457b", slots: {}};
+    S.inventory = {}; (S.owned || []).forEach((id, i) => { S.inventory[id] = (S.inventory[id] || 0) + 1; if (i < HOUSES.cottage.slots.length) h.slots[i] = id; });
+    S.houses = [h]; S.active = 0; S.paints = [...new Set([h.wall, h.roof, "#fff1b8", "#e0457b"])];
+  }
+  if (S.active == null || !S.houses[S.active]) S.active = 0;
+}
+const houseNow = () => S.houses[S.active];
+const placedCount = (id) => S.houses.reduce((n, h) => n + Object.values(h.slots).filter((x) => x === id).length, 0);
+const storedCount = (id) => (S.inventory[id] || 0) - placedCount(id);
+const itemsTotal = () => Object.values(S.inventory).reduce((a, b) => a + b, 0);
+const portfolioWorth = () => S.houses.reduce((n, h) => n + HOUSES[h.type].price, 0) + Object.entries(S.inventory).reduce((n, [id, c]) => n + (shopItem(id)?.p || 0) * c, 0);
+function firstEmpty(h) { const n = HOUSES[h.type].slots.length; for (let i = 0; i < n; i++) if (!h.slots[i]) return i; return -1; }
+
+function houseSvg(h, decorate, label) {
+  const T = HOUSES[h.type];
+  const slots = T.slots.map(([x, y], i) => {
+    const it = h.slots[i] && shopItem(h.slots[i]);
+    if (it) return `<g data-slot="${i}" style="cursor:${decorate ? "pointer" : "default"}"><circle cx="${x}" cy="${y - 14}" r="28" fill="${decorate ? "rgba(255,255,255,.35)" : "transparent"}"/>
+      <text x="${x}" y="${y}" font-size="${it.id === "rainbow" ? 64 : 40}" text-anchor="middle">${it.e}</text></g>`;
+    return decorate ? `<g data-slot="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y - 14}" r="22" fill="rgba(255,255,255,.75)" stroke="#e0457b" stroke-width="3" stroke-dasharray="6 5"/>
+      <text x="${x}" y="${y - 5}" font-size="26" font-weight="700" fill="#e0457b" text-anchor="middle">+</text></g>` : "";
+  }).join("");
+  return `<svg viewBox="0 0 680 400" role="img" aria-label="${esc(label || T.name)}">${T.draw(h)}${slots}</svg>`;
+}
+
+let decorating = false, pickSlot = null;
 function drawHouse() {
-  const own = new Set(S.owned);
-  const items = SHOP.filter((i) => own.has(i.id)).map((i) => `<text x="${i.x}" y="${i.y}" font-size="${i.id === "rainbow" ? 70 : 40}" text-anchor="middle">${i.e}</text>`).join("");
-  const shop = SHOP.map((i) => { const has = own.has(i.id);
-    return `<button class="item ${has ? "own" : ""}" data-buy="${i.id}" ${!has && S.points < i.p ? "disabled" : ""}><div class="e">${i.e}</div><div class="n">${i.n}</div><div class="p">${has ? "In your house" : "⭐ " + i.p}</div></button>`; }).join("");
-  const paint = (part) => PAINT[part].map(([c, n]) => { const has = S[part] === c;
-    return `<button class="item ${has ? "own" : ""}" data-paint="${part}:${c}" ${!has && S.points < 25 ? "disabled" : ""}><div class="e"><span class="sw" style="background:${c};width:34px;height:34px"></span></div><div class="n">${n} ${part}</div><div class="p">${has ? "Painted" : "⭐ 25"}</div></button>`; }).join("");
-  $("v-house").innerHTML = `<div class="card house">
-    <svg viewBox="0 0 680 400" role="img" aria-label="${esc(P.name)}'s dream house">
-      <rect x="0" y="0" width="680" height="400" fill="#dff3ff"/><circle cx="70" cy="60" r="30" fill="#ffc531"/>
-      <rect x="0" y="360" width="680" height="40" fill="#8fd46b"/>
-      <polygon points="40,150 270,40 500,150" fill="${S.roof}"/>
-      <rect x="60" y="150" width="420" height="215" fill="${S.wall}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
-      <line x1="60" y1="250" x2="480" y2="250" stroke="rgba(0,0,0,.15)" stroke-width="4"/>
-      <line x1="330" y1="150" x2="330" y2="365" stroke="rgba(0,0,0,.12)" stroke-width="4"/>
-      <rect x="432" y="300" width="40" height="65" rx="6" fill="#7b5cff"/><circle cx="464" cy="334" r="3" fill="#ffc531"/>
-      <text x="270" y="110" font-family="Fredoka" font-size="20" font-weight="600" fill="rgba(255,255,255,.9)" text-anchor="middle">${esc(P.name)}'s house</text>
-      ${items}
-    </svg>
-    ${S.owned.length ? "" : `<p class="muted" style="text-align:center;margin:8px 0 0">Your house is empty. Win stars and buy your first thing!</p>`}
+  migrateHouses();
+  const h = houseNow(), T = HOUSES[h.type], ownedTypes = S.houses.map((x) => x.type);
+  const stored = SHOP.filter((i) => storedCount(i.id) > 0);
+  const placedHere = Object.keys(h.slots).length;
+  const strip = HOUSE_ORDER.map((type) => {
+    const idx = S.houses.findIndex((x) => x.type === type), T2 = HOUSES[type];
+    if (idx >= 0) return `<button class="hcard ${idx === S.active ? "on" : ""}" data-go="${idx}">${houseSvg(S.houses[idx], false)}<b>${esc(T2.name)}</b><small>${Object.keys(S.houses[idx].slots).length} things</small></button>`;
+    return `<button class="hcard locked" data-buyhouse="${type}" ${S.points < T2.price ? "aria-disabled=true" : ""}>${houseSvg({type, wall: "#eeeeee", roof: "#bbbbbb", slots: {}}, false)}<b>${esc(T2.name)}</b><small>${S.points >= T2.price ? "Buy for" : "Save up"} ⭐ ${T2.price}</small></button>`;
+  }).join("");
+  const shop = SHOP.map((i) => `<button class="item" data-buy="${i.id}" ${S.points < i.p ? "disabled" : ""}><div class="e">${i.e}</div><div class="n">${i.n}</div><div class="p">⭐ ${i.p}</div>${S.inventory[i.id] ? `<div class="have">You have ${S.inventory[i.id]}</div>` : ""}</button>`).join("");
+  const paints = (list, part) => list.map(([c, n]) => { const own = S.paints.includes(c), on = h[part] === c;
+    return `<button class="item ${on ? "own" : ""}" data-paint="${part}:${c}" ${!own && S.points < PAINT_PRICE ? "disabled" : ""}><div class="e"><span class="sw" style="background:${c};width:34px;height:34px"></span></div><div class="n">${n}</div><div class="p">${on ? "Using" : own ? "Free" : "⭐ " + PAINT_PRICE}</div></button>`; }).join("");
+  $("v-house").innerHTML = `
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px">
+      <h2 class="sec" style="margin:0">${esc(P.name)}'s ${esc(T.name.toLowerCase())}</h2>
+      <span class="muted">Portfolio worth ⭐ ${portfolioWorth().toLocaleString("en-AU")} · ${S.houses.length} of ${HOUSE_ORDER.length} homes</span></div>
+    <div class="house" style="margin-top:8px">${houseSvg(h, decorating, `${P.name}'s ${T.name}`)}</div>
+    ${decorating ? `<p class="muted" style="text-align:center;margin:6px 0 0">Tap a <b>+</b> to put something there. Tap a thing to put it away.</p>`
+      : !placedHere ? `<p class="muted" style="text-align:center;margin:6px 0 0">${stored.length ? "Tap Decorate to put your things in this home." : "This home is empty. Win stars and buy something!"}</p>` : ""}
+    <div class="stepnav" style="margin-top:12px">
+      <button class="go" id="decor">${decorating ? "Done decorating" : "Decorate"}</button>
+      ${placedHere ? `<button class="btn" id="clearHouse">Put everything away</button>` : ""}
+    </div>
   </div>
-  <h2 class="sec">Shop</h2><p class="muted" style="margin:0">You have ⭐ ${S.points}. Tap something to buy it.</p>
-  <div class="shop">${shop}${paint("wall")}${paint("roof")}</div>`;
-  document.querySelectorAll("[data-buy]").forEach((b) => b.onclick = () => { const it = SHOP.find((i) => i.id === b.dataset.buy);
-    if (S.owned.includes(it.id) || S.points < it.p) return; S.points -= it.p; S.owned.push(it.id); save(); renderTop(); drawHouse(); speak(`You bought a ${it.n}!`).catch(() => {}); });
+  <h2 class="sec">My homes</h2><div class="hstrip">${strip}</div>
+  ${stored.length ? `<h2 class="sec">My things not in a home</h2><p class="muted" style="margin:0">Tap one to put it in this home.</p>
+    <div class="shop">${stored.map((i) => `<button class="item" data-place="${i.id}"><div class="e">${i.e}</div><div class="n">${i.n}</div><div class="have">${storedCount(i.id)} spare</div></button>`).join("")}</div>` : ""}
+  <h2 class="sec">Paint this home</h2><p class="muted" style="margin:0">Buy a colour once and use it on any home for free.</p>
+  <div class="shop">${paints(WALLS, "wall")}</div><div class="shop">${paints(ROOFS, "roof")}</div>
+  <h2 class="sec">Shop</h2><p class="muted" style="margin:0">You have ⭐ ${S.points}. You can buy more than one of anything!</p>
+  <div class="shop">${shop}</div>`;
+
+  $("decor").onclick = () => { decorating = !decorating; drawHouse(); };
+  if ($("clearHouse")) { let armed = false; $("clearHouse").onclick = (e) => { if (!armed) { armed = true; e.target.textContent = "Tap again to clear this home"; return; } h.slots = {}; save(); decorating = true; drawHouse(); speak("All put away. Let's redesign!").catch(() => {}); }; }
+  document.querySelectorAll("#v-house .house [data-slot]").forEach((g) => g.onclick = () => {
+    if (!decorating) return; const i = +g.dataset.slot;
+    if (h.slots[i]) { delete h.slots[i]; save(); drawHouse(); return; }
+    openPicker(i);
+  });
+  document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { S.active = +b.dataset.go; decorating = false; save(); drawHouse(); });
+  document.querySelectorAll("[data-buyhouse]").forEach((b) => b.onclick = () => { const type = b.dataset.buyhouse, T2 = HOUSES[type];
+    if (S.points < T2.price) { speak(`You need ${T2.price - S.points} more stars for the ${T2.name}. Keep playing!`).catch(() => {}); b.querySelector("small").textContent = `Need ${T2.price - S.points} more ⭐`; return; }
+    S.points -= T2.price; S.houses.push({type, wall: WALLS[0][0], roof: ROOFS[0][0], slots: {}}); S.active = S.houses.length - 1; decorating = true;
+    checkBadges(); save(); renderTop(); drawHouse(); sndFanfare(); confetti(); speak(`You bought a ${T2.name}! Let's decorate it.`).catch(() => {}); });
+  document.querySelectorAll("[data-place]").forEach((b) => b.onclick = () => { const i = firstEmpty(h);
+    if (i < 0) { speak("This home is full! Put something away first.").catch(() => {}); return; }
+    h.slots[i] = b.dataset.place; save(); drawHouse(); });
+  document.querySelectorAll("[data-buy]").forEach((b) => b.onclick = () => { const it = shopItem(b.dataset.buy); if (S.points < it.p) return;
+    S.points -= it.p; S.inventory[it.id] = (S.inventory[it.id] || 0) + 1; const i = firstEmpty(h); if (i >= 0) h.slots[i] = it.id;
+    checkBadges(); save(); renderTop(); drawHouse(); tone(880, .2); speak(`You bought a ${it.n}!${i < 0 ? " Your home is full, so it's in your things." : ""}`).catch(() => {}); });
   document.querySelectorAll("[data-paint]").forEach((b) => b.onclick = () => { const [part, c] = b.dataset.paint.split(":");
-    if (S[part] === c || S.points < 25) return; S.points -= 25; S[part] = c; save(); renderTop(); drawHouse(); });
+    if (h[part] === c) return; if (!S.paints.includes(c)) { if (S.points < PAINT_PRICE) return; S.points -= PAINT_PRICE; S.paints.push(c); }
+    h[part] = c; save(); renderTop(); drawHouse(); });
+}
+
+function openPicker(slot) {
+  const h = houseNow(), stored = SHOP.filter((i) => storedCount(i.id) > 0);
+  const box = document.createElement("div"); box.className = "pip"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Choose something to place");
+  box.innerHTML = `<div class="piphead"><h3>What goes here?</h3><button id="pkClose" aria-label="Close">✕</button></div>
+    ${stored.length ? `<div class="shop">${stored.map((i) => `<button class="item" data-pick="${i.id}"><div class="e">${i.e}</div><div class="n">${i.n}</div><div class="have">${storedCount(i.id)} spare</div></button>`).join("")}</div>`
+      : `<p class="muted">All your things are already in your homes. Buy something new in the shop, or put something away first.</p>`}`;
+  document.body.append(box);
+  $("pkClose").onclick = () => box.remove();
+  box.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { h.slots[slot] = b.dataset.pick; save(); box.remove(); drawHouse(); });
 }
 
 // ================================================================== grown-ups
@@ -988,7 +1113,7 @@ function drawParent(open) {
   const acc = S.stats.asked ? Math.round(100 * S.stats.first / S.stats.asked) : 0;
   const keys = ["math", "spell", ...Object.keys(TOPICS)];
   $("parent").innerHTML = `<h2 class="sec" style="margin-top:0">${esc(P.name)}'s progress</h2>
-    <p class="muted" style="margin:0">${S.stats.asked} questions, ${acc}% right first time · ⭐ ${S.points} stars · ${S.owned.length} things in the house</p>
+    <p class="muted" style="margin:0">${S.stats.asked} questions, ${acc}% right first time · ⭐ ${S.points} stars · ${S.houses.length} homes · ${itemsTotal()} things · portfolio worth ⭐ ${portfolioWorth()}</p>
     <p class="muted" style="margin:4px 0 0">${S.rounds} rounds · ${Object.keys(S.days).length} days played · ${S.days[todayKey()] || 0} rounds today · ${S.lessonsDone.length} lessons done ·
       ${Object.keys(S.skills).filter((k) => skillStatus(k) === "mastered").length} skills mastered · ${allMistakes().length} tricky ones to practise · ${S.badges.length} badges</p>
     ${(() => { const weak = Object.entries(S.skills).filter(([, v]) => v.w >= 2 && v.r / (v.r + v.w) < 0.6).map(([k]) => lessonById(k)?.title).filter(Boolean);
@@ -1020,7 +1145,7 @@ function drawParent(open) {
     <h2 class="sec">What ${esc(P.name)} asked Ira the unicorn</h2>
     <div class="list">${(S.pipLog || []).length ? [...S.pipLog].reverse().slice(0, 12).map((l) => `<div><span>${esc(l.q)}</span><span class="muted" style="white-space:nowrap">${esc(new Date(l.t).toLocaleString("en-AU", {weekday: "short", hour: "numeric", minute: "2-digit"}))}</span></div>`).join("") : `<p class="muted">Nothing yet.</p>`}</div>
     <h2 class="sec">Start over</h2>
-    <div class="row2"><button class="btn" id="reset">Reset ${esc(P.name)}'s stars, levels and house</button><button class="btn" id="removeP">Remove ${esc(P.name)} from this device</button></div>
+    <div class="row2"><button class="btn" id="reset">Reset ${esc(P.name)}'s stars, levels and homes</button><button class="btn" id="removeP">Remove ${esc(P.name)} from this device</button></div>
     <p class="note">Everything is saved on this device only. Ira the unicorn gives step-by-step hints and never the answer; using two or more hints halves the stars for that question.</p>`;
   $("pAge").onchange = (e) => { P.age = +e.target.value; save(); };
   $("fitAge").onclick = () => { const L = startLevel(P.age); for (const k of keys) S.levels[k] = L; save(); drawParent(true); };
@@ -1033,7 +1158,7 @@ function drawParent(open) {
     S.custom.push({topic: v("qTopic"), age: +v("qAge"), d: 2, q: v("qQ"), a: v("qA"), w: [v("qW1"), v("qW2"), v("qW3")], why: v("qWhy") || `The answer is ${v("qA")}.`}); save(); drawParent(true); };
   document.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { S.custom.splice(+b.dataset.del, 1); save(); drawParent(true); });
   const twice = (btn, label, fn) => { let armed = false; btn.onclick = () => { if (!armed) { armed = true; btn.textContent = label; return; } fn(); }; };
-  twice($("reset"), "Tap again to reset", () => { const keep = {custom: S.custom, settings: S.settings, pipLog: S.pipLog}; P.S = S = Object.assign(freshState(P.age), keep); save(); renderTop(); drawParent(true); });
+  twice($("reset"), "Tap again to reset", () => { const keep = {custom: S.custom, settings: S.settings, pipLog: S.pipLog}; P.S = S = Object.assign(freshState(P.age), keep); migrateHouses(); save(); renderTop(); drawParent(true); });
   twice($("removeP"), `Tap again to remove ${P.name}`, () => { store.players = store.players.filter((p) => p !== P); if (store.lastId === P.id) store.lastId = null; saveNow(); whoScreen(); });
 }
 
