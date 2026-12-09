@@ -40,3 +40,7 @@ Everything is saved on the device only. See `privacy.html`, which is linked from
 ## Telugu
 
 Telugu words, numbers and letters live in `telugu.js`. Check them with a Telugu speaker and edit any line to match how your family says it. Turn Telugu on per child in Grown-ups → Topics, and record your own voice for each word under Grown-ups → Telugu.
+
+
+## Games
+The Games tab has Memory match, Bubble pop, Copy the colours, Tic-tac-toe and Word tiles. `words.js` is the word list for Word tiles (about 10,000 common words, with rude and grown-up words removed). Games give at most 30 stars a day; Grown-ups can hide the tab or unlock it only after a quiz round.

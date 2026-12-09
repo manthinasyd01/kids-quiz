@@ -199,7 +199,10 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .topicgrid label{display:flex;align-items:center;gap:8px;font-weight:700}
 .lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .lvgrid label{display:grid;gap:4px;font-weight:700;font-size:15px}
-.tabs{grid-template-columns:repeat(4,1fr)!important}
+.tabs{display:flex!important;gap:6px!important}
+.tabs button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
+.tabs .ti{font-size:20px;line-height:1}
+@media (max-width:480px){.tabs button{font-size:12.5px!important;padding:7px 2px!important;white-space:normal!important}}
 .tabs button{white-space:nowrap;font-size:15px!important;padding:10px 4px!important}
 .goal{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px;font:600 16px Fredoka,sans-serif}
 .goal .dots3{display:flex;gap:6px}.goal .dots3 i{width:22px;height:22px;border-radius:50%;background:#e6eaf3;display:grid;place-items:center;font-style:normal;font-size:13px}
@@ -273,6 +276,46 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .rwrec.on{background:#e0245e;animation:recglow 1s ease-in-out infinite}
 @keyframes recglow{50%{box-shadow:0 4px 0 #b51d4b,0 0 0 10px rgba(224,36,94,.25)}}
 .rwnav{display:flex;gap:8px;justify-content:center}.rwnav .btn{flex:1}
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gametile{border:3px solid var(--line);background:#fff;border-radius:22px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:0 4px 0 rgba(29,35,64,.08)}
+.gametile .e{font-size:46px;line-height:1.1}.gametile b{font:700 19px Fredoka,sans-serif}.gametile small{color:var(--ink2);font-size:14px;line-height:1.25}
+.gametile i{font-style:normal;font:600 13px Fredoka,sans-serif;color:#b07d00;background:#fff4d1;border-radius:999px;padding:2px 10px;margin-top:2px}
+.gametile.pick{border-color:var(--berry)}
+.gametile:active{transform:translateY(2px)}
+.ghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ghead h2{font:700 22px Fredoka,sans-serif;margin:0;flex:1}
+.ghead #gInfo{font:600 15px Fredoka,sans-serif;color:var(--ink2)}
+.sline{text-align:center;font:600 18px Fredoka,sans-serif;margin:4px 0 12px;min-height:24px}
+.mem{display:grid;gap:10px;margin:0 auto;max-width:520px}.mem.m6{grid-template-columns:repeat(3,1fr)}.mem.m8{grid-template-columns:repeat(4,1fr)}
+.mcard{position:relative;aspect-ratio:3/4;border:0;border-radius:16px;padding:0;background:none;perspective:600px}
+.mcard>span{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s}
+.mcard .back{background:linear-gradient(135deg,#7b5cff,#e0457b);color:#fff;font-size:30px;box-shadow:0 4px 0 rgba(29,35,64,.18)}
+.mcard .front{background:#fff;border:3px solid var(--line);transform:rotateY(180deg);padding:4px}
+.mcard.up .back{transform:rotateY(180deg)}.mcard.up .front{transform:rotateY(360deg)}
+.mcard.done .front{border-color:var(--mint);background:var(--mintw)}
+.mcard .me{font-size:clamp(28px,8vw,46px);line-height:1.1}.mcard .mt{font:700 clamp(15px,4vw,22px)/1.1 Fredoka,sans-serif;word-break:break-word}
+.bq{display:flex;align-items:center;justify-content:center;gap:12px;font:700 clamp(26px,6vw,36px) Fredoka,sans-serif;margin-bottom:10px;min-height:52px}
+.pond{position:relative;height:min(62vh,520px);border-radius:22px;overflow:hidden;background:linear-gradient(#bfe6ff,#e9f7ff 70%,#d6f5e3);touch-action:manipulation}
+.bstart{position:absolute;inset:0;display:grid;place-items:center}
+.bub{position:absolute;left:0;top:0;border:0;border-radius:50%;padding:0;font:700 clamp(22px,5vw,30px) Fredoka,sans-serif;color:#1d2340;background:radial-gradient(circle at 32% 28%,#fff 0 12%,rgba(255,255,255,.55) 13% 30%,rgba(160,210,255,.55) 60%,rgba(123,92,255,.35));box-shadow:inset 0 0 0 3px rgba(255,255,255,.8),0 4px 10px rgba(29,35,64,.12);will-change:transform}
+.bub.popped{animation:bpopped .25s forwards}@keyframes bpopped{to{opacity:0;scale:1.6}}
+.bub.nope{animation:nope .3s}@keyframes nope{25%{rotate:-12deg}75%{rotate:12deg}}
+.simon{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:380px;margin:0 auto 6px}
+.simon .pad{aspect-ratio:1;border:0;border-radius:28px;background:var(--c);opacity:.55;box-shadow:0 6px 0 rgba(29,35,64,.18);transition:opacity .1s,transform .1s}
+.simon .pad.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 0 6px #fff,0 0 30px var(--c)}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:0 auto}
+.tcell{aspect-ratio:1;border:0;border-radius:20px;background:#eef2ff;font-size:clamp(40px,12vw,64px);line-height:1;box-shadow:0 4px 0 #d3dbf5}
+.tcell.win{background:#fff1c2;box-shadow:0 4px 0 #f0d58a;animation:bpop .4s}
+.wscore{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f6f3ff;border-radius:18px;padding:8px 14px;margin-bottom:8px}
+.wscore div{display:flex;flex-direction:column;align-items:center;font:600 15px Fredoka,sans-serif}.wscore span{font:700 26px Fredoka,sans-serif;color:var(--berry2)}
+.wscore .wturn{color:var(--ink2)}
+.wword,.wrack{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:62px;align-items:center;margin:6px 0}
+.wword{border:3px dashed var(--line);border-radius:16px;padding:6px}
+.wt{position:relative;width:clamp(42px,11vw,56px);height:clamp(46px,12vw,60px);border:0;border-radius:10px;background:#f7e3b5;box-shadow:0 4px 0 #d9b86c;font:700 clamp(22px,6vw,30px) Fredoka,sans-serif;color:#3b2a10}
+.wt sub{position:absolute;right:5px;bottom:3px;font-size:11px}
+.wt.on{background:#ffd76a}.wt.used{visibility:hidden}
+.wbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.wlog{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.wlog span{background:#f1f4fb;border-radius:999px;padding:3px 10px;font:600 13px Fredoka,sans-serif;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.mcard>span{transition:none}.bub.popped,.bub.nope,.tcell.win{animation:none}}
 details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-serif;cursor:pointer}
 .avt{position:relative;border-radius:50%;display:inline-grid;place-items:center;flex:none;line-height:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
 .avt i{position:absolute;top:-10%;right:-12%;font-style:normal;line-height:1}
@@ -327,21 +370,24 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
   <main>
     <section id="v-play"><div class="card" id="card"></div></section>
     <section id="v-learn" hidden><div class="card" id="learn"></div></section>
+    <section id="v-games" hidden><div class="card" id="games"></div></section>
     <section id="v-house" hidden></section>
     <section id="v-parent" hidden><div class="card" id="parent"></div></section>
   </main>
 
   <nav class="tabs" id="tabs" hidden>
-    <button id="t-play" aria-pressed="true">Play</button>
-    <button id="t-learn" aria-pressed="false">Learn</button>
-    <button id="t-house" aria-pressed="false">My house</button>
-    <button id="t-parent" aria-pressed="false">Grown-ups</button>
+    <button id="t-play" aria-pressed="true"><span class="ti" aria-hidden="true">🎯</span>Play</button>
+    <button id="t-learn" aria-pressed="false"><span class="ti" aria-hidden="true">📚</span>Learn</button>
+    <button id="t-games" aria-pressed="false"><span class="ti" aria-hidden="true">🎮</span>Games</button>
+    <button id="t-house" aria-pressed="false"><span class="ti" aria-hidden="true">🏠</span>My house</button>
+    <button id="t-parent" aria-pressed="false"><span class="ti" aria-hidden="true">🔒</span>Grown-ups</button>
   </nav>
 </div>
 
 <script src="questions.js"></script>
 <script src="lessons.js"></script>
 <script src="telugu.js"></script>
+<script src="words.js"></script>
 <script>
 {
 // ================================================================== helpers
@@ -804,6 +850,11 @@ function goalHtml() {
 
 // ---------- badges
 const BADGES = [
+  {id: "gamer", e: "🎮", n: "Played 10 games", ok: () => (S.games?.played || 0) >= 10},
+  {id: "ttt_hard", e: "😎", n: "Beat Hard Robo", ok: () => !!S.games?.tttHard},
+  {id: "word_wiz", e: "🔠", n: "15-point word", ok: () => (S.games?.bestWord || 0) >= 15},
+  {id: "memory_master", e: "🧠", n: "Memory master", ok: () => !!S.games?.memGreat},
+  {id: "simon8", e: "🌈", n: "Copied 8 colours", ok: () => (S.games?.simon || 0) >= 8},
   {id: "first_round", e: "🎈", n: "First round", ok: () => S.rounds >= 1},
   {id: "perfect", e: "💯", n: "Perfect round", ok: (R) => R && R.mode !== "lesson" && R.right === R.len && R.len >= 5},
   {id: "rounds10", e: "🏅", n: "10 rounds", ok: () => S.rounds >= 10},
@@ -1160,7 +1211,7 @@ function avatarScreen(fromNew) {
 // ================================================================== players
 function whoScreen() {
   P = null; S = null; cur = null; renderTop();
-  for (const t of ["play", "learn", "house", "parent"]) $("v-" + t).hidden = t !== "play";
+  for (const t of ["play", "learn", "games", "house", "parent"]) $("v-" + t).hidden = t !== "play";
   const list = store.players.map((p) => `<button data-p="${esc(p.id)}">${avatarHtml(p, 64)}${esc(p.name)}<small>Age ${p.age} · ⭐ ${p.S.points}</small></button>`).join("");
   $("card").innerHTML = `<div class="start" style="padding-bottom:10px"><h1>${store.players.length ? "Who's playing?" : "Welcome!"}</h1>
     <p>${store.players.length ? "Tap your name to carry on." : "Let's make your player so the quiz knows who you are."}</p></div>
@@ -1232,7 +1283,7 @@ function drawLearn() {
 
 function openLesson(id, i = 0) {
   const l = lessonById(id); if (!l) return;
-  for (const t of ["play", "learn", "house", "parent"]) { $("v-" + t).hidden = t !== "learn"; $("t-" + t).setAttribute("aria-pressed", t === "learn"); }
+  for (const t of ["play", "learn", "games", "house", "parent"]) { $("v-" + t).hidden = t !== "learn"; $("t-" + t).setAttribute("aria-pressed", t === "learn"); }
   lockId++;
   const [pic, text, items] = l.steps[i], last = i === l.steps.length - 1;
   $("learn").innerHTML = `<span class="badge" style="background:${subjInfo(l.subject).colour}">${esc(subjInfo(l.subject).name)} lesson</span>
@@ -1533,6 +1584,9 @@ function drawParent(open) {
     </div>
     <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setSnd" ${S.settings.sounds !== false ? "checked" : ""}> Sounds and confetti</label>
     <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setPip" ${S.settings.pip !== false ? "checked" : ""}> Show the Help button (Ira the unicorn)</label>
+    <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setGames" ${S.settings.games !== false ? "checked" : ""}> Show the Games tab</label>
+    <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setGamesAfter" ${S.settings.gamesAfterRound === true ? "checked" : ""}> Games open only after one quiz round each day</label>
+    <p class="muted" style="margin:2px 0 6px">Games give at most ⭐ ${GAME_CAP} a day, so quiz rounds stay the main way to earn stars.</p>
     <h2 class="sec">Add your own question</h2>
     <form class="form" id="addQ">
       <div class="row2"><label>Topic<select id="qTopic">${Object.keys(TOPICS).map((t) => `<option value="${t}">${esc(TOPICS[t].name)}</option>`).join("")}</select></label>
@@ -1586,6 +1640,8 @@ function drawParent(open) {
   $("setRead").onchange = (e) => { S.settings.read = e.target.checked; save(); };
   wireVoicePicker();
   $("setPip").onchange = (e) => { S.settings.pip = e.target.checked; save(); };
+  $("setGames").onchange = (e) => { S.settings.games = e.target.checked; save(); $("t-games").hidden = !e.target.checked; };
+  $("setGamesAfter").onchange = (e) => { S.settings.gamesAfterRound = e.target.checked; save(); };
   $("setSnd").onchange = (e) => { S.settings.sounds = e.target.checked; save(); };
   $("addQ").onsubmit = (e) => { e.preventDefault(); const v = (id) => $(id).value.trim();
     S.custom.push({topic: v("qTopic"), age: +v("qAge"), d: 2, q: v("qQ"), a: v("qA"), w: [v("qW1"), v("qW2"), v("qW3")], why: v("qWhy") || `The answer is ${v("qA")}.`}); save(); drawParent(true); };
@@ -1712,10 +1768,341 @@ function wireBackup() {
   };
 }
 
+// ================================================================== games
+// Short play breaks. They earn a few stars (capped each day) so quiz rounds stay the main way to earn.
+const GAME_CAP = 30;
+const GAMES = [
+  {id: "memory", e: "🃏", n: "Memory match", d: "Find the matching pairs"},
+  {id: "bubbles", e: "🫧", n: "Bubble pop", d: "Pop the right answer"},
+  {id: "simon", e: "🎵", n: "Copy the colours", d: "Watch, listen, then copy"},
+  {id: "ttt", e: "⭕", n: "Tic-tac-toe", d: "Three in a row against Robo", best: "Wins"},
+  {id: "words", e: "🔠", n: "Word tiles", d: "Make words and beat Robo", best: "Best score"},
+];
+let G = null; // the game that's running
+function gameDay() { const d = todayKey(); if (!S.gameDay || S.gameDay.d !== d) S.gameDay = {d, n: 0}; return S.gameDay; }
+function gameStats() { return S.games || (S.games = {played: 0, memory: 0, bubbles: 0, simon: 0}); }
+const gamesLocked = () => S.settings.gamesAfterRound === true && !(S.days[todayKey()] > 0);
+function stopGame() { if (G) { G.stop = true; cancelAnimationFrame(G.raf); clearTimeout(G.t); clearInterval(G.iv); } G = null; }
+function gameHead(title) {
+  return `<div class="ghead"><button type="button" class="btn" id="gBack">‹ Games</button><h2>${esc(title)}</h2><span id="gInfo"></span></div>`;
+}
+function wireBack() { $("gBack").onclick = () => { stopGame(); drawGames(); }; }
+
+function drawGames() {
+  stopGame();
+  const left = Math.max(0, GAME_CAP - gameDay().n), st = gameStats();
+  if (gamesLocked()) {
+    $("games").innerHTML = `<div class="start"><div style="font-size:64px" aria-hidden="true">🔒</div><h1>Games open after a round</h1><p>Play one quiz round today and the games unlock!</p><button class="go" id="gToRound">Play a round</button></div>`;
+    $("gToRound").onclick = () => startRound("mix"); return;
+  }
+  $("games").innerHTML = `<h2 class="sec" style="margin-top:0">Games</h2>
+    <p class="muted" style="margin:0 0 12px">${left ? `You can win up to ⭐ ${left} more from games today.` : "You've won all your game stars for today. Games are still fun, and quiz rounds win more stars!"}</p>
+    <div class="gamegrid">${GAMES.map((x) => `<button type="button" class="gametile" data-game="${x.id}"><span class="e" aria-hidden="true">${x.e}</span><b>${x.n}</b><small>${x.d}</small>${st[x.id] ? `<i>${x.best || "Best"}: ${st[x.id]}</i>` : ""}</button>`).join("")}</div>`;
+  document.querySelectorAll("[data-game]").forEach((b) => b.onclick = () => ({memory: memoryMenu, bubbles: bubbleGame, simon: simonGame, ttt: tttMenu, words: wordGame})[b.dataset.game]());
+}
+
+// shared end screen: give capped stars, record a best score, maybe a badge
+function gameOver(id, score, stars, line, again) {
+  stopGame();
+  const st = gameStats(), best = score > (st[id] || 0);
+  st.played++; if (id === "ttt") st.ttt = score; else if (best) st[id] = score;
+  const g = gameDay(), give = Math.max(0, Math.min(stars, GAME_CAP - g.n));
+  g.n += give; S.points += give;
+  const got = checkBadges(null);
+  save(); renderTop();
+  if (give) { sndFanfare(); confetti(); } else sndRight();
+  $("games").innerHTML = `<div class="start"><div style="font-size:64px" aria-hidden="true">${give ? "🎉" : "👏"}</div>
+    <h1>${esc(line)}</h1>
+    <p>${best && score && id !== "ttt" ? "That's your best ever! " : ""}${give ? `You won ⭐ ${give}!` : stars ? "You've won all your game stars for today, but great playing!" : "Have another go!"}</p>
+    ${got.length ? `<div class="newb" style="justify-content:center;margin-top:10px">${got.map((b) => `<div class="badge2"><div class="e">${b.e}</div><small>${esc(b.n)}</small></div>`).join("")}</div>` : ""}
+    <div class="row2" style="max-width:420px;margin:18px auto 0"><button class="btn" id="gHome" type="button">‹ All games</button><button class="btn primary" id="gAgain" type="button">Play again</button></div></div>`;
+  speak(line + (give ? ` You won ${give} stars!` : "")).catch(() => {});
+  $("gHome").onclick = drawGames; $("gAgain").onclick = again;
+}
+
+// ---------- memory match
+function memoryThemes() {
+  const b = band(P.age), list = [["pics", "🐶", "Pictures"], ["words", "🔤", "Words"]];
+  if (b >= 1) list.push(["maths", "➕", b >= 2 ? "Times tables" : "Adding"]);
+  if (S.settings.topics.telugu === true) list.push(["telugu", "🗣️", "Telugu"]);
+  return list;
+}
+function memoryMenu() {
+  stopGame();
+  $("games").innerHTML = `${gameHead("Memory match")}<p class="muted" style="margin:0 0 12px">Turn over two cards. If they match, they stay! Pick what to match:</p>
+    <div class="gamegrid">${memoryThemes().map(([k, e, n]) => `<button type="button" class="gametile" data-mt="${k}"><span class="e" aria-hidden="true">${e}</span><b>${n}</b></button>`).join("")}</div>`;
+  wireBack();
+  document.querySelectorAll("[data-mt]").forEach((b) => b.onclick = () => memoryGame(b.dataset.mt));
+}
+function memoryPairs(theme, n) {
+  const b = band(P.age);
+  if (theme === "maths") {
+    const seen = new Set(), out = [];
+    while (out.length < n) {
+      let q, a;
+      if (b >= 2) { const x = rnd(2, b >= 3 ? 12 : 10), y = rnd(2, 10); q = `${x} × ${y}`; a = x * y; }
+      else { const x = rnd(1, 10), y = rnd(1, 10); q = `${x} + ${y}`; a = x + y; }
+      if (seen.has(a)) continue; seen.add(a); out.push([{t: q}, {t: String(a)}]);
+    }
+    return out;
+  }
+  if (theme === "telugu") {
+    const pool = shuffle(Object.entries(TE_ITEMS).filter(([sk]) => !TE_LETTER_SKILLS.includes(sk)).flatMap(([, l]) => l).filter((x) => x.emoji));
+    return pool.slice(0, n).map((x) => [{e: x.emoji, say: x.en}, {t: plainTr(x.tr), te: x}]);
+  }
+  const lv = Math.min(4, 1 + b), words = shuffle(Object.values(WORDS).slice(0, lv).flat().filter((w) => w[1])).filter((w, i, a) => a.findIndex((v) => v[1] === w[1]) === i);
+  if (theme === "words") return words.slice(0, n).map(([w, e]) => [{e, say: w}, {t: w, say: w}]);
+  return words.slice(0, n).map(([w, e]) => [{e, say: w}, {e, say: w}]);
+}
+function memoryGame(theme) {
+  stopGame();
+  const n = band(P.age) === 0 ? 6 : 8, pairs = memoryPairs(theme, n);
+  const cards = shuffle(pairs.flatMap((p, i) => p.map((c) => ({...c, pair: i}))));
+  G = {id: "memory", open: [], found: 0, moves: 0, busy: false};
+  $("games").innerHTML = `${gameHead("Memory match")}<div class="mem ${n === 6 ? "m6" : "m8"}">${cards.map((c, i) => `<button type="button" class="mcard" data-c="${i}" aria-label="Card ${i + 1}"><span class="back" aria-hidden="true">⭐</span><span class="front">${c.e ? `<span class="me">${c.e}</span>` : ""}${c.t ? `<span class="mt">${esc(c.t)}</span>` : ""}</span></button>`).join("")}</div>`;
+  wireBack();
+  const info = () => { $("gInfo").textContent = `${G.found} of ${n} pairs · ${G.moves} turns`; }; info();
+  document.querySelectorAll(".mcard").forEach((el) => el.onclick = () => {
+    if (!G || G.busy || el.classList.contains("up")) return;
+    const c = cards[+el.dataset.c];
+    el.classList.add("up"); tone(520 + G.open.length * 140, .08);
+    if (c.te) playTe(c.te); else if (c.say && theme !== "pics") speak(c.say, 1).catch(() => {});
+    G.open.push(el);
+    if (G.open.length < 2) return;
+    G.moves++; const [a, b2] = G.open, ca = cards[+a.dataset.c], cb = cards[+b2.dataset.c];
+    if (ca.pair === cb.pair) {
+      G.found++; G.open = []; a.classList.add("done"); b2.classList.add("done"); setTimeout(sndRight, 150); info();
+      if (G.found === n) {
+        const moves = G.moves, great = moves <= n + 3;
+        if (great && !S.badges.includes("memory_master")) gameStats().memGreat = true;
+        G.t = setTimeout(() => gameOver("memory", Math.max(1, 3 * n - moves), great ? 12 : 8, great ? "Amazing memory!" : "You found them all!", () => memoryGame(theme)), 700);
+      }
+    } else {
+      G.busy = true; info();
+      G.t = setTimeout(() => { a.classList.remove("up"); b2.classList.remove("up"); if (G) { G.open = []; G.busy = false; } }, 1000);
+    }
+  });
+}
+
+// ---------- bubble pop
+function bubbleQuestion() {
+  const b = band(P.age);
+  if (b === 0) { const x = rnd(1, 10); return Math.random() < .5 ? {q: `Pop the number ${x}`, say: `Pop the number ${x}`, a: x} : (() => { const y = rnd(1, 5), z = rnd(1, 4); return {q: `${y} + ${z}`, say: `${y} plus ${z}`, a: y + z}; })(); }
+  if (b === 1) { const r = Math.random(); if (r < .5) { const x = rnd(2, 12), y = rnd(2, 9); return {q: `${x} + ${y}`, say: `${x} plus ${y}`, a: x + y}; }
+    if (r < .8) { const x = rnd(8, 20), y = rnd(1, 8); return {q: `${x} − ${y}`, say: `${x} take away ${y}`, a: x - y}; }
+    const m = pick([2, 5, 10]), k = rnd(1, 6); return {q: `${k} × ${m}`, say: `${k} times ${m}`, a: k * m}; }
+  const hi = b >= 3 ? 12 : 10, x = rnd(2, hi), y = rnd(2, 10);
+  return Math.random() < .7 ? {q: `${x} × ${y}`, say: `${x} times ${y}`, a: x * y} : {q: `${x * y} ÷ ${x}`, say: `${x * y} divided by ${x}`, a: y};
+}
+function bubbleGame() {
+  stopGame();
+  const LEN = 60;
+  $("games").innerHTML = `${gameHead("Bubble pop")}<div class="bq"><span id="bQ"></span><button type="button" class="say" id="bSay" aria-label="Hear it again"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#5a6185"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#5a6185" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+    <div class="pond" id="pond"><div class="bstart"><button class="go" id="bGo" type="button">Start! 🫧</button></div></div>`;
+  wireBack();
+  $("bGo").onclick = () => {
+    $("pond").innerHTML = "";
+    G = {id: "bubbles", score: 0, left: LEN, list: [], last: performance.now(), spawn: 0, since: 0, cur: null};
+    const newQ = () => { G.cur = bubbleQuestion(); $("bQ").textContent = G.cur.q; speak(G.cur.say, 1).catch(() => {}); G.since = 2; };
+    $("bSay").onclick = () => G && G.cur && speak(G.cur.say, 1).catch(() => {});
+    const info = () => { $("gInfo").textContent = `⏱ ${Math.ceil(G.left)} · 🫧 ${G.score}`; };
+    newQ(); info();
+    const pond = $("pond"), W = () => pond.clientWidth, H = () => pond.clientHeight;
+    const add = () => {
+      const near = G.cur.a, val = G.since >= 2 || Math.random() < .3 ? near : Math.max(0, near + pick([-3, -2, -1, 1, 2, 3, 10, -10].filter((d) => near + d >= 0)));
+      G.since = val === near ? 0 : G.since + 1;
+      const size = Math.max(70, Math.min(96, W() / 5)), el = document.createElement("button");
+      el.type = "button"; el.className = "bub"; el.textContent = val; el.style.width = el.style.height = size + "px";
+      const o = {el, val, x: Math.random() * (W() - size), y: H(), v: 38 + Math.random() * 22 + band(P.age) * 6, wob: Math.random() * 6, size};
+      el.onpointerdown = (e) => { e.preventDefault(); if (!G || o.gone) return;
+        if (o.val === G.cur.a) { o.gone = true; G.score++; el.classList.add("popped"); tone(880, .1); tone(1320, .12, .06); setTimeout(() => el.remove(), 250); info(); newQ(); }
+        else { el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope"); sndWrong(); } };
+      pond.append(el); G.list.push(o);
+    };
+    const step = (t) => {
+      if (!G || G.stop) return;
+      const dt = Math.min(.05, (t - G.last) / 1000); G.last = t;
+      if (document.hidden) { G.raf = requestAnimationFrame(step); return; }
+      G.left -= dt; G.spawn -= dt;
+      if (G.spawn <= 0) { add(); G.spawn = Math.max(.7, 1.15 - band(P.age) * .1); }
+      for (const o of G.list) { if (o.gone && !o.el.isConnected) continue; o.y -= o.v * dt; o.wob += dt * 2; o.el.style.transform = `translate(${o.x + Math.sin(o.wob) * 8}px,${o.y}px)`; if (o.y < -o.size) { o.gone = true; o.el.remove(); } }
+      G.list = G.list.filter((o) => !o.gone || o.el.isConnected);
+      info();
+      if (G.left <= 0) { const s = G.score; return gameOver("bubbles", s, Math.min(15, s * 2), s ? `You popped ${s} right bubble${s === 1 ? "" : "s"}!` : "Time's up!", bubbleGame); }
+      G.raf = requestAnimationFrame(step);
+    };
+    G.raf = requestAnimationFrame(step);
+  };
+}
+
+// ---------- copy the colours (a Simon game)
+const PADS = [["#ff6b8b", "Pink", 392], ["#ffc531", "Yellow", 494], ["#2bb673", "Green", 587], ["#1fa6e0", "Blue", 698]];
+function simonGame() {
+  stopGame();
+  $("games").innerHTML = `${gameHead("Copy the colours")}<p class="muted sline" id="sLine">Watch the colours light up, then tap them in the same order.</p>
+    <div class="simon">${PADS.map(([c, n], i) => `<button type="button" class="pad" data-p="${i}" style="--c:${c}" aria-label="${n}"></button>`).join("")}</div>
+    <button class="go" id="sGo" type="button">Start!</button>`;
+  wireBack();
+  const pads = [...document.querySelectorAll(".pad")], gap = band(P.age) === 0 ? 700 : 560;
+  const flash = (i, ms = 380) => { pads[i].classList.add("lit"); tone(PADS[i][2], ms / 1000 * .9, 0, "triangle", .14); setTimeout(() => pads[i].classList.remove("lit"), ms); };
+  const line = (t) => { $("sLine").textContent = t; };
+  const show = () => {
+    G.turn = false; G.pos = 0; line("Watch…"); $("card").blur?.();
+    G.seq.forEach((p, k) => { G.t = setTimeout(() => flash(p), 600 + k * gap); });
+    G.t = setTimeout(() => { if (G) { G.turn = true; line(`Your turn! Copy ${G.seq.length} colour${G.seq.length > 1 ? "s" : ""}.`); } }, 600 + G.seq.length * gap);
+  };
+  $("sGo").onclick = () => { $("sGo").hidden = true; G = {id: "simon", seq: [rnd(0, 3)], turn: false, pos: 0}; show(); };
+  pads.forEach((el) => el.onclick = () => {
+    if (!G || !G.turn) return;
+    const i = +el.dataset.p; flash(i, 250);
+    if (i !== G.seq[G.pos]) {
+      G.turn = false; sndWrong(); const best = G.seq.length - 1;
+      G.t = setTimeout(() => gameOver("simon", best, Math.min(15, best * 2), best ? `You remembered ${best} colour${best === 1 ? "" : "s"}!` : "Oops! Have another go.", simonGame), 700);
+      return;
+    }
+    if (++G.pos === G.seq.length) { G.turn = false; line(pick(["Yes!", "Brilliant!", "Great memory!"])); G.seq.push(rnd(0, 3)); G.t = setTimeout(show, 900); }
+  });
+}
+
+// ---------- tic-tac-toe against Robo
+const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const tttWinner = (b) => { for (const [a, c, d] of LINES) if (b[a] && b[a] === b[c] && b[a] === b[d]) return {who: b[a], line: [a, c, d]}; return b.every(Boolean) ? {who: "draw"} : null; };
+function tttBest(b, me) { // perfect play (minimax)
+  const them = me === "O" ? "X" : "O";
+  const score = (bb, turn, depth) => { const w = tttWinner(bb); if (w) return w.who === me ? 10 - depth : w.who === them ? depth - 10 : 0;
+    let best = turn === me ? -99 : 99;
+    bb.forEach((v, i) => { if (v) return; bb[i] = turn; const s = score(bb, turn === me ? them : me, depth + 1); bb[i] = null; best = turn === me ? Math.max(best, s) : Math.min(best, s); });
+    return best; };
+  let move = -1, best = -99;
+  shuffle([0,1,2,3,4,5,6,7,8]).forEach((i) => { if (b[i]) return; b[i] = me; const s = score(b, them, 1); b[i] = null; if (s > best) { best = s; move = i; } });
+  return move;
+}
+function tttMove(b, level) {
+  const free = b.map((v, i) => v ? -1 : i).filter((i) => i >= 0);
+  const winIn = (who) => free.find((i) => { b[i] = who; const w = tttWinner(b); b[i] = null; return w && w.who === who; });
+  if (level === "hard") return tttBest(b, "O");
+  const win = winIn("O"); if (win != null && Math.random() < (level === "easy" ? .6 : 1)) return win;
+  if (level === "medium") { const block = winIn("X"); if (block != null && Math.random() < .85) return block; if (!b[4] && Math.random() < .5) return 4; }
+  return pick(free);
+}
+function tttMenu() {
+  stopGame();
+  const def = ["easy", "medium", "hard", "hard"][band(P.age)];
+  $("games").innerHTML = `${gameHead("Tic-tac-toe")}<p class="muted" style="margin:0 0 12px">Get three in a row before Robo 🤖 does! How tricky should Robo be?</p>
+    <div class="gamegrid">${[["easy", "😊", "Easy", 4], ["medium", "🙂", "Medium", 8], ["hard", "😎", "Hard", 12]].map(([k, e, n, s]) => `<button type="button" class="gametile ${k === def ? "pick" : ""}" data-lvl="${k}"><span class="e" aria-hidden="true">${e}</span><b>${n}</b><small>Win ⭐ ${s}</small></button>`).join("")}</div>`;
+  wireBack();
+  document.querySelectorAll("[data-lvl]").forEach((x) => x.onclick = () => tttGame(x.dataset.lvl, true));
+}
+function tttGame(level, kidFirst) {
+  stopGame();
+  const me = (P.avatar && P.avatar.a) || "❌";
+  G = {id: "ttt", b: Array(9).fill(null), busy: !kidFirst};
+  const name = {easy: "Easy", medium: "Medium", hard: "Hard"}[level];
+  $("games").innerHTML = `${gameHead("Tic-tac-toe")}<p class="sline" id="tLine"></p>
+    <div class="ttt">${G.b.map((_, i) => `<button type="button" class="tcell" data-i="${i}" aria-label="Square ${i + 1}"></button>`).join("")}</div>`;
+  wireBack(); $("gInfo").textContent = `You ${me} · Robo 🤖 · ${name}`;
+  const cells = [...document.querySelectorAll(".tcell")];
+  const line = (t) => { $("tLine").textContent = t; };
+  const put = (i, who) => { G.b[i] = who; cells[i].textContent = who === "X" ? me : "🤖"; cells[i].classList.add(who === "X" ? "me" : "robo"); tone(who === "X" ? 660 : 440, .1); };
+  const end = (w) => {
+    G.busy = true;
+    if (w.line) w.line.forEach((i) => cells[i].classList.add("win"));
+    const st = gameStats(), won = w.who === "X";
+    if (won) { st.tttWins = (st.tttWins || 0) + 1; if (level === "hard") st.tttHard = true; }
+    const stars = won ? {easy: 4, medium: 8, hard: 12}[level] : w.who === "draw" ? (level === "hard" ? 6 : 3) : 0;
+    const msg = won ? pick(["You win! 🎉", "Three in a row! You win!"]) : w.who === "draw" ? (level === "hard" ? "A draw against Hard Robo! Super smart!" : "It's a draw!") : "Robo wins this time!";
+    line(msg);
+    G.t = setTimeout(() => gameOver("ttt", st.tttWins || 0, stars, msg, () => tttGame(level, !kidFirst)), 1300);
+  };
+  const robo = () => { line("Robo is thinking…"); G.busy = true;
+    G.t = setTimeout(() => { if (!G) return; put(tttMove(G.b, level), "O"); const w = tttWinner(G.b); if (w) return end(w); G.busy = false; line("Your turn!"); }, 650); };
+  cells.forEach((c) => c.onclick = () => { if (!G || G.busy || G.b[+c.dataset.i]) return; put(+c.dataset.i, "X"); const w = tttWinner(G.b); if (w) return end(w); robo(); });
+  if (kidFirst) line("You go first! Tap a square."); else robo();
+}
+
+// ---------- word tiles: a Scrabble-style game against Robo
+const TILE_PTS = {a:1,b:3,c:3,d:2,e:1,f:4,g:2,h:4,i:1,j:8,k:5,l:1,m:3,n:1,o:1,p:3,q:10,r:1,s:1,t:1,u:1,v:4,w:4,x:8,y:4,z:10};
+const TILE_BAG = "aaaaaaaaabbccddddeeeeeeeeeeeeffggghhiiiiiiiiijkllllmmnnnnnnooooooooppqrrrrrrssssttttttuuuuvvwwxyyz";
+let DICT = null, DICT_COMMON = null;
+function loadDict() { if (!DICT) { const all = (window.QUIZ_DICT || "").split(" "); DICT = new Set(all); DICT_COMMON = all.filter((w) => w.length >= 3).slice(0, 3500).filter((w) => !ROBO_SKIP.has(w)); } }
+// names, short forms and odd words Robo shouldn't play (children can still play them if they're in the list)
+const ROBO_SKIP = new Set("tom joe ben sam bob don dan ann amy ken jay eve ted lee mac rep tho gen con las sen neo ana ing cox cal pac gif til pic min mar han col non via per pro yea thy june mike mary tony nick eric alan luke jane ross anna rick carl cole brad ruth marc troy chad seth hong ford sept cant wont semi anti dude tory nope thou thee unto hey ugh".split(" "));
+const wordPts = (w) => [...w].reduce((s, c) => s + TILE_PTS[c], 0) + (w.length >= 7 ? 20 : w.length >= 5 ? 5 : 0);
+function canMake(w, rack) { const r = [...rack]; for (const c of w) { const i = r.indexOf(c); if (i < 0) return false; r.splice(i, 1); } return true; }
+function wordGame() {
+  stopGame(); loadDict();
+  const b = band(P.age), TURNS = 5, minLen = b === 0 ? 2 : 3;
+  const bag = shuffle([...TILE_BAG]);
+  const draw = (rack) => { while (rack.length < 7 && bag.length) rack.push(bag.pop());
+    const V = (c) => "aeiou".includes(c), nv = () => rack.filter(V).length;
+    while (nv() < 2) { const i = rack.findIndex((c) => !V(c)); bag.unshift(rack[i]); rack[i] = pick("aeiou"); }
+    while (nv() > 4) { const i = rack.findIndex(V); bag.unshift(rack[i]); rack[i] = pick("bcdfghlmnprstw"); }
+    return rack; };
+  G = {id: "words", me: draw([]), robo: draw([]), picked: [], myScore: 0, roboScore: 0, turn: 1, best: 0, log: []};
+  const roboWord = () => {
+    const opts = DICT_COMMON.filter((w) => canMake(w, G.robo));
+    if (!opts.length) return null;
+    opts.sort((x, y) => wordPts(y) - wordPts(x));
+    const k = [0.75, 0.5, 0.2, 0][b]; // younger children play a kinder Robo
+    return opts[Math.min(opts.length - 1, Math.floor(opts.length * k * Math.random() + opts.length * k * 0.5))];
+  };
+  const render = (msg) => {
+    const word = G.picked.map((i) => G.me[i]).join("");
+    $("games").innerHTML = `${gameHead("Word tiles")}
+      <div class="wscore"><div><b>${esc(P.name)}</b><span>${G.myScore}</span></div><div class="wturn">Turn ${Math.min(G.turn, TURNS)} of ${TURNS}</div><div><b>Robo 🤖</b><span>${G.roboScore}</span></div></div>
+      <p class="sline" id="wLine">${esc(msg || `Make a word with your letters (${minLen} letters or more). Rare letters score more!`)}</p>
+      <div class="wword">${G.picked.length ? G.picked.map((i, k) => `<button type="button" class="wt on" data-back="${k}">${G.me[i].toUpperCase()}<sub>${TILE_PTS[G.me[i]]}</sub></button>`).join("") : `<span class="muted">Tap letters below</span>`}</div>
+      <div class="wrack">${G.me.map((c, i) => `<button type="button" class="wt ${G.picked.includes(i) ? "used" : ""}" data-t="${i}">${c.toUpperCase()}<sub>${TILE_PTS[c]}</sub></button>`).join("")}</div>
+      <div class="wbtns"><button type="button" class="btn" id="wUndo" ${G.picked.length ? "" : "disabled"}>↩ Undo</button><button type="button" class="btn" id="wSwap">🔄 New letters</button><button type="button" class="btn" id="wHint">💡 Hint</button></div>
+      <button type="button" class="go" id="wPlay" ${word.length >= minLen ? "" : "disabled"}>Play ${word ? `"${esc(word.toUpperCase())}" · ${wordPts(word)} pts` : "word"}</button>
+      ${G.log.length ? `<div class="wlog">${G.log.slice(-4).map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}`;
+    wireBack();
+    document.querySelectorAll("[data-t]").forEach((x) => x.onclick = () => { const i = +x.dataset.t; if (G.picked.includes(i)) return; G.picked.push(i); tone(500 + G.picked.length * 60, .06); render(); });
+    document.querySelectorAll("[data-back]").forEach((x) => x.onclick = () => { G.picked.splice(+x.dataset.back, 1); render(); });
+    $("wUndo").onclick = () => { G.picked.pop(); render(); };
+    $("wHint").onclick = () => { const opts = DICT_COMMON.filter((w) => w.length >= minLen && canMake(w, G.me)).sort((x, y) => x.length - y.length);
+      const w = opts.length ? opts[Math.min(opts.length - 1, Math.floor(Math.random() * Math.min(opts.length, 8)))] : null;
+      const t = w ? `Try a ${w.length}-letter word starting with ${w[0].toUpperCase()}.` : "Tricky letters! Tap New letters to swap them.";
+      $("wLine").textContent = t; speak(t, 1).catch(() => {}); };
+    $("wSwap").onclick = () => { bag.unshift(...G.me); G.me = draw([]); G.picked = []; G.log.push(`${P.name} swapped letters`); roboTurn(); };
+    $("wPlay").onclick = () => {
+      const w = G.picked.map((i) => G.me[i]).join("");
+      if (!DICT.has(w)) { sndWrong(); $("wLine").textContent = `Hmm, "${w.toUpperCase()}" isn't in Robo's word book. Try another word!`; speak(`Hmm, I don't know that word. Try another!`, 1).catch(() => {}); return; }
+      const pts = wordPts(w); G.myScore += pts; G.best = Math.max(G.best, pts); sndRight();
+      G.log.push(`${P.name}: ${w.toUpperCase()} +${pts}`);
+      speak(`${w}! ${pts} points!`, 1).catch(() => {});
+      G.me = G.me.filter((_, i) => !G.picked.includes(i)); G.picked = []; draw(G.me);
+      roboTurn();
+    };
+  };
+  const roboTurn = () => {
+    render("Robo is thinking…");
+    document.querySelectorAll("#games button:not(#gBack)").forEach((x) => x.disabled = true);
+    G.t = setTimeout(() => {
+      if (!G) return;
+      const w = roboWord();
+      let msg;
+      if (w) { const pts = wordPts(w); G.roboScore += pts; G.log.push(`Robo: ${w.toUpperCase()} +${pts}`); G.robo = [...G.robo]; for (const c of w) G.robo.splice(G.robo.indexOf(c), 1); draw(G.robo); msg = `Robo played "${w.toUpperCase()}" for ${pts} points. Your turn!`; }
+      else { bag.unshift(...G.robo); G.robo = draw([]); G.log.push("Robo swapped letters"); msg = "Robo couldn't make a word and swapped letters. Your turn!"; }
+      G.turn++;
+      if (G.turn > TURNS) {
+        const st = gameStats(); st.bestWord = Math.max(st.bestWord || 0, G.best);
+        const won = G.myScore > G.roboScore, tie = G.myScore === G.roboScore;
+        return gameOver("words", G.myScore, won ? 12 : tie ? 8 : 5, won ? `You beat Robo ${G.myScore} to ${G.roboScore}!` : tie ? `A tie, ${G.myScore} each!` : `Robo won ${G.roboScore} to ${G.myScore}. So close!`, wordGame);
+      }
+      render(msg);
+    }, 1100);
+  };
+  render();
+}
+
 // ================================================================== tabs + boot
 function tab(name) {
-  for (const t of ["play", "learn", "house", "parent"]) { $("v-" + t).hidden = t !== name; $("t-" + t).setAttribute("aria-pressed", t === name); }
+  for (const t of ["play", "learn", "games", "house", "parent"]) { $("v-" + t).hidden = t !== name; $("t-" + t).setAttribute("aria-pressed", t === name); }
   if (name !== "play") { lockId++; try { synth?.cancel(); } catch (e) {} }
+  if (name !== "games") stopGame();
+  $("t-games").hidden = S.settings.games === false;
+  if (name === "games") drawGames();
   if (name === "house") drawHouse();
   if (name === "learn") drawLearn();
   if (name === "parent") drawParent(false);
@@ -1723,6 +2110,7 @@ function tab(name) {
 $("t-play").onclick = () => { tab("play"); homeScreen(); };
 $("t-house").onclick = () => tab("house");
 $("t-learn").onclick = () => tab("learn");
+$("t-games").onclick = () => tab("games");
 $("t-parent").onclick = () => tab("parent");
 $("playerChip").onclick = whoScreen;
 

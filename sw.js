@@ -4,9 +4,9 @@
   When online it always tries the newest version first, then falls back to the saved copy.
   After changing the list of files, bump VERSION so devices refresh their saved copy.
 */
-const VERSION = "kqh-v5";
+const VERSION = "kqh-v6";
 const FILES = [
-  "./", "index.html", "privacy.html", "questions.js", "lessons.js", "telugu.js", "manifest.webmanifest", "icon.png", "icon-512.png",
+  "./", "index.html", "privacy.html", "questions.js", "lessons.js", "telugu.js", "words.js", "manifest.webmanifest", "icon.png", "icon-512.png",
   "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-600-normal.woff2", "fonts/fredoka-latin-700-normal.woff2",
   "fonts/nunito-latin-500-normal.woff2", "fonts/nunito-latin-700-normal.woff2", "fonts/nunito-latin-800-normal.woff2",
 ];
