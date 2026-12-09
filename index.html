@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kids Quiz House</title>
 <meta name="description" content="A read-aloud learning quiz that mixes cartoon trivia with spelling and maths, and earns stars to build a dream house.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,6 +34,10 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,label,.card,.opt,.key,.tile,.slot{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
 body{margin:0;background:radial-gradient(circle at 20% 0%,var(--sky2),var(--sky) 60%);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;color:inherit}
 .app{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px max(4vw,16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-right,0px))}
@@ -257,6 +261,18 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .reclist{display:grid;gap:6px;margin-top:6px}.recrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff}
 .recrow .w{font-weight:800}.recrow .w small{font-weight:600;color:var(--ink2)}.recrow .b{display:flex;gap:6px}.recrow .b button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:800}
 .recrow .b button.rec{background:var(--berry);border-color:var(--berry);color:#fff}.recrow .b button.on{background:#2bb673;border-color:#2bb673}
+.recwiz{position:fixed;inset:0;z-index:40;background:rgba(20,24,50,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.rwbox{background:#fffdf6;border-radius:24px;padding:16px 18px 18px;width:100%;max-width:440px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.rwtop{display:flex;justify-content:space-between;align-items:center;font:600 15px Fredoka,sans-serif;color:var(--ink2)}
+.rwtop button{width:44px;height:44px;border-radius:50%;border:0;background:#f1ecdf;font:700 20px Fredoka,sans-serif}
+.rwpic{font-size:64px;line-height:1.1;margin-top:4px;min-height:70px}
+.rwte{font:700 44px/1.2 system-ui,sans-serif;margin:4px 0}
+.rwtr{font:700 24px Fredoka,sans-serif;color:#7b3fe4}
+.rwen{color:var(--ink2);font-size:17px}
+.rwrec{margin-top:14px;border:0;border-radius:999px;background:#ff6b8b;color:#fff;font:700 22px Fredoka,sans-serif;padding:14px 30px;box-shadow:0 4px 0 #d94a6b;min-width:200px}
+.rwrec.on{background:#e0245e;animation:recglow 1s ease-in-out infinite}
+@keyframes recglow{50%{box-shadow:0 4px 0 #b51d4b,0 0 0 10px rgba(224,36,94,.25)}}
+.rwnav{display:flex;gap:8px;justify-content:center}.rwnav .btn{flex:1}
 details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-serif;cursor:pointer}
 .avt{position:relative;border-radius:50%;display:inline-grid;place-items:center;flex:none;line-height:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
 .avt i{position:absolute;top:-10%;right:-12%;font-style:normal;line-height:1}
@@ -377,7 +393,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) saveN
 
 // ================================================================== voice (the device's own)
 const synth = window.speechSynthesis || null;
-let voice = null, teVoice = null;
+let voice = null, teVoice = null, hiVoice = null, inVoice = null;
 // voice choice is a per-device setting (kept in this browser only)
 const VKEY = "kqhVoice";
 let vPref = {}; try { vPref = JSON.parse(localStorage.getItem(VKEY) || "{}") || {}; } catch (e) {}
@@ -392,11 +408,13 @@ function voiceScore(v) {
   return s;
 }
 const niceVoice = (v) => voiceScore(v) >= 70;
+function nScore(v) { const n = v.name.toLowerCase(); return (/premium/.test(n) ? 3 : /enhanced|natural|neural|online|google/.test(n) ? 2 : 0) - (/compact/.test(n) ? 1 : 0); }
 function englishVoices() { return synth ? synth.getVoices().filter((v) => voiceScore(v) > 0).sort((a, b) => voiceScore(b) - voiceScore(a)) : []; }
 function pickVoice() {
   if (!synth) return;
   const vs = synth.getVoices();
-  teVoice = vs.find((v) => /^te/i.test(v.lang)) || null;
+  const best = (re) => vs.filter((v) => re.test(v.lang)).sort((a, b) => nScore(b) - nScore(a))[0] || null;
+  teVoice = best(/^te/i); hiVoice = best(/^hi/i); inVoice = best(/^en[-_]IN/i);
   const list = englishVoices();
   voice = (vPref.name && list.find((v) => v.name === vPref.name)) || list[0] || null;
 }
@@ -458,12 +476,33 @@ function playBlob(blob) {
   return new Promise((res) => { try { playing?.pause(); const url = URL.createObjectURL(blob), a = new Audio(url); playing = a;
     a.onended = a.onerror = () => { URL.revokeObjectURL(url); res(); }; a.play().catch(() => res()); setTimeout(res, 8000); } catch (e) { res(); } });
 }
-async function playTe(item, rate = 0.85) {
+// Telugu and Hindi letters sit in the same order in Unicode, so Telugu converts to Devanagari almost letter for letter.
+// A Hindi voice then says the real Indian sounds (soft t, hard d, long vowels), far closer than an English voice reading "pilli".
+const TE2HI = {0x0C0E: 0x090F, 0x0C12: 0x0913, 0x0C46: 0x0947, 0x0C4A: 0x094B, 0x0C31: 0x0930, 0x0C33: 0x0932};
+function teToDeva(t, letter) {
+  let o = "";
+  for (const ch of String(t)) { const c = ch.codePointAt(0); o += c >= 0x0C00 && c <= 0x0C7F ? String.fromCodePoint(TE2HI[c] || c - 0x0C00 + 0x0900) : ch; }
+  // Hindi drops a word's last "a" (amma would become "amm"), Telugu keeps it, so spell it out
+  if (letter) return o;
+  // a word ending in ం (like annam) ends in "m" in Telugu; in Hindi that sign is only a nasal hum
+  return o.replace(/\u0902(?=[\s,.!?]|$)/g, "\u092E\u094D").replace(/([\u0915-\u0939])(?=[\s,.!?]|$)/g, "$1\u093E");
+}
+const plainTr = (tr) => String(tr).replace(/\(.*?\)/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function sayWith(text, v, rate) {
+  return new Promise((res) => { try { synth.cancel(); const u = new SpeechSynthesisUtterance(text); if (v) { u.voice = v; u.lang = v.lang; } u.rate = rate; u.pitch = 1;
+    u.onend = u.onerror = () => res(); synth.speak(u); markTalking(); setTimeout(res, 4000); } catch (e) { res(); } });
+}
+// which voice Telugu words are spoken with on this device, best first
+function teVoiceKind() { return teVoice ? "te" : hiVoice ? "hi" : inVoice ? "in" : "en"; }
+async function playTe(item, rate = 0.8) {
   if (!item) return;
   if (recSet.has(item.key)) { try { const b = await audioGet(item.key); if (b) return playBlob(b); } catch (e) {} }
-  if (teVoice && S.settings.read) return new Promise((res) => { try { synth.cancel(); const u = new SpeechSynthesisUtterance(item.te); u.voice = teVoice; u.lang = teVoice.lang; u.rate = rate;
-    u.onend = u.onerror = () => res(); synth.speak(u); setTimeout(res, 4000); } catch (e) { res(); } });
-  return speak(item.tr.replace(/\(.*\)/, ""), 0.8).catch(() => {});
+  if (!synth || !S.settings.read) return;
+  const k = teVoiceKind();
+  if (k === "te") return sayWith(item.te, teVoice, rate);
+  if (k === "hi") return sayWith(teToDeva(item.te, item.letter), hiVoice, rate);
+  if (k === "in") return sayWith(plainTr(item.tr), inVoice, rate);
+  return speak(plainTr(item.tr), 0.8).catch(() => {});
 }
 async function sayAll(parts, rate) {
   for (const p of parts) { if (p == null) continue; if (typeof p === "string") await speak(p, rate).catch(() => {}); else await playTe(p.te, rate); }
@@ -1512,8 +1551,13 @@ function drawParent(open) {
     <p class="muted" style="margin:0 0 6px">Turn on <b>Telugu</b> in Topics above. It's listening first: children hear a word and pick the picture, or see a picture and pick the word, written the way it sounds. No reading of Telugu script is needed.</p>
     <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setTeL" ${S.settings.teLetters ? "checked" : ""}> Also teach Telugu letters and number shapes (for children ready to read)</label>
     <h3 style="margin:14px 0 4px;font:600 17px Fredoka,sans-serif">Record your family's voice</h3>
-    <p class="muted" style="margin:0">${teVoice ? "This device has a Telugu voice, but your own voice is even better." : "This device has no Telugu voice, so until a word is recorded it's read out using its English spelling (like \"pilli\")."}
-      Tap <b>Record</b>, say the word clearly, then tap <b>Stop</b>. Recordings stay on this device only and aren't included in backups.</p>
+    <div class="voicebox">
+      <p style="margin:0"><b>Until a word is recorded, it's spoken by:</b> ${({te: "this device's Telugu voice.", hi: "a Hindi voice. Hindi shares Telugu's sounds, so it's much closer than English, but a family recording is best.", in: "an Indian English voice reading the English spelling. Add a Hindi voice for closer sounds (see below).", en: "an English voice reading the English spelling, which can sound odd. Add a Hindi voice (see below), or record the words."})[teVoiceKind()]}</p>
+      <button type="button" class="btn" id="teTest" style="margin-top:8px">▶ Hear "amma"</button>
+      ${teVoiceKind() === "te" ? "" : `<p class="muted small">On an iPad or iPhone: Settings → Accessibility → Spoken Content → Voices → <b>Hindi</b> → <b>Lekha</b>, and download the Enhanced version. Then close and reopen the game.</p>`}
+    </div>
+    <p class="muted" style="margin:0">The best way is your own voice. Tap <b>Record words one by one</b> and it walks you through each word: tap Record, say it, and move on. About 5 minutes covers everything. Recordings stay on this device only and aren't included in backups.</p>
+    <button type="button" class="btn primary" id="recWiz" style="margin:10px 0 4px">🎙️ Record words one by one</button>
     <p class="muted" id="recMsg" style="min-height:20px;margin:4px 0 0"></p>
     ${Object.keys(TE_NAMES).filter((sk) => !TE_LETTER_SKILLS.includes(sk) || S.settings.teLetters).map((sk) => { const items = TE_ITEMS[sk]; const done = items.filter((x) => recSet.has(x.key)).length;
       return `<details class="recg"><summary>${esc(TE_NAMES[sk])} · ${done} of ${items.length} recorded</summary><div class="reclist">${items.map((x) => `<div class="recrow"><span class="w">${esc(x.te)} · ${esc(x.tr)} <small>${esc(x.letter ? "" : x.en)}</small></span>
@@ -1522,12 +1566,12 @@ function drawParent(open) {
     <p class="muted" style="margin:0 0 8px">Progress is saved only on this device. Make a backup to move to a new address or device, or to keep it safe. A backup includes every player on this device (names, ages and progress), so keep it private.</p>
     <button class="btn primary" id="bkMake" type="button">Make a backup</button>
     <div id="bkOut" hidden style="margin-top:10px">
-      <textarea id="bkCode" readonly rows="4" style="width:100%;font:13px ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:12px"></textarea>
+      <textarea id="bkCode" readonly rows="4" style="width:100%;font:16px ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:12px"></textarea>
       <div class="row2" style="margin-top:8px"><button class="btn" id="bkCopy" type="button">Copy backup code</button><button class="btn" id="bkFile" type="button">Save as a file</button></div>
       <p class="muted" id="bkMsg" style="min-height:20px;margin:6px 0 0"></p>
     </div>
     <h3 style="margin:16px 0 6px;font:600 17px Fredoka,sans-serif">Restore from a backup</h3>
-    <textarea id="rsCode" rows="3" placeholder="Paste a backup code here" style="width:100%;font:13px ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:12px"></textarea>
+    <textarea id="rsCode" rows="3" placeholder="Paste a backup code here" style="width:100%;font:16px ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:12px"></textarea>
     <div class="row2" style="margin-top:8px"><label class="btn" style="text-align:center;cursor:pointer">Choose a backup file<input type="file" id="rsFile" accept=".json,.txt,application/json,text/plain" hidden></label>
       <button class="btn primary" id="rsGo" type="button">Restore</button></div>
     <p class="muted" id="rsMsg" style="min-height:20px;margin:6px 0 0"></p>
@@ -1547,6 +1591,8 @@ function drawParent(open) {
     S.custom.push({topic: v("qTopic"), age: +v("qAge"), d: 2, q: v("qQ"), a: v("qA"), w: [v("qW1"), v("qW2"), v("qW3")], why: v("qWhy") || `The answer is ${v("qA")}.`}); save(); drawParent(true); };
   document.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { S.custom.splice(+b.dataset.del, 1); save(); drawParent(true); });
   wireBackup(); wireRecorder();
+  if ($("teTest")) $("teTest").onclick = () => { const was = S.settings.read; S.settings.read = true; playTe((TE_ITEMS.te_family || [])[0]); S.settings.read = was; };
+  if ($("recWiz")) $("recWiz").onclick = recordWizard;
   $("setTeL").onchange = (e) => { S.settings.teLetters = e.target.checked; save(); drawParent(true); };
   const twice = (btn, label, fn) => { let armed = false; btn.onclick = () => { if (!armed) { armed = true; btn.textContent = label; return; } fn(); }; };
   twice($("reset"), "Tap again to reset", () => { const keep = {custom: S.custom, settings: S.settings, pipLog: S.pipLog}; P.S = S = Object.assign(freshState(P.age), keep); migrateHouses(); save(); renderTop(); drawParent(true); });
@@ -1574,6 +1620,54 @@ function wireRecorder() {
     mediaRec.start(); b.textContent = "Stop"; b.classList.add("on"); msg("Recording… say the word, then tap Stop.");
     setTimeout(() => { if (mediaRec && mediaRec.state === "recording" && recKey === b.dataset.rec) mediaRec.stop(); }, 6000);
   });
+}
+
+// a step-by-step recorder: one word at a time, so a parent can record everything in a few minutes
+function recordWizard() {
+  const groups = Object.keys(TE_NAMES).filter((sk) => !TE_LETTER_SKILLS.includes(sk) || S.settings.teLetters);
+  const all = groups.flatMap((sk) => TE_ITEMS[sk] || []);
+  const list = [...all.filter((x) => !recSet.has(x.key)), ...all.filter((x) => recSet.has(x.key))];
+  if (!list.length) return;
+  let i = 0, mr = null, chunks = [], stream = null, stopT = null;
+  document.body.insertAdjacentHTML("beforeend", `<div class="recwiz" role="dialog" aria-label="Record Telugu words"><div class="rwbox">
+    <div class="rwtop"><span id="rwN"></span><button type="button" id="rwClose" aria-label="Close">✕</button></div>
+    <div class="rwpic" id="rwPic"></div><div class="rwte" id="rwTe"></div><div class="rwtr" id="rwTr"></div><div class="rwen" id="rwEn"></div>
+    <button type="button" class="rwrec" id="rwRec">● Record</button>
+    <p class="muted" id="rwMsg" style="min-height:22px;margin:8px 0"></p>
+    <div class="rwnav"><button type="button" class="btn" id="rwPrev">‹ Back</button><button type="button" class="btn" id="rwPlay">▶ Listen</button><button type="button" class="btn primary" id="rwNext">Next ›</button></div>
+  </div></div>`);
+  const msg = (t) => { $("rwMsg").textContent = t; };
+  const show = () => {
+    const x = list[i], done = all.filter((y) => recSet.has(y.key)).length;
+    $("rwN").textContent = `Word ${i + 1} of ${list.length} · ${done} recorded`;
+    $("rwPic").textContent = x.emoji || ""; $("rwTe").textContent = x.te; $("rwTr").textContent = plainTr(x.tr); $("rwEn").textContent = x.letter ? "Say the letter's sound" : x.en;
+    $("rwPlay").disabled = !recSet.has(x.key); $("rwPrev").disabled = i === 0; $("rwNext").textContent = i === list.length - 1 ? "Finish" : "Next ›";
+    $("rwRec").textContent = recSet.has(x.key) ? "● Record again" : "● Record"; $("rwRec").classList.remove("on");
+    msg(recSet.has(x.key) ? "Already recorded. Tap Listen, or record again." : "Tap Record, say the word clearly, then tap Stop.");
+  };
+  const stopRec = () => { clearTimeout(stopT); if (mr && mr.state === "recording") mr.stop(); };
+  const close = () => { stopRec(); document.querySelector(".recwiz")?.remove(); drawParent(true); };
+  $("rwClose").onclick = close;
+  $("rwPrev").onclick = () => { stopRec(); if (i > 0) { i--; show(); } };
+  $("rwNext").onclick = () => { stopRec(); if (i < list.length - 1) { i++; show(); } else close(); };
+  $("rwPlay").onclick = async () => { const b = await audioGet(list[i].key).catch(() => null); if (b) playBlob(b); };
+  $("rwRec").onclick = async () => {
+    if (mr && mr.state === "recording") { stopRec(); return; }
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { msg("This browser can't record audio. Try Safari on the iPad, or Chrome."); return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { msg("Microphone access was blocked. Allow it in the browser settings to record."); return; }
+    const key = list[i].key; chunks = [];
+    try { mr = new MediaRecorder(stream); } catch (e) { msg("Recording isn't supported here."); stream.getTracks().forEach((t) => t.stop()); return; }
+    mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = async () => { stream.getTracks().forEach((t) => t.stop());
+      const blob = new Blob(chunks, {type: mr.mimeType || "audio/mp4"});
+      $("rwRec").classList.remove("on");
+      if (blob.size < 500) { msg("That was too short. Try again."); $("rwRec").textContent = "● Record"; return; }
+      try { await audioPut(key, blob); recSet.add(key); if (list[i].key === key) { show(); msg("Saved! Playing it back… Tap Next when you're happy."); } playBlob(blob); }
+      catch (e) { msg("Couldn't save the recording on this device."); } };
+    mr.start(); $("rwRec").textContent = "■ Stop"; $("rwRec").classList.add("on"); msg("Recording… say the word, then tap Stop.");
+    stopT = setTimeout(stopRec, 5000);
+  };
+  show();
 }
 
 // ================================================================== backup & restore
@@ -1641,6 +1735,9 @@ addEventListener("online", netState); addEventListener("offline", netState); net
 
 loadRecSet();
 load();
+// keep the game at its normal size: stop pinch zoom (iPad Safari ignores the viewport setting); double-tap zoom is stopped by touch-action in the CSS
+["gesturestart", "gesturechange", "gestureend"].forEach((t) => document.addEventListener(t, (e) => e.preventDefault(), {passive: false}));
+document.addEventListener("touchmove", (e) => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, {passive: false});
 if (store.lastId && store.players.some((p) => p.id === store.lastId)) choose(store.lastId); else whoScreen();
 }
 </script>
