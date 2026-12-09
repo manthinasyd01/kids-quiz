@@ -13,8 +13,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+</style>
 <style>
 /* VOICE occasion: a child's game, bright and warm, never noisy
    IDEA a toy-box quiz card that earns stickers for a dolls' house
@@ -211,6 +219,8 @@ button.slot{padding:0;cursor:pointer;color:var(--ink)}
 .hcard.on{border-color:var(--berry)}.hcard.locked svg{filter:grayscale(1);opacity:.55}
 .item .have{font:600 12px Fredoka,sans-serif;color:#137a48}
 .house svg{display:block;width:100%;height:auto;border-radius:16px}
+.offline{background:#1d2340;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none}
+@media (max-width:440px){.brand{font-size:21px}}
 .lvgrid select{font:16px Nunito,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px}
 </style>
 </head>
@@ -218,6 +228,7 @@ button.slot{padding:0;cursor:pointer;color:var(--ink)}
 <div class="app">
   <div class="top">
     <div class="brand">Kids Quiz House</div>
+    <span class="offline" id="offline" hidden role="img" aria-label="Playing offline" title="Playing offline"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 18h10a4 4 0 00.6-7.96A6 6 0 006.3 8.6 4.7 4.7 0 007 18z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
     <button class="player" id="playerChip" hidden aria-label="Switch player"></button>
     <div class="stars" id="starsBox" hidden aria-label="Stars"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc531" stroke="#e0a100" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="points">0</span></div>
   </div>
@@ -624,7 +635,8 @@ function homeScreen() {
     ${tricky ? `<button class="alt" id="review">Practise my tricky ones (${due || tricky})</button>` : ""}
     <p class="muted" style="margin-top:16px">Or choose a topic:</p>
     <div class="choices">${kinds.map(([k, n]) => `<button data-kind="${k}" style="background:${info(k).colour}">${esc(n)}</button>`).join("")}</div>
-    <button class="linkbtn" id="switchP">Not ${esc(P.name)}? Switch player</button></div>`;
+    <button class="linkbtn" id="switchP">Not ${esc(P.name)}? Switch player</button>
+    <p style="margin:6px 0 0"><a class="linkbtn" href="privacy.html">Privacy & security</a></p></div>`;
   if ($("carry")) $("carry").onclick = () => { $("carry").disabled = true; if (!S.round) S.round = {mode: "mix", n: 0, right: 0, stars: 0, len: ROUND_LEN, used: []}; resume(); };
   if ($("begin")) $("begin").onclick = () => { $("begin").disabled = true; startRound("mix"); };
   if ($("review")) $("review").onclick = () => startRound("review");
@@ -849,7 +861,7 @@ function toggleMic() {
   rec.onstart = () => { recOn = true; $("mic")?.classList.add("on"); $("heard").textContent = "Ira is listening…"; };
   rec.onresult = (e) => { const r = e.results[e.results.length - 1]; const text = r[0].transcript; $("heard").textContent = text;
     if (r.isFinal) { stopMic(); $("heard").textContent = ""; askPip(intent(text), text.trim()); } };
-  rec.onerror = (e) => { stopMic(); $("heard").textContent = e.error === "not-allowed" ? "The microphone is turned off. Tap a button instead!" : "Ira couldn't hear you. Try again or tap a button."; };
+  rec.onerror = (e) => { stopMic(); $("heard").textContent = e.error === "not-allowed" ? "The microphone is turned off. Tap a button instead!" : (navigator.onLine ? "Ira couldn't hear you. Try again or tap a button." : "Talking needs the internet. Tap a button instead!"); };
   rec.onend = () => { recOn = false; $("mic")?.classList.remove("on"); };
   try { rec.start(); } catch (e) { $("heard").textContent = "Ira couldn't hear you. Tap a button instead!"; }
 }
@@ -861,7 +873,8 @@ function whoScreen() {
   const list = store.players.map((p) => `<button data-p="${esc(p.id)}"><span class="av" style="background:${p.colour}">${esc(p.name[0].toUpperCase())}</span>${esc(p.name)}<small>Age ${p.age} · ⭐ ${p.S.points}</small></button>`).join("");
   $("card").innerHTML = `<div class="start" style="padding-bottom:10px"><h1>${store.players.length ? "Who's playing?" : "Welcome!"}</h1>
     <p>${store.players.length ? "Tap your name to carry on." : "Let's make your player so the quiz knows who you are."}</p></div>
-    <div class="who">${list}<button class="add" id="addP"><span class="av" style="background:#dfe6f3;color:#5a6185">+</span>New player</button></div>`;
+    <div class="who">${list}<button class="add" id="addP"><span class="av" style="background:#dfe6f3;color:#5a6185">+</span>New player</button></div>
+    <p style="text-align:center;margin:18px 0 0"><a class="linkbtn" href="privacy.html">Privacy & security</a></p>`;
   document.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => choose(b.dataset.p));
   $("addP").onclick = newPlayerScreen;
   if (!store.players.length) newPlayerScreen();
@@ -883,6 +896,8 @@ function newPlayerScreen() {
   $("pGo").onclick = () => {
     const name = $("pName").value.trim().replace(/\s+/g, " ");
     if (!name) { $("pErr").textContent = "Type your name first."; return; }
+    const same = store.players.find((x) => x.name.toLowerCase() === name.toLowerCase());
+    if (same) { $("pErr").textContent = `There's already a player called ${same.name} on this device. Add a letter to tell you apart, like ${same.name} S.`; return; }
     if (!age) { $("pErr").textContent = "Tap how old you are."; return; }
     const p = {id: "p" + Date.now().toString(36), name, age, colour: AV_COLOURS[store.players.length % AV_COLOURS.length], S: freshState(age)};
     store.players.push(p); saveNow(); choose(p.id);
@@ -1144,6 +1159,20 @@ function drawParent(open) {
     <div class="list">${S.custom.map((q, i) => `<div><span><b>${esc(info(q.topic).name)}:</b> ${esc(q.q)}</span><button class="btn" data-del="${i}">Remove</button></div>`).join("")}</div>
     <h2 class="sec">What ${esc(P.name)} asked Ira the unicorn</h2>
     <div class="list">${(S.pipLog || []).length ? [...S.pipLog].reverse().slice(0, 12).map((l) => `<div><span>${esc(l.q)}</span><span class="muted" style="white-space:nowrap">${esc(new Date(l.t).toLocaleString("en-AU", {weekday: "short", hour: "numeric", minute: "2-digit"}))}</span></div>`).join("") : `<p class="muted">Nothing yet.</p>`}</div>
+    <h2 class="sec">Backup and restore</h2>
+    <p class="muted" style="margin:0 0 8px">Progress is saved only on this device. Make a backup to move to a new address or device, or to keep it safe. A backup includes every player on this device (names, ages and progress), so keep it private.</p>
+    <button class="btn primary" id="bkMake" type="button">Make a backup</button>
+    <div id="bkOut" hidden style="margin-top:10px">
+      <textarea id="bkCode" readonly rows="4" style="width:100%;font:13px ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:12px"></textarea>
+      <div class="row2" style="margin-top:8px"><button class="btn" id="bkCopy" type="button">Copy backup code</button><button class="btn" id="bkFile" type="button">Save as a file</button></div>
+      <p class="muted" id="bkMsg" style="min-height:20px;margin:6px 0 0"></p>
+    </div>
+    <h3 style="margin:16px 0 6px;font:600 17px Fredoka,sans-serif">Restore from a backup</h3>
+    <textarea id="rsCode" rows="3" placeholder="Paste a backup code here" style="width:100%;font:13px ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:12px"></textarea>
+    <div class="row2" style="margin-top:8px"><label class="btn" style="text-align:center;cursor:pointer">Choose a backup file<input type="file" id="rsFile" accept=".json,.txt,application/json,text/plain" hidden></label>
+      <button class="btn primary" id="rsGo" type="button">Restore</button></div>
+    <p class="muted" id="rsMsg" style="min-height:20px;margin:6px 0 0"></p>
+    <p class="note"><a href="privacy.html">Privacy & security</a></p>
     <h2 class="sec">Start over</h2>
     <div class="row2"><button class="btn" id="reset">Reset ${esc(P.name)}'s stars, levels and homes</button><button class="btn" id="removeP">Remove ${esc(P.name)} from this device</button></div>
     <p class="note">Everything is saved on this device only. Ira the unicorn gives step-by-step hints and never the answer; using two or more hints halves the stars for that question.</p>`;
@@ -1157,9 +1186,52 @@ function drawParent(open) {
   $("addQ").onsubmit = (e) => { e.preventDefault(); const v = (id) => $(id).value.trim();
     S.custom.push({topic: v("qTopic"), age: +v("qAge"), d: 2, q: v("qQ"), a: v("qA"), w: [v("qW1"), v("qW2"), v("qW3")], why: v("qWhy") || `The answer is ${v("qA")}.`}); save(); drawParent(true); };
   document.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { S.custom.splice(+b.dataset.del, 1); save(); drawParent(true); });
+  wireBackup();
   const twice = (btn, label, fn) => { let armed = false; btn.onclick = () => { if (!armed) { armed = true; btn.textContent = label; return; } fn(); }; };
   twice($("reset"), "Tap again to reset", () => { const keep = {custom: S.custom, settings: S.settings, pipLog: S.pipLog}; P.S = S = Object.assign(freshState(P.age), keep); migrateHouses(); save(); renderTop(); drawParent(true); });
   twice($("removeP"), `Tap again to remove ${P.name}`, () => { store.players = store.players.filter((p) => p !== P); if (store.lastId === P.id) store.lastId = null; saveNow(); whoScreen(); });
+}
+
+// ================================================================== backup & restore
+const BK_PREFIX = "KQH1:";
+function makeBackup() {
+  saveNow();
+  const json = JSON.stringify({app: "kids-quiz-house", v: 1, made: new Date().toISOString(), players: store.players});
+  return BK_PREFIX + btoa(unescape(encodeURIComponent(json)));
+}
+function readBackup(text) {
+  text = String(text || "").trim();
+  let json = text;
+  if (text.startsWith(BK_PREFIX)) json = decodeURIComponent(escape(atob(text.slice(BK_PREFIX.length).replace(/\s+/g, ""))));
+  const d = JSON.parse(json);
+  if (!d || d.app !== "kids-quiz-house" || !Array.isArray(d.players)) throw new Error("not a backup");
+  for (const p of d.players) if (!p || typeof p.id !== "string" || typeof p.name !== "string" || typeof p.age !== "number" || !p.S || typeof p.S !== "object") throw new Error("bad player");
+  return d;
+}
+function wireBackup() {
+  $("bkMake").onclick = () => { $("bkCode").value = makeBackup(); $("bkOut").hidden = false; $("bkMsg").textContent = `Backup made: ${store.players.length} player${store.players.length === 1 ? "" : "s"}.`; };
+  $("bkCopy").onclick = async () => { const t = $("bkCode");
+    try { await navigator.clipboard.writeText(t.value); $("bkMsg").textContent = "Copied! Paste it somewhere safe, like a note or a message to yourself."; }
+    catch (e) { t.focus(); t.select(); $("bkMsg").textContent = "Select the code above and copy it."; } };
+  $("bkFile").onclick = () => { try {
+      const blob = new Blob([$("bkCode").value], {type: "text/plain"}), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `kids-quiz-house-backup-${todayKey()}.txt`; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000); $("bkMsg").textContent = "Saved. On an iPad it goes to the Files app (Downloads).";
+    } catch (e) { $("bkMsg").textContent = "Couldn't save a file here. Use Copy instead."; } };
+  $("rsFile").onchange = async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (f.size > 5e6) { $("rsMsg").textContent = "That file is too big to be a backup."; return; }
+    $("rsCode").value = await f.text(); $("rsMsg").textContent = "Backup loaded. Tap Restore."; };
+  let pending = null;
+  $("rsGo").onclick = () => {
+    let d; try { d = readBackup($("rsCode").value); } catch (e) { $("rsMsg").textContent = "That doesn't look like a Kids Quiz House backup. Check you copied the whole code."; pending = null; return; }
+    const names = d.players.map((p) => p.name).join(", ");
+    const clash = d.players.filter((p) => store.players.some((x) => x.id === p.id)).map((p) => p.name);
+    if (pending !== $("rsCode").value) { pending = $("rsCode").value;
+      $("rsMsg").textContent = `This backup has: ${names}.${clash.length ? ` ${clash.join(", ")} will be replaced by the backup copy.` : ""} Tap Restore again to confirm.`; return; }
+    for (const p of d.players) { const i = store.players.findIndex((x) => x.id === p.id); if (i >= 0) store.players[i] = p; else store.players.push(p); }
+    pending = null; saveNow(); $("rsMsg").textContent = "Restored!";
+    setTimeout(() => { const keep = store.players.find((x) => P && x.id === P.id); keep ? choose(keep.id) : whoScreen(); }, 600);
+  };
 }
 
 // ================================================================== tabs + boot
@@ -1175,6 +1247,13 @@ $("t-house").onclick = () => tab("house");
 $("t-learn").onclick = () => tab("learn");
 $("t-parent").onclick = () => tab("parent");
 $("playerChip").onclick = whoScreen;
+
+// offline support: keep a copy of the game on this device
+if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost") {
+  try { navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch (e) {}
+}
+const netState = () => { $("offline").hidden = navigator.onLine; };
+addEventListener("online", netState); addEventListener("offline", netState); netState();
 
 load();
 if (store.lastId && store.players.some((p) => p.id === store.lastId)) choose(store.lastId); else whoScreen();
