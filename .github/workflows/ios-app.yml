@@ -1,10 +1,13 @@
 # Builds a test copy of the iPhone/iPad app for the simulator (no signing, nothing sent to Apple).
-# Run it from the Actions tab ("Run workflow"). It is not run on every push, because GitHub's free Mac
-# machines are often busy and a long queue would mark every push as failed.
+# Runs from the Actions tab ("Run workflow", once this file is on the main branch) and when the iPhone
+# project itself changes. Not on every game change, because GitHub's free Mac machines are often busy.
 name: iPhone app test build
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main, mobile-apps]
+    paths: ["app/ios/**", "app/package.json", ".github/workflows/ios-app.yml"]
 
 permissions:
   contents: read
