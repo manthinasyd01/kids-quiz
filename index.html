@@ -443,6 +443,52 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 /* Keep the bottom tabs in reach on phones, like an app's tab bar */
 .tabs{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:15;background:rgba(191,230,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;padding:6px;box-shadow:0 4px 18px rgba(29,35,64,.14)}
 .tabs button{min-height:52px}
+
+/* ---- Fun pass (Dec 2026): springy buttons, bounces and little celebrations ---- */
+/* Springy press: buttons squish a little when pressed and spring back with a tiny overshoot */
+.opt,.go,.btn,.alt,.item,.hcard,.tile,.key,.gametile,.hubtile,.tabs button,.hswitch button,.chopt,.tpal,.lesson,.who button,.ages button,.avgrid button,.roomtabs button,.chcats button,.tc,.sfx{transition:transform .32s cubic-bezier(.34,1.7,.5,1)}
+.opt:active:not(:disabled),.go:active:not(:disabled),.btn:active:not(:disabled),.alt:active,.item:active:not(:disabled),.hcard:active,.tile:active,.key:active,.gametile:active,.hubtile:active,.tabs button:active,.hswitch button:active,.chopt:active,.tpal:active,.lesson:active,.who button:active,.ages button:active,.avgrid button:active:not(:disabled),.roomtabs button:active,.chcats button:active,.sfx:active{transform:scale(.93);transition-duration:.06s}
+.tc:active{transform:scale(.9);transition-duration:.06s}
+/* Squash-and-stretch bounce (right answer, a new part on a car or robot) */
+@keyframes boing{0%{transform:scale(1)}25%{transform:scale(1.12,.9)}45%{transform:scale(.94,1.08)}65%{transform:scale(1.04,.97)}85%{transform:scale(.99,1.01)}100%{transform:scale(1)}}
+.boing{animation:boing .6s ease-out}
+.bstage svg.boing{transform-origin:50% 85%}
+/* Pop in: things that appear grow from small with a little overshoot */
+@keyframes popin{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.15);opacity:1}80%{transform:scale(.95)}100%{transform:scale(1)}}
+.popin{animation:popin .5s cubic-bezier(.34,1.56,.64,1) both}
+/* A house thing that is dropped settles with a soft squish (uses scale so the flip stays) */
+@keyframes settle{0%{scale:1 1}35%{scale:1.1 .9}65%{scale:.96 1.05}100%{scale:1 1}}
+.thing.landed>span{animation:settle .4s ease-out;transform-origin:50% 90%}
+.thing.popped>span{animation:popin .5s cubic-bezier(.34,1.56,.64,1) both}
+/* Town buildings drop in from just above and bounce on the grass */
+@keyframes drop{0%{transform:translateY(-60%) scale(.6);opacity:0}55%{transform:translateY(4%) scale(1.08,.92);opacity:1}75%{transform:translateY(-4%) scale(.97,1.04)}100%{transform:none}}
+.tc .tbe.drop,.tc .tbh.drop{animation:drop .55s ease-out both}
+/* The "You got it!" message pops in */
+.yay{animation:popin .45s cubic-bezier(.34,1.56,.64,1) both}
+/* Ira nods along on a wrong answer: "nearly, try again!" */
+@keyframes nod{20%{transform:translateY(3px) rotate(-4deg)}45%{transform:translateY(-2px) rotate(3deg)}70%{transform:translateY(2px)}}
+.iraface.nod{animation:nod .7s ease-in-out}
+/* Round complete: the stars total and new badges bounce in one after another */
+.end .big{animation:popin .6s .25s cubic-bezier(.34,1.56,.64,1) both}
+.end .newb .badge2{animation:popin .5s cubic-bezier(.34,1.56,.64,1) both}
+.end .newb .badge2:nth-child(1){animation-delay:.55s}.end .newb .badge2:nth-child(2){animation-delay:.75s}.end .newb .badge2:nth-child(3){animation-delay:.95s}.end .newb .badge2:nth-child(n+4){animation-delay:1.1s}
+@keyframes hop{0%,100%{transform:none}30%{transform:translateY(-14px) rotate(-4deg)}55%{transform:translateY(0) scale(1.05,.95)}75%{transform:translateY(-5px)}}
+.end>div:first-child{animation:hop .8s .1s ease-out 2}
+/* The star counter bumps when stars go up */
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.22)}65%{transform:scale(.95)}100%{transform:scale(1)}}
+.stars.bump{animation:bump .45s ease-out}
+/* Bursts of stars and sparkles from where something good happened */
+.burst{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:55}
+.burst i{position:absolute;left:0;top:0;font-style:normal;font-size:var(--sz,22px);line-height:1;transform:translate(-50%,-50%);animation:fly .75s cubic-bezier(.2,.8,.3,1) forwards;will-change:transform,opacity}
+@keyframes fly{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
+/* Sound effects on/off switch in the top bar */
+.sfx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);box-shadow:0 2px 0 rgba(29,35,64,.12);display:grid;place-items:center;font-size:21px;line-height:1;padding:0}
+.sfx[aria-pressed=false]{background:#eef1f8}
+@media (prefers-reduced-motion:reduce){
+  .opt,.go,.btn,.alt,.item,.hcard,.tile,.key,.gametile,.hubtile,.tabs button,.hswitch button,.chopt,.tpal,.lesson,.who button,.ages button,.avgrid button,.roomtabs button,.chcats button,.tc,.sfx{transition:none}
+  .boing,.popin,.thing.landed>span,.thing.popped>span,.tc .tbe.drop,.tc .tbh.drop,.yay,.iraface.nod,.end .big,.end .newb .badge2,.end>div:first-child,.stars.bump{animation:none!important}
+  .burst{display:none}
+}
 </style>
 </head>
 <body>
@@ -452,6 +498,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <span class="offline" id="offline" hidden role="img" aria-label="Playing offline" title="Playing offline"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 18h10a4 4 0 00.6-7.96A6 6 0 006.3 8.6 4.7 4.7 0 007 18z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
     <button class="player" id="playerChip" hidden aria-label="Switch player"></button>
     <div class="stars" id="starsBox" hidden aria-label="Stars"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc531" stroke="#e0a100" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="points">0</span></div>
+    <button class="sfx" id="sfxBtn" type="button" aria-pressed="true" aria-label="Sound effects" title="Sound effects on or off"><span aria-hidden="true">🔊</span></button>
   </div>
 
   <main>
@@ -902,19 +949,82 @@ function rememberSession() {
 }
 
 // ---------- sounds & confetti
+// Every sound effect is made in code here with the Web Audio API (no sound files, nothing to license or download).
+// Sounds are short and soft. The 🔊 switch in the top bar turns them off on this device (read-aloud is not affected),
+// and Grown-ups → "Sounds and confetti" turns them off for one child.
 let actx = null;
-function tone(freq, dur, when = 0, type = "sine", vol = 0.12) {
-  if (!S || S.settings.sounds === false) return;
+const SFX_KEY = "kqhSfx";
+let sfxOff = false; try { sfxOff = localStorage.getItem(SFX_KEY) === "off"; } catch (e) {}
+const sfxAllowed = () => !sfxOff && !(S && S.settings.sounds === false);
+function audio() {
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === "suspended") { try { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+  return actx;
+}
+// one note: optional glide to f2, a soft 6ms fade-in (no clicks) and a quick fade-out
+function note(f, dur, {when = 0, type = "sine", vol = 0.1, f2 = 0} = {}) {
+  if (!sfxAllowed()) return;
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const t0 = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain();
-    o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur);
+    const a = audio(), t0 = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur * .8);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + .02);
   } catch (e) {}
 }
-const sndRight = () => { tone(660, .15); tone(880, .25, .12); };
-const sndWrong = () => tone(220, .3, 0, "triangle", .08);
-const sndFanfare = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .3, i * .13));
+function tone(freq, dur, when = 0, type = "sine", vol = 0.12) { note(freq, dur, {when, type, vol}); }
+// a soft whoosh of filtered noise (paint splash, car puff)
+let noiseBuf = null;
+function swish(dur, {when = 0, vol = 0.08, from = 600, to = 3000} = {}) {
+  if (!sfxAllowed()) return;
+  try {
+    const a = audio(), t0 = a.currentTime + when;
+    if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate, a.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = noiseBuf; f.type = "bandpass"; f.Q.value = 1.2; f.frequency.setValueAtTime(from, t0); f.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + dur * .3); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start(t0); src.stop(t0 + dur + .02);
+  } catch (e) {}
+}
+const wob = (f) => f * (0.94 + Math.random() * 0.12); // tiny pitch change so repeated taps don't sound robotic
+const sndTap = () => note(wob(520), .07, {f2: wob(820), vol: .05});                                        // soft bubble pop for buttons
+const sndRight = () => { note(784, .16, {type: "triangle", vol: .11}); note(988, .16, {when: .09, type: "triangle", vol: .11}); note(1319, .35, {when: .18, type: "triangle", vol: .12}); note(2637, .3, {when: .2, vol: .025}); };
+const sndWrong = () => { note(392, .22, {f2: 330, vol: .07}); note(349, .3, {when: .2, f2: 294, vol: .06}); };   // a gentle "uh-oh", not a buzzer
+const sndFanfare = () => { [523, 659, 784].forEach((f, i) => note(f, .2, {when: i * .11, type: "triangle", vol: .11}));
+  [1047, 1319, 1568].forEach((f) => note(f, .7, {when: .33, type: "triangle", vol: .06})); note(2093, .5, {when: .36, vol: .02}); };
+const sndPop = () => { note(wob(300), .09, {f2: 900, vol: .1}); note(wob(1568), .14, {when: .07, type: "triangle", vol: .05}); };   // a part clicks on
+const sndSplash = () => { swish(.32, {vol: .09, from: 500, to: 2600}); note(wob(700), .12, {when: .05, f2: 1100, vol: .05}); };     // paint
+const sndThunk = () => { note(180, .14, {f2: 90, vol: .14}); note(wob(1175), .12, {when: .06, type: "triangle", vol: .05}); };     // something lands
+const sndCoin = () => { note(988, .08, {type: "square", vol: .04}); note(1319, .3, {when: .07, type: "square", vol: .04}); };      // spending stars
+const sndSparkle = () => [1568, 2093, 2637, 3136].forEach((f, i) => note(f, .18, {when: i * .06, type: "triangle", vol: .045}));
+const sndVroom = () => { note(70, 1.3, {type: "sawtooth", vol: .035, f2: 210}); note(140, 1.3, {type: "triangle", vol: .05, f2: 300}); swish(.5, {when: .05, vol: .05, from: 300, to: 900});
+  note(440, .1, {when: 1.35, type: "square", vol: .035}); note(440, .14, {when: 1.5, type: "square", vol: .035}); };                // vroom… beep beep!
+const sndRobot = () => [523, 784, 659, 988, 880, 1175].forEach((f, i) => note(wob(f), .1, {when: i * .14, type: i % 2 ? "square" : "triangle", vol: .04}));
+function setSfx(on) {
+  sfxOff = !on; try { localStorage.setItem(SFX_KEY, on ? "on" : "off"); } catch (e) {}
+  const b = document.getElementById("sfxBtn"); if (!b) return;
+  b.setAttribute("aria-pressed", String(on)); b.firstElementChild.textContent = on ? "🔊" : "🔇";
+}
+setSfx(!sfxOff);
+document.getElementById("sfxBtn").onclick = () => { setSfx(sfxOff); if (!sfxOff) sndTap(); };
+// soft pop on everyday buttons (answer buttons, games and buying have their own sounds)
+const TAP_SFX = ".go:not(#check),.btn:not(#bGo),.alt,.hcard,.tile,.key,.gametile,.hubtile,.tabs button,.hswitch button,.lesson,.who button,.ages button,.avgrid button,.roomtabs button,.chcats button,.tpal,.iact,.say,.hear,.linkbtn";
+document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("button"); if (b && !b.disabled && b.matches(TAP_SFX)) sndTap(); }, true);
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// replay a CSS animation class on an element
+function anim(el, cls) { if (!el || calm()) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); el.addEventListener("animationend", () => el.classList.remove(cls), {once: true}); }
+// a little burst of stars or sparkles flying out from an element
+function burst(el, {n = 10, e = ["⭐", "✨", "🌟"], spread = 90, size = 22} = {}) {
+  if (!el || calm() || !el.getBoundingClientRect) return;
+  const r = el.getBoundingClientRect(); if (!r.width && !r.height) return;
+  const box = document.createElement("div"); box.className = "burst"; box.setAttribute("aria-hidden", "true");
+  box.style.left = r.left + r.width / 2 + "px"; box.style.top = r.top + r.height / 2 + "px";
+  box.innerHTML = Array.from({length: n}, (_, i) => { const ang = (i / n) * Math.PI * 2 + Math.random() * .5, d = spread * (.6 + Math.random() * .5);
+    return `<i style="--dx:${Math.round(Math.cos(ang) * d)}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(Math.random() * 120 - 60)}deg;--sz:${Math.round(size * (.7 + Math.random() * .5))}px">${pick(e)}</i>`; }).join("");
+  document.body.append(box); setTimeout(() => box.remove(), 900);
+}
+// the star counter bumps whenever stars go up
+(() => { const pts = document.getElementById("points"); let last = +pts.textContent || 0;
+  new MutationObserver(() => { const v = +pts.textContent || 0; if (v > last) anim(document.getElementById("starsBox"), "bump"); last = v; }).observe(pts, {childList: true, characterData: true, subtree: true}); })();
 function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const box = document.createElement("div"); box.className = "confetti";
@@ -1041,7 +1151,7 @@ function roundEnd() {
   const n = S.days[dk];
   speak(`${R.mode === "lesson" ? "Well done!" : "Round complete!"} You got ${R.right} out of ${R.len} right first time.${n === GOAL ? " And you reached today's goal!" : ""}${got.length ? " You earned a new badge!" : ""}`).catch(() => {});
   if (mystery) $("mystery").onclick = () => { const b = $("mystery"); if (b.disabled) return; b.disabled = true; const win = pick([10, 15, 20, 25, 30, 40]);
-    S.points += win; save(); renderTop(); b.textContent = "✨"; b.style.animation = "none"; $("mysteryOut").textContent = `+${win} bonus stars!`; tone(1047, .4); confetti(); speak(`Wow! ${win} bonus stars!`).catch(() => {}); };
+    S.points += win; save(); renderTop(); b.textContent = "✨"; b.style.animation = "none"; $("mysteryOut").textContent = `+${win} bonus stars!`; sndSparkle(); burst(b, {n: 14, spread: 120}); confetti(); speak(`Wow! ${win} bonus stars!`).catch(() => {}); };
   if (back) $("backRound").onclick = () => { S.round = S.paused.round; S.session = S.paused.session; S.paused = null; save(); if (S.session && S.session.cur) resume(); else next(); };
   else $("again").onclick = () => startRound("mix");
   $("toLearn").onclick = () => tab("learn");
@@ -1160,6 +1270,7 @@ function answer(ok, el) {
     S.points += pts; S.session = null; save(); renderTop(); sndRight();
     if (cur.options) el.classList.add("right");
     if (k === "spell") document.querySelectorAll(".slot").forEach((s) => s.classList.add("ok"));
+    anim(el, "boing"); burst(el, {n: tries === 1 ? 12 : 7}); anim($("iraFace"), "wiggle");
     const msg = tries === 1 ? pick([`Brilliant, ${P.name}!`, "You got it!", "Super thinking!", `Yes! Well done, ${P.name}!`, "Wow, you're a star!", "Woohoo! That's right!"]) : pick(["Great, you worked it out!", "Yay! You kept trying and got it!"]);
     $("card").querySelector(".explain")?.remove();
     $("card").insertAdjacentHTML("beforeend", `<div class="yay">${msg} +${pts} ⭐</div><div class="pop">+${pts}</div>`);
@@ -1180,7 +1291,7 @@ function answer(ok, el) {
   if (tries === 1) { S.miss[k]++; const floor = Math.max(1, startLevel(P.age) - 3); if (S.miss[k] >= 2 && S.levels[k] > floor) { S.levels[k]--; S.miss[k] = 0; } }
   if (fast && cur.options) quickWrong++;
   rememberSession(); renderTop();
-  el.classList.add("shake");
+  el.classList.add("shake"); anim($("iraFace"), "nod");
   if (cur.options) el.classList.add("wrong");
   if (k === "spell") document.querySelectorAll(".slot").forEach((s, i) => s.classList.add(cur.tiles[picked[i]] === cur.word[i] ? "ok" : "bad"));
   const why = k === "spell" ? `Let's sound it out: ${cur.word.split("").join(" · ")}. That spells ${cur.word}. ${TRICKY[cur.word] || ""}` : cur.why;
@@ -1612,7 +1723,7 @@ function drawHouse() {
     checkBadges(); save(); renderTop(); drawHouse(); sndFanfare(); confetti(); speak(`Wow, a ${T2.name}! Let's decorate it.`).catch(() => {}); });
   document.querySelectorAll("[data-buy]").forEach((b) => b.onclick = () => { const it = shopItem(b.dataset.buy); if (S.points < it.p) return;
     S.points -= it.p; S.inventory[it.id] = (S.inventory[it.id] || 0) + 1; addToRoom(it.id, 50, 60);
-    checkBadges(); save(); renderTop(); drawHouse(); tone(880, .2); speak(`You bought a ${it.n}! It's in your ${rooms.find((r) => r[0] === h.room)[1].toLowerCase()}. Drag it where you like.`).catch(() => {});
+    checkBadges(); save(); renderTop(); drawHouse(); sndCoin(); speak(`You bought a ${it.n}! It's in your ${rooms.find((r) => r[0] === h.room)[1].toLowerCase()}. Drag it where you like.`).catch(() => {});
     $("stage")?.scrollIntoView({behavior: "smooth", block: "center"}); });
   document.querySelectorAll("[data-paint]").forEach((b) => b.onclick = () => { const [part, c] = b.dataset.paint.split(":");
     if (h[part] === c) return; if (!S.paints.includes(c)) { if (S.points < PAINT_PRICE) return; S.points -= PAINT_PRICE; S.paints.push(c); }
@@ -1621,7 +1732,9 @@ function drawHouse() {
 
 function addToRoom(id, x, y) {
   const h = houseNow(), list = h.rooms[h.room];
-  list.push({id, x, y, s: 1, f: 0}); sel = list.length - 1; tone(660, .1);
+  list.push({id, x, y, s: 1, f: 0}); sel = list.length - 1; sndThunk();
+  // once it's drawn, the new thing pops into the room
+  requestAnimationFrame(() => { const t = document.querySelector("#stage .thing.sel"); anim(t, "popped"); burst(t, {n: 6, e: ["✨"], spread: 50, size: 18}); });
 }
 
 function renderStage() {
@@ -1659,7 +1772,7 @@ function startMove(e, el) {
     el.style.left = t.x + "%"; el.style.top = t.y + "%"; el.classList.toggle("leaving", ev.clientY > r.bottom + 8); };
   const up = (ev) => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.classList.remove("drag");
     if (ev.clientY > r.bottom + 8) { list.splice(i, 1); sel = -1; tone(330, .12); save(); drawHouse(); return; }
-    save(); };
+    anim(el, "landed"); note(220, .1, {f2: 140, vol: .08}); save(); };
   el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
 }
 
@@ -2589,7 +2702,7 @@ function drawTown() {
   document.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { townPick = townPick === b.dataset.pick ? null : b.dataset.pick; townTool = null; drawTown(); });
   document.querySelectorAll("[data-tbuy]").forEach((b) => b.onclick = () => { const it = bld(b.dataset.tbuy);
     if (!it || it.lv > townLevel() || S.points < it.p) return;
-    S.points -= it.p; T.owned[it.id] = (T.owned[it.id] || 0) + 1; townPick = it.id; townTool = null; save(); renderTop(); sndRight();
+    S.points -= it.p; T.owned[it.id] = (T.owned[it.id] || 0) + 1; townPick = it.id; townTool = null; save(); renderTop(); sndCoin();
     speak(`You bought a ${it.n}! Now tap where to build it.`).catch(() => {}); drawTown(); $("town").scrollIntoView({behavior: "smooth", block: "center"}); });
   document.querySelectorAll(".tc").forEach((c) => c.onclick = () => townTap(+c.dataset.x, +c.dataset.y));
   startWalkers();
@@ -2604,12 +2717,13 @@ function townTap(x, y) {
     T.tiles[key] = {k: String(townPick).startsWith("home:") ? "home" : "b", id: townPick};
     const left = String(townPick).startsWith("home:") ? 0 : townSpare(townPick);
     if (!left) townPick = null;
-    tone(660, .08); tone(990, .1, .06); save();
+    sndThunk(); save();
     const after = townLevel();
+    const landed = () => { const c = document.querySelector(`.tc[data-x="${x}"][data-y="${y}"]`); anim(c?.querySelector(".tbe,.tbh"), "drop"); setTimeout(() => burst(c, {n: 7, e: ["✨", "⭐"], spread: 60, size: 18}), 250); };
     if (after > before) { const got = checkBadges(null); save(); renderTop(); sndFanfare(); confetti();
       speak(`Hooray! Your town grew to level ${after}. ${TOWN_LEVELS[after - 1].size > TOWN_LEVELS[before - 1].size ? "You've got more land, and " : ""}new buildings are unlocked!`).catch(() => {});
-      drawTown(); $("tMsg").textContent = `🎉 Level ${after}! New buildings unlocked in the shop.${got.length ? " New badge: " + got.map((b) => b.n).join(", ") + "!" : ""}`; return; }
-    return drawTown();
+      drawTown(); landed(); $("tMsg").textContent = `🎉 Level ${after}! New buildings unlocked in the shop.${got.length ? " New badge: " + got.map((b) => b.n).join(", ") + "!" : ""}`; return; }
+    drawTown(); landed(); return;
   }
   if (t && t.k === "home") { const i = +t.id.slice(5); if (S.houses[i]) { S.active = i; S.houseView = "home"; save(); return drawHouse(); } }
   if (t && t.k === "b") { const b = bld(t.id); $("tMsg").textContent = `${b.e} ${b.n}. Tap ✋ Move to move it.`; speak(b.n).catch(() => {}); }
@@ -2757,7 +2871,7 @@ function drawBuild(kind) {
   ${partRows}`;
   wireHouseSwitch();
   const redraw = () => { save(); renderTop(); drawBuild(kind); };
-  $("bGo").onclick = () => { const st = $("bstage"); st.classList.remove("going"); void st.offsetWidth; st.classList.add("going"); tone(kind === "car" ? 330 : 660, .25); speak(K.goSay).catch(() => {}); };
+  $("bGo").onclick = () => { const st = $("bstage"); st.classList.remove("going"); void st.offsetWidth; st.classList.add("going"); if (kind === "car") sndVroom(); else sndRobot(); speak(K.goSay).catch(() => {}); };
   document.querySelectorAll("[data-bgo]").forEach((x) => x.onclick = () => { W.active = +x.dataset.bgo; redraw(); });
   document.querySelectorAll("[data-bnew]").forEach((x) => x.onclick = () => {
     const price = W.list.length === 1 ? 0 : BUILD_SLOT_PRICE;
@@ -2766,10 +2880,15 @@ function drawBuild(kind) {
   document.querySelectorAll("[data-bpart]").forEach((x) => x.onclick = () => { const [cat, id] = x.dataset.bpart.split(":"), part = buildPart(kind, cat, id);
     if (b[cat] === id) return;
     if (!ownsPart(kind, cat, id)) { if (S.points < part[3]) return; S.points -= part[3]; W.owned.push(cat + ":" + id); speak(`You got the ${part[1]}!`).catch(() => {}); }
-    b[cat] = id; tone(880, .15); checkBadges(); redraw(); $("bstage")?.scrollIntoView({behavior: "smooth", block: "center"}); });
+    b[cat] = id; sndPop(); checkBadges(); redraw(); partOn(x.dataset.bpart); $("bstage")?.scrollIntoView({behavior: "smooth", block: "center"}); });
   document.querySelectorAll("[data-bpaint]").forEach((x) => x.onclick = () => { const c = x.dataset.bpaint;
     if (b.c === c) return; if (!W.paints.includes(c)) { if (S.points < BUILD_PAINT_PRICE) return; S.points -= BUILD_PAINT_PRICE; W.paints.push(c); }
-    b.c = c; tone(700, .12); redraw(); });
+    b.c = c; sndSplash(); redraw(); partOn(null, c); });
+}
+// a new part or colour: the build does a happy squish, sparkles fly, and the part's button pops
+function partOn(part, paint) {
+  const st = $("bstage"); anim(st?.querySelector("svg"), "boing"); burst(st, {n: 9, e: paint ? ["🎨", "✨", "💧"] : ["✨", "⭐", "💫"], spread: 110});
+  anim(document.querySelector(part ? `[data-bpart="${part}"]` : `[data-bpaint="${paint}"]`), "popin");
 }
 
 // switch between homes, the town, cars and robots
