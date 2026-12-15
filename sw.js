@@ -1,10 +1,10 @@
 /*
   Kids Quiz House offline support.
   Keeps a copy of the game's own files on the device so it works without internet.
-  When online it always tries the newest version first, then falls back to the saved copy.
+  When online it always gets the newest version first (never a stale browser copy), then falls back to the saved copy.
   After changing the list of files, bump VERSION so devices refresh their saved copy.
 */
-const VERSION = "kqh-v9";
+const VERSION = "kqh-v10";
 const FILES = [
   "./", "index.html", "privacy.html", "questions.js", "lessons.js", "telugu.js", "words.js", "manifest.webmanifest", "icon.png", "icon-512.png",
   "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-600-normal.woff2", "fonts/fredoka-latin-700-normal.woff2",
@@ -26,7 +26,9 @@ self.addEventListener("fetch", (e) => {
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
     try {
-      const fresh = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 4000))]);
+      // "no-cache" checks with the server every time (a quick "not changed" answer when nothing is new),
+      // so nobody is stuck on an old copy from the browser's own cache
+      const fresh = await Promise.race([fetch(req.mode === "navigate" ? new Request(req.url, {cache: "no-cache", credentials: "same-origin"}) : new Request(req, {cache: "no-cache"})), new Promise((_, no) => setTimeout(() => no(new Error("slow")), req.mode === "navigate" ? 6000 : 4000))]);
       if (fresh && fresh.ok) cache.put(req, fresh.clone());
       return fresh;
     } catch (err) {
