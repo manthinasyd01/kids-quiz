@@ -1,12 +1,18 @@
 {
+  "id": "/",
   "name": "Kids Quiz House",
   "short_name": "Quiz House",
+  "description": "A read-aloud learning quiz for ages 4 to 12, with lessons, games and a dream house to build.",
+  "lang": "en-AU",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
+  "categories": ["education", "kids", "games"],
   "background_color": "#bfe6ff",
   "theme_color": "#bfe6ff",
   "icons": [
-    {"src": "icon.png", "sizes": "180x180", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {"src": "icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }

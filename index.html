@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kids Quiz House</title>
 <meta name="description" content="A read-aloud learning quiz that mixes cartoon trivia with spelling and maths, and earns stars to build a dream house.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -108,7 +108,7 @@ main{flex:1}
 .item{border:3px solid var(--line);border-radius:18px;background:#fff;padding:10px 6px;text-align:center}
 .item .e{font-size:36px;line-height:1.1}
 .item .n{font:600 14px Fredoka,sans-serif}
-.item .p{font:700 15px Fredoka,sans-serif;color:#b07d00}
+.item .p{font:700 15px Fredoka,sans-serif;color:#8a6100}
 .item.own{border-color:var(--mint);background:var(--mintw)}
 .item:disabled{opacity:.45}
 .sw{display:inline-block;width:18px;height:18px;border-radius:6px;vertical-align:-3px;border:2px solid rgba(0,0,0,.15)}
@@ -124,7 +124,7 @@ h2.sec{font:700 22px Fredoka,sans-serif;margin:18px 0 4px}
 .list{display:grid;gap:8px;margin-top:8px}
 .list div{display:flex;gap:10px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
 .note{font-size:14px;color:var(--ink2);margin-top:12px}
-.pop{position:absolute;right:24px;top:18px;font:700 26px Fredoka,sans-serif;color:#b07d00;animation:pop 1s ease-out forwards;pointer-events:none}
+.pop{position:absolute;right:24px;top:18px;font:700 26px Fredoka,sans-serif;color:#8a6100;animation:pop 1s ease-out forwards;pointer-events:none}
 @keyframes pop{from{transform:translateY(10px);opacity:0}30%{opacity:1}to{transform:translateY(-30px);opacity:0}}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .shake{animation:shake .25s 2}
@@ -217,7 +217,7 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .choices button{border:0;border-radius:999px;padding:9px 14px;font:600 15px Fredoka,sans-serif;color:#fff}
 .alt{display:block;margin:12px auto 0;border:3px solid var(--berry);background:#fff;color:var(--berry2);border-radius:999px;font:700 18px Fredoka,sans-serif;padding:10px 22px}
 .rprog{float:right;font:600 14px Fredoka,sans-serif;color:var(--ink2);margin-top:6px}
-.trick{margin-top:10px;border:0;border-radius:999px;background:#7b5cff;color:#fff;font:600 15px Fredoka,sans-serif;padding:8px 14px}
+.trick{margin-top:10px;border:0;border-radius:999px;background:#6a45f5;color:#fff;font:600 15px Fredoka,sans-serif;padding:8px 14px}
 .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
 .lesson{border:3px solid var(--line);background:#fff;border-radius:18px;padding:12px 10px;text-align:left;display:grid;gap:4px}
 .lesson .e{font-size:34px;line-height:1}.lesson b{font:600 16px/1.2 Fredoka,sans-serif}.lesson small{color:var(--ink2);font-size:13px}
@@ -237,7 +237,7 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .pdots{display:flex;justify-content:center;gap:6px;margin:6px 0}.pdots i{width:10px;height:10px;border-radius:50%;background:#dfe6f3}.pdots i.on{background:var(--berry)}
 .stepnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .stepnav .go{margin:0}
-.end h1{margin-bottom:4px}.end .big{font:700 46px Fredoka,sans-serif;color:#b07d00}
+.end h1{margin-bottom:4px}.end .big{font:700 46px Fredoka,sans-serif;color:#8a6100}
 .newb{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
 .mystery{display:block;margin:12px auto 0;border:0;background:none;font-size:70px;line-height:1;cursor:pointer;animation:wob 1.2s ease-in-out infinite}
 @keyframes wob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -281,7 +281,7 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .gametile{border:3px solid var(--line);background:#fff;border-radius:22px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:0 4px 0 rgba(29,35,64,.08)}
 .gametile .e{font-size:46px;line-height:1.1}.gametile b{font:700 19px Fredoka,sans-serif}.gametile small{color:var(--ink2);font-size:14px;line-height:1.25}
-.gametile i{font-style:normal;font:600 13px Fredoka,sans-serif;color:#b07d00;background:#fff4d1;border-radius:999px;padding:2px 10px;margin-top:2px}
+.gametile i{font-style:normal;font:600 13px Fredoka,sans-serif;color:#8a6100;background:#fff4d1;border-radius:999px;padding:2px 10px;margin-top:2px}
 .gametile.pick{border-color:var(--berry)}
 .gametile:active{transform:translateY(2px)}
 .ghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ghead h2{font:700 22px Fredoka,sans-serif;margin:0;flex:1}
@@ -430,6 +430,19 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 .tthing small{position:absolute;right:4px;bottom:2px;font:700 12px Fredoka,sans-serif;color:#137a48}
 .ghost{position:fixed;z-index:60;font-size:56px;transform:translate(-50%,-60%);pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
 .lvgrid select{font:16px Nunito,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px}
+
+/* ---- Accessibility and usability pass (Dec 2026) ---- */
+/* Visible focus for keyboard, switch and screen-reader users (only shows for keyboard use, not taps) */
+:focus-visible{outline:4px solid #1d2340;outline-offset:3px;box-shadow:0 0 0 7px #ffc531!important;border-radius:inherit}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--berry2);outline-offset:1px;box-shadow:none!important}
+/* Letter tiles: darker orange so white letters are readable (was 2.4:1, now 3.6:1 for large text) */
+.tile{background:#d96600;box-shadow:0 4px 0 #a84f00}
+/* "Make one or pick a friend" tile was too small for its words */
+.chpick .mkav{width:auto!important;min-width:104px;padding:4px 10px!important}
+.chpick .mkav small{font-size:13px}
+/* Keep the bottom tabs in reach on phones, like an app's tab bar */
+.tabs{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:15;background:rgba(191,230,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;padding:6px;box-shadow:0 4px 18px rgba(29,35,64,.14)}
+.tabs button{min-height:52px}
 </style>
 </head>
 <body>
@@ -462,7 +475,7 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 // ================================================================== anonymous usage stats (GoatCounter)
 // Counts visits, device type (from the browser and screen size), how long a visit lasts, which parts are used,
 // and errors. No names, ages, answers or anything typed is ever sent, and no cookies are set.
-const APP_VERSION = "2026-12-15";
+const APP_VERSION = "2026-12-15b";
 const STATS_URL = "https://pavan01.goatcounter.com/count";
 const statsOn = /(^|\.)kidsquizhouse\.com$/.test(location.hostname);
 const statsSent = new Set(), statsStart = Date.now();
@@ -526,8 +539,8 @@ const AV_COLOURS = ["#e0457b", "#7b5cff", "#1fa6e0", "#2bb673", "#ff8a1f", "#c77
 const band = (age) => age <= 6 ? 0 : age <= 8 ? 1 : age <= 10 ? 2 : 3;
 const startLevel = (age) => band(age) * 3 + 1;
 const qRank = (q) => band(q.age) * 3 + (q.d || 1);
-const KIND_INFO = {math: {name: "Maths", colour: "#1fa6e0"}, spell: {name: "Spelling", colour: "#ff8a1f"}, telugu: {name: "Telugu", colour: "#d35400"}};
-const info = (k) => KIND_INFO[k] || TOPICS[k] || {name: k, colour: "#7b5cff"};
+const KIND_INFO = {math: {name: "Maths", colour: "#0a78ab"}, spell: {name: "Spelling", colour: "#c25a00"}, telugu: {name: "Telugu", colour: "#b54700"}};
+const info = (k) => KIND_INFO[k] || TOPICS[k] || {name: k, colour: "#6a45f5"};
 
 // ================================================================== storage: players on this device
 const KEY = "kidsQuizHouse";
@@ -730,8 +743,8 @@ function makeTelugu(skill) {
 // ================================================================== lessons & skills
 const TOPIC_LESSON = window.QUIZ_TOPIC_LESSON || {};
 const lessonById = (id) => LESSONS.find((l) => l.id === id);
-const SUBJECT_INFO = {maths: {name: "Maths", colour: "#1fa6e0"}, spelling: {name: "Spelling", colour: "#ff8a1f"}, telugu: {name: "Telugu", colour: "#d35400"}};
-const subjInfo = (s) => SUBJECT_INFO[s] || TOPICS[s] || {name: s, colour: "#7b5cff"};
+const SUBJECT_INFO = {maths: {name: "Maths", colour: "#0a78ab"}, spelling: {name: "Spelling", colour: "#c25a00"}, telugu: {name: "Telugu", colour: "#b54700"}};
+const subjInfo = (s) => SUBJECT_INFO[s] || TOPICS[s] || {name: s, colour: "#6a45f5"};
 const subjectEnabled = (s) => s === "telugu" ? S.settings.topics.telugu === true : s === "maths" ? S.settings.topics.math !== false : s === "spelling" ? S.settings.topics.spell !== false : S.settings.topics[s] !== false;
 const lessonFits = (l) => P.age >= l.ages[0] - 1 && P.age <= l.ages[1] + 1;
 function lessonFor(topic, text) {
@@ -1020,7 +1033,7 @@ function roundEnd() {
     <div class="big">+${R.stars} ⭐</div>
     ${goalHtml()}
     ${got.length ? `<h2 class="sec" style="margin-top:14px">New badge${got.length > 1 ? "s" : ""}!</h2><div class="newb">${got.map((b) => `<div class="badge2"><div class="e">${b.e}</div><small>${esc(b.n)}</small></div>`).join("")}</div>` : ""}
-    ${mystery ? `<p style="margin-top:14px;font-weight:700">A mystery box! Tap it to open.</p><button class="mystery" id="mystery" aria-label="Open the mystery box">🎁</button><p id="mysteryOut" style="font:700 22px Fredoka,sans-serif;color:#b07d00;min-height:28px"></p>` : ""}
+    ${mystery ? `<p style="margin-top:14px;font-weight:700">A mystery box! Tap it to open.</p><button class="mystery" id="mystery" aria-label="Open the mystery box">🎁</button><p id="mysteryOut" style="font:700 22px Fredoka,sans-serif;color:#8a6100;min-height:28px"></p>` : ""}
     ${back ? `<button class="go" id="backRound">Back to my round</button>` : `<button class="go" id="again">Play another round</button>`}
     <button class="alt" id="toLearn">Learn something new</button>
     <button class="linkbtn" id="toHouse">Spend my stars</button></div>`;
@@ -1303,6 +1316,7 @@ function toggleMic() {
 // ================================================================== avatars
 const AV_ANIMALS = ["🦄", "🐱", "🐶", "🐼", "🦊", "🐰", "🐯", "🐸", "🐵", "🐨", "🐧", "🦁", "🐻", "🐹", "🐙", "🦖", "🐬", "🦋"];
 const AV_BGS = ["#ffd6e0", "#fff1b8", "#d6f5e3", "#dfe3ff", "#ffe0c2", "#c9ecff", "#f3d9ff", "#e8e8e8"];
+const AV_BG_NAMES = ["Pink", "Yellow", "Mint", "Lavender", "Peach", "Sky blue", "Lilac", "Grey"];
 const AV_ACCS = [{e: "", n: "Nothing", p: 0}, {e: "🎀", n: "Bow", p: 0}, {e: "⭐", n: "Star", p: 0}, {e: "🌸", n: "Flower", p: 20}, {e: "🎩", n: "Top hat", p: 40},
   {e: "🕶️", n: "Sunglasses", p: 40}, {e: "🎧", n: "Headphones", p: 50}, {e: "🧢", n: "Cap", p: 50}, {e: "👑", n: "Crown", p: 80}, {e: "🪄", n: "Magic wand", p: 100}, {e: "🚀", n: "Rocket pack", p: 150}];
 function avatarHtml(p, size = 32) {
@@ -1322,7 +1336,7 @@ function avatarScreen(fromNew) {
     <h2 class="sec">My characters</h2>
     <div class="avgrid chpick">${(S.chars || []).map((x) => `<button type="button" data-avch="${x.id}" aria-pressed="${a.ch === x.id}" aria-label="${esc(x.name)}">${charSvg(x, "face")}</button>`).join("")}<button type="button" id="avMake" class="mkav"><span>＋</span><small>${(S.chars || []).length ? "Make or add" : "Make one or pick a friend"}</small></button></div>
     <h2 class="sec">Or an animal</h2><div class="avgrid">${AV_ANIMALS.map((x) => `<button type="button" data-ava="${x}" aria-pressed="${!a.ch && a.a === x}">${x}</button>`).join("")}</div>
-    <h2 class="sec">Colour</h2><div class="avgrid">${AV_BGS.map((c) => `<button type="button" data-avb="${c}" aria-pressed="${a.bg === c}" style="background:${c}" aria-label="Colour"></button>`).join("")}</div>
+    <h2 class="sec">Colour</h2><div class="avgrid">${AV_BGS.map((c) => `<button type="button" data-avb="${c}" aria-pressed="${a.bg === c}" style="background:${c}" aria-label="${AV_BG_NAMES[AV_BGS.indexOf(c)] || "Colour"}"></button>`).join("")}</div>
     <h2 class="sec">Extras</h2><p class="muted" style="margin:0 0 6px">You have ⭐ ${S.points}. Buy an extra once and keep it forever.</p>
     <div class="avgrid acc">${AV_ACCS.map((x) => { const own = !x.p || S.accOwned.includes(x.e);
       return `<button type="button" data-avc="${x.e}" aria-pressed="${a.acc === x.e}" ${!own && S.points < x.p ? "disabled" : ""}><span>${x.e || "✖️"}</span><small>${own ? esc(x.n) : "⭐ " + x.p}</small></button>`; }).join("")}</div>
@@ -2807,6 +2821,61 @@ load();
 document.addEventListener("touchmove", (e) => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, {passive: false});
 if (store.lastId && store.players.some((p) => p.id === store.lastId)) choose(store.lastId); else whoScreen();
 }
+
+// ================================================================== keyboard and focus support
+// Screens are redrawn on every tap. For keyboard and switch users, put focus back on the same button after a redraw,
+// so they don't lose their place. Touch users are not affected.
+(() => {
+  let viaKeys = false, lastKey = null;
+  addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key.startsWith("Arrow") || e.key === "Enter" || e.key === " ") viaKeys = true; }, true);
+  addEventListener("pointerdown", () => { viaKeys = false; }, true);
+  const keyOf = (el) => {
+    if (!el || el === document.body) return null;
+    if (el.id) return "#" + CSS.escape(el.id);
+    for (const a of el.attributes) if (a.name.startsWith("data-")) return `[${a.name}="${CSS.escape(a.value)}"]`;
+    return null;
+  };
+  document.addEventListener("focusin", (e) => { const k = keyOf(e.target); if (k) lastKey = k; });
+  let queued = false;
+  const restore = () => {
+    queued = false;
+    if (!viaKeys || !lastKey) return;
+    const a = document.activeElement;
+    if (a && a !== document.body && document.contains(a)) return;
+    const el = document.querySelector(lastKey);
+    if (el && !el.disabled && el.offsetParent !== null) el.focus({preventScroll: true});
+  };
+  new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(restore); } })
+    .observe(document.querySelector("main"), {childList: true, subtree: true});
+
+  // Physical keyboard: number keys, Backspace and Enter on the maths pad; letters on spelling tiles; 1 to 4 for picture answers
+  const click = (el) => { if (el && !el.disabled) { el.click(); return true; } return false; };
+  addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const t = e.target instanceof Element ? e.target : null;
+    if (t && (t.matches("input,textarea,select") || t.isContentEditable)) return;
+    if (document.querySelector(".pip:not([hidden]), .recwiz")) return;
+    const play = document.getElementById("v-play");
+    if (!play || play.hidden) return;
+    const k = e.key;
+    const onButton = !!(t && t.matches("button"));
+    if (document.querySelector("#card .pad")) {
+      if (/^[0-9.]$/.test(k) && click(document.querySelector(`#card .pad [data-k="${k}"]`))) e.preventDefault();
+      else if (k === "Backspace" && click(document.querySelector('#card .pad [data-k="del"]'))) e.preventDefault();
+      else if (k === "Enter" && !onButton && click(document.getElementById("check"))) e.preventDefault();
+      return;
+    }
+    if (document.querySelector("#card .tiles")) {
+      if (/^[a-z]$/i.test(k)) {
+        const tile = [...document.querySelectorAll("#card .tiles .tile:not(.used)")].find((x) => x.textContent.trim().toLowerCase() === k.toLowerCase());
+        if (click(tile)) e.preventDefault();
+      } else if (k === "Backspace" && click(document.getElementById("undo"))) e.preventDefault();
+      else if (k === "Enter" && !onButton && click(document.getElementById("check"))) e.preventDefault();
+      return;
+    }
+    if (/^[1-4]$/.test(k) && !onButton && click(document.querySelector(`#card .opts .opt[data-i="${+k - 1}"]`))) e.preventDefault();
+  });
+})();
 </script>
 </body>
 </html>

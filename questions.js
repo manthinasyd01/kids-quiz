@@ -5,14 +5,14 @@
   To add questions, copy a line and change it. Keep answers short so they fit on the buttons.
 */
 window.QUIZ_TOPICS = {
-  science:   {name: "Science",   colour: "#2bb673"},
-  geography: {name: "Geography", colour: "#1fa6e0"},
+  science:   {name: "Science",   colour: "#17844f"},
+  geography: {name: "Geography", colour: "#0a78ab"},
   space:     {name: "Space",     colour: "#3d4ab8"},
-  animals:   {name: "Animals",   colour: "#c77d1a"},
+  animals:   {name: "Animals",   colour: "#9a5d0c"},
   chemistry: {name: "Chemistry", colour: "#d63384"},
   history:   {name: "History",   colour: "#8a5a3c"},
-  words:     {name: "Words",     colour: "#e0457b"},
-  shows:     {name: "Show time", colour: "#7b5cff"},
+  words:     {name: "Words",     colour: "#c8336a"},
+  shows:     {name: "Show time", colour: "#6a45f5"},
 };
 
 window.QUIZ_BANK = {
