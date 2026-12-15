@@ -1,0 +1,23 @@
+{
+  "name": "kids-quiz-house-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "iOS and Android app wrapper for Kids Quiz House (the game files in the folder above)",
+  "scripts": {
+    "web": "node scripts/copy-web.mjs",
+    "sync": "node scripts/copy-web.mjs && cap sync",
+    "android": "node scripts/copy-web.mjs && cap sync android && cap open android",
+    "ios": "node scripts/copy-web.mjs && cap sync ios && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "8.0.2",
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/ios": "8.7.1",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1"
+  }
+}

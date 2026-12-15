@@ -1,0 +1,18 @@
+{
+  "appId": "com.kidsquizhouse.app",
+  "appName": "Kids Quiz House",
+  "webDir": "www",
+  "backgroundColor": "#bfe6ff",
+  "loggingBehavior": "debug",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#bfe6ff",
+    "limitsNavigationsToAppBoundDomains": false,
+    "preferredContentMode": "mobile"
+  }
+}

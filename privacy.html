@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy and security · Kids Quiz House</title>
-<meta name="description" content="How Kids Quiz House handles children's information: everything stays on the device, with no accounts, ads, tracking or analytics.">
+<meta name="description" content="How Kids Quiz House handles children's information: everything stays on the device, with no accounts, ads or tracking.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="icon.png">
@@ -40,7 +40,7 @@ a{color:var(--berry);font-weight:800}
       <ul>
         <li>Everything a child does in the game is saved only on the device they play on.</li>
         <li>No names, ages, answers or progress are ever sent anywhere. We can't see anyone's progress.</li>
-        <li>No accounts, passwords, ads, in-app purchases or cookies. We count visits anonymously so we know the game is working (see "Anonymous visit counts").</li>
+        <li>No accounts, passwords, ads, in-app purchases or cookies. The website counts visits anonymously so we know the game is working (see "Anonymous visit counts"). The apps send nothing at all.</li>
         <li>The game loads no code, fonts or images from other websites, and works offline after the first visit.</li>
       </ul>
     </div>
@@ -56,8 +56,8 @@ a{color:var(--berry);font-weight:800}
     </ul>
     <p>This information never leaves the device unless a grown-up makes a backup (see below). It is not shared, sold or used for advertising.</p>
 
-    <h2>Anonymous visit counts</h2>
-    <p>To see how many people play, on which kinds of device, and whether anything goes wrong, the game sends a few anonymous counts to <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, a privacy-friendly statistics service. It uses no cookies and doesn't track anyone across websites. The counts are:</p>
+    <h2>Anonymous visit counts (website only)</h2>
+    <p>On the website kidsquizhouse.com, to see how many people play, on which kinds of device, and whether anything goes wrong, the game sends a few anonymous counts to <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, a privacy-friendly statistics service. It uses no cookies and doesn't track anyone across websites. The counts are:</p>
     <ul>
       <li>that the game was opened, with the screen width, and the browser and kind of device (phone, tablet or computer)</li>
       <li>roughly how long the visit lasted, in bands such as "5 to 15 minutes"</li>
@@ -65,6 +65,16 @@ a{color:var(--berry);font-weight:800}
       <li>short error messages if something in the game breaks, with any numbers and quoted text removed</li>
     </ul>
     <p>No names, ages, answers, typed text, recordings or progress are ever included. GoatCounter sees the device's IP address when a count arrives, like any website, and doesn't store it.</p>
+
+    <h2>The iPhone, iPad and Android apps</h2>
+    <p>The Kids Quiz House apps are the same game, with every file built in. They work the same way as the website, with these differences:</p>
+    <ul>
+      <li>The apps send no visit counts or any other information anywhere. They contain no analytics, advertising or tracking code, and never contact our website or anyone else's.</li>
+      <li>Progress is saved inside the app on that device. Deleting the app deletes it, so make a backup first (Grown-ups area → Backup). In the apps, "Save as a file" opens the device's share sheet, so you choose where the backup goes.</li>
+      <li>Reading aloud uses the voice clips built into the app, and the device's own text-to-speech for anything else. On Android that's the device's text-to-speech engine (usually Google's), which works on the device.</li>
+      <li>The app asks for microphone permission only when the microphone is first tapped, to talk to Ira or to record Telugu words. The microphone help may not be available in the Android app.</li>
+      <li>Apple and Google see that the app was downloaded, under their own privacy policies, as with any app. We don't receive any information about who downloaded it.</li>
+    </ul>
 
     <h2>Talking to Ira (the microphone)</h2>
     <p>The Help screen has an optional microphone button. When a child taps it, the device's built-in speech recognition turns what they say into text. On iPads and iPhones this is Apple's dictation service, which may process the audio on Apple's servers, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Only the resulting text is used, and it stays on the device. The microphone is only used after a tap, and the browser asks permission first. To avoid it completely, turn off the Help button in the Grown-ups area, or decline microphone access.</p>
@@ -86,13 +96,14 @@ a{color:var(--berry);font-weight:800}
     <ul>
       <li>To remove one child: Grown-ups area → Remove [name] from this device.</li>
       <li>To remove everything: clear this website's data in the browser settings. On an iPad, that's Settings → Apps → Safari → Advanced → Website Data, then remove kidsquizhouse.com. Deleting the Home Screen icon also removes its saved data.</li>
+      <li>In the apps: delete the app to remove everything it saved.</li>
     </ul>
 
     <h2>Security</h2>
     <ul>
       <li>The site is served only over HTTPS (the padlock), so the game files can't be read or changed on the way to the device.</li>
       <li>The game is a plain set of files hosted on GitHub Pages. There is no database, login or server that could be hacked to expose children's information, because none is collected.</li>
-      <li>A strict content security policy stops the game loading code from anywhere else. The only outside address it may contact is the anonymous visit counter.</li>
+      <li>A strict content security policy stops the game loading code from anywhere else. The only outside address the website may contact is the anonymous visit counter. The apps contact none.</li>
       <li>Domain records are managed with Cloudflare, without passing traffic through their proxy.</li>
       <li>The Grown-ups area is behind a times-table question. It's a child lock to stop accidental changes, not a security password.</li>
     </ul>
@@ -102,14 +113,18 @@ a{color:var(--berry);font-weight:800}
     <ul>
       <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> hosts the game files.</li>
       <li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides the domain name.</li>
-      <li><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> keeps the anonymous visit counts.</li>
+      <li><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> keeps the website's anonymous visit counts.</li>
+      <li><a href="https://www.apple.com/legal/privacy/">Apple</a> and <a href="https://policies.google.com/privacy">Google</a> distribute the apps through their app stores.</li>
     </ul>
 
     <h2>Children</h2>
-    <p>Kids Quiz House is made for children aged about 4 to 12, to be set up and supervised by a parent or carer. It asks only for a first name and age, so a nickname is fine. There are no chats with other people, no links to social media, and nothing to buy.</p>
+    <p>Kids Quiz House is made for children aged about 4 to 12, to be set up and supervised by a parent or carer. It asks only for a first name and age, so a nickname is fine. There are no chats with other people, no links to social media, and nothing to buy. Neither the website nor the apps knowingly collect personal information from children: names and ages stay on the device.</p>
 
     <h2>Credits</h2>
     <p class="muted">Fonts: Fredoka and Nunito, used under the SIL Open Font License 1.1 and served from this site.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: CONTACT_EMAIL</p>
 
     <h2>Changes</h2>
     <p>If how the game handles information changes, this page will be updated and the date at the top changed.</p>

@@ -1,0 +1,58 @@
+# Builds test copies of the iPhone/iPad and Android apps from the game files.
+# Runs on every push that changes the game or the app folder (not on the website alone), and from the Actions tab.
+# It does NOT publish anything to a store: store builds need signing keys, added later as repository secrets.
+name: Mobile app test builds
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, mobile-apps]
+    paths: ["app/**", "*.html", "*.js", "voice/**", ".github/workflows/mobile-apps.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - name: Copy the game into the app
+        working-directory: app
+        run: npm ci && npm run sync -- android
+      - name: Build (debug APK to try on a phone, unsigned AAB to check the store build)
+        working-directory: app/android
+        run: ./gradlew --no-daemon assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kids-quiz-house-android
+          path: |
+            app/android/app/build/outputs/apk/debug/app-debug.apk
+            app/android/app/build/outputs/bundle/release/app-release.aab
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json}
+      - name: Copy the game into the app
+        working-directory: app
+        run: npm ci && npm run sync -- ios
+      - name: Build for the iPhone simulator (no signing needed)
+        working-directory: app/ios/App
+        run: |
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kids-quiz-house-ios-simulator
+          path: app/ios/App/build/Build/Products/Debug-iphonesimulator/App.app
