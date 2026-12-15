@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kids Quiz House</title>
 <meta name="description" content="A read-aloud learning quiz that mixes cartoon trivia with spelling and maths, and earns stars to build a dream house.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -108,7 +108,7 @@ main{flex:1}
 .item{border:3px solid var(--line);border-radius:18px;background:#fff;padding:10px 6px;text-align:center}
 .item .e{font-size:36px;line-height:1.1}
 .item .n{font:600 14px Fredoka,sans-serif}
-.item .p{font:700 15px Fredoka,sans-serif;color:#8a6100}
+.item .p{font:700 15px Fredoka,sans-serif;color:#b07d00}
 .item.own{border-color:var(--mint);background:var(--mintw)}
 .item:disabled{opacity:.45}
 .sw{display:inline-block;width:18px;height:18px;border-radius:6px;vertical-align:-3px;border:2px solid rgba(0,0,0,.15)}
@@ -124,7 +124,7 @@ h2.sec{font:700 22px Fredoka,sans-serif;margin:18px 0 4px}
 .list{display:grid;gap:8px;margin-top:8px}
 .list div{display:flex;gap:10px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
 .note{font-size:14px;color:var(--ink2);margin-top:12px}
-.pop{position:absolute;right:24px;top:18px;font:700 26px Fredoka,sans-serif;color:#8a6100;animation:pop 1s ease-out forwards;pointer-events:none}
+.pop{position:absolute;right:24px;top:18px;font:700 26px Fredoka,sans-serif;color:#b07d00;animation:pop 1s ease-out forwards;pointer-events:none}
 @keyframes pop{from{transform:translateY(10px);opacity:0}30%{opacity:1}to{transform:translateY(-30px);opacity:0}}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .shake{animation:shake .25s 2}
@@ -217,7 +217,7 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .choices button{border:0;border-radius:999px;padding:9px 14px;font:600 15px Fredoka,sans-serif;color:#fff}
 .alt{display:block;margin:12px auto 0;border:3px solid var(--berry);background:#fff;color:var(--berry2);border-radius:999px;font:700 18px Fredoka,sans-serif;padding:10px 22px}
 .rprog{float:right;font:600 14px Fredoka,sans-serif;color:var(--ink2);margin-top:6px}
-.trick{margin-top:10px;border:0;border-radius:999px;background:#6a45f5;color:#fff;font:600 15px Fredoka,sans-serif;padding:8px 14px}
+.trick{margin-top:10px;border:0;border-radius:999px;background:#7b5cff;color:#fff;font:600 15px Fredoka,sans-serif;padding:8px 14px}
 .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
 .lesson{border:3px solid var(--line);background:#fff;border-radius:18px;padding:12px 10px;text-align:left;display:grid;gap:4px}
 .lesson .e{font-size:34px;line-height:1}.lesson b{font:600 16px/1.2 Fredoka,sans-serif}.lesson small{color:var(--ink2);font-size:13px}
@@ -237,7 +237,7 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .pdots{display:flex;justify-content:center;gap:6px;margin:6px 0}.pdots i{width:10px;height:10px;border-radius:50%;background:#dfe6f3}.pdots i.on{background:var(--berry)}
 .stepnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .stepnav .go{margin:0}
-.end h1{margin-bottom:4px}.end .big{font:700 46px Fredoka,sans-serif;color:#8a6100}
+.end h1{margin-bottom:4px}.end .big{font:700 46px Fredoka,sans-serif;color:#b07d00}
 .newb{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
 .mystery{display:block;margin:12px auto 0;border:0;background:none;font-size:70px;line-height:1;cursor:pointer;animation:wob 1.2s ease-in-out infinite}
 @keyframes wob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -281,7 +281,7 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .gametile{border:3px solid var(--line);background:#fff;border-radius:22px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:0 4px 0 rgba(29,35,64,.08)}
 .gametile .e{font-size:46px;line-height:1.1}.gametile b{font:700 19px Fredoka,sans-serif}.gametile small{color:var(--ink2);font-size:14px;line-height:1.25}
-.gametile i{font-style:normal;font:600 13px Fredoka,sans-serif;color:#8a6100;background:#fff4d1;border-radius:999px;padding:2px 10px;margin-top:2px}
+.gametile i{font-style:normal;font:600 13px Fredoka,sans-serif;color:#b07d00;background:#fff4d1;border-radius:999px;padding:2px 10px;margin-top:2px}
 .gametile.pick{border-color:var(--berry)}
 .gametile:active{transform:translateY(2px)}
 .ghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ghead h2{font:700 22px Fredoka,sans-serif;margin:0;flex:1}
@@ -430,65 +430,6 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 .tthing small{position:absolute;right:4px;bottom:2px;font:700 12px Fredoka,sans-serif;color:#137a48}
 .ghost{position:fixed;z-index:60;font-size:56px;transform:translate(-50%,-60%);pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
 .lvgrid select{font:16px Nunito,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px}
-
-/* ---- Accessibility and usability pass (Dec 2026) ---- */
-/* Visible focus for keyboard, switch and screen-reader users (only shows for keyboard use, not taps) */
-:focus-visible{outline:4px solid #1d2340;outline-offset:3px;box-shadow:0 0 0 7px #ffc531!important;border-radius:inherit}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--berry2);outline-offset:1px;box-shadow:none!important}
-/* Letter tiles: darker orange so white letters are readable (was 2.4:1, now 3.6:1 for large text) */
-.tile{background:#d96600;box-shadow:0 4px 0 #a84f00}
-/* "Make one or pick a friend" tile was too small for its words */
-.chpick .mkav{width:auto!important;min-width:104px;padding:4px 10px!important}
-.chpick .mkav small{font-size:13px}
-/* Keep the bottom tabs in reach on phones, like an app's tab bar */
-.tabs{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:15;background:rgba(191,230,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;padding:6px;box-shadow:0 4px 18px rgba(29,35,64,.14)}
-.tabs button{min-height:52px}
-
-/* ---- Fun pass (Dec 2026): springy buttons, bounces and little celebrations ---- */
-/* Springy press: buttons squish a little when pressed and spring back with a tiny overshoot */
-.opt,.go,.btn,.alt,.item,.hcard,.tile,.key,.gametile,.hubtile,.tabs button,.hswitch button,.chopt,.tpal,.lesson,.who button,.ages button,.avgrid button,.roomtabs button,.chcats button,.tc,.sfx{transition:transform .32s cubic-bezier(.34,1.7,.5,1)}
-.opt:active:not(:disabled),.go:active:not(:disabled),.btn:active:not(:disabled),.alt:active,.item:active:not(:disabled),.hcard:active,.tile:active,.key:active,.gametile:active,.hubtile:active,.tabs button:active,.hswitch button:active,.chopt:active,.tpal:active,.lesson:active,.who button:active,.ages button:active,.avgrid button:active:not(:disabled),.roomtabs button:active,.chcats button:active,.sfx:active{transform:scale(.93);transition-duration:.06s}
-.tc:active{transform:scale(.9);transition-duration:.06s}
-/* Squash-and-stretch bounce (right answer, a new part on a car or robot) */
-@keyframes boing{0%{transform:scale(1)}25%{transform:scale(1.12,.9)}45%{transform:scale(.94,1.08)}65%{transform:scale(1.04,.97)}85%{transform:scale(.99,1.01)}100%{transform:scale(1)}}
-.boing{animation:boing .6s ease-out}
-.bstage svg.boing{transform-origin:50% 85%}
-/* Pop in: things that appear grow from small with a little overshoot */
-@keyframes popin{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.15);opacity:1}80%{transform:scale(.95)}100%{transform:scale(1)}}
-.popin{animation:popin .5s cubic-bezier(.34,1.56,.64,1) both}
-/* A house thing that is dropped settles with a soft squish (uses scale so the flip stays) */
-@keyframes settle{0%{scale:1 1}35%{scale:1.1 .9}65%{scale:.96 1.05}100%{scale:1 1}}
-.thing.landed>span{animation:settle .4s ease-out;transform-origin:50% 90%}
-.thing.popped>span{animation:popin .5s cubic-bezier(.34,1.56,.64,1) both}
-/* Town buildings drop in from just above and bounce on the grass */
-@keyframes drop{0%{transform:translateY(-60%) scale(.6);opacity:0}55%{transform:translateY(4%) scale(1.08,.92);opacity:1}75%{transform:translateY(-4%) scale(.97,1.04)}100%{transform:none}}
-.tc .tbe.drop,.tc .tbh.drop{animation:drop .55s ease-out both}
-/* The "You got it!" message pops in */
-.yay{animation:popin .45s cubic-bezier(.34,1.56,.64,1) both}
-/* Ira nods along on a wrong answer: "nearly, try again!" */
-@keyframes nod{20%{transform:translateY(3px) rotate(-4deg)}45%{transform:translateY(-2px) rotate(3deg)}70%{transform:translateY(2px)}}
-.iraface.nod{animation:nod .7s ease-in-out}
-/* Round complete: the stars total and new badges bounce in one after another */
-.end .big{animation:popin .6s .25s cubic-bezier(.34,1.56,.64,1) both}
-.end .newb .badge2{animation:popin .5s cubic-bezier(.34,1.56,.64,1) both}
-.end .newb .badge2:nth-child(1){animation-delay:.55s}.end .newb .badge2:nth-child(2){animation-delay:.75s}.end .newb .badge2:nth-child(3){animation-delay:.95s}.end .newb .badge2:nth-child(n+4){animation-delay:1.1s}
-@keyframes hop{0%,100%{transform:none}30%{transform:translateY(-14px) rotate(-4deg)}55%{transform:translateY(0) scale(1.05,.95)}75%{transform:translateY(-5px)}}
-.end>div:first-child{animation:hop .8s .1s ease-out 2}
-/* The star counter bumps when stars go up */
-@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.22)}65%{transform:scale(.95)}100%{transform:scale(1)}}
-.stars.bump{animation:bump .45s ease-out}
-/* Bursts of stars and sparkles from where something good happened */
-.burst{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:55}
-.burst i{position:absolute;left:0;top:0;font-style:normal;font-size:var(--sz,22px);line-height:1;transform:translate(-50%,-50%);animation:fly .75s cubic-bezier(.2,.8,.3,1) forwards;will-change:transform,opacity}
-@keyframes fly{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
-/* Sound effects on/off switch in the top bar */
-.sfx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);box-shadow:0 2px 0 rgba(29,35,64,.12);display:grid;place-items:center;font-size:21px;line-height:1;padding:0}
-.sfx[aria-pressed=false]{background:#eef1f8}
-@media (prefers-reduced-motion:reduce){
-  .opt,.go,.btn,.alt,.item,.hcard,.tile,.key,.gametile,.hubtile,.tabs button,.hswitch button,.chopt,.tpal,.lesson,.who button,.ages button,.avgrid button,.roomtabs button,.chcats button,.tc,.sfx{transition:none}
-  .boing,.popin,.thing.landed>span,.thing.popped>span,.tc .tbe.drop,.tc .tbh.drop,.yay,.iraface.nod,.end .big,.end .newb .badge2,.end>div:first-child,.stars.bump{animation:none!important}
-  .burst{display:none}
-}
 </style>
 </head>
 <body>
@@ -498,7 +439,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <span class="offline" id="offline" hidden role="img" aria-label="Playing offline" title="Playing offline"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 18h10a4 4 0 00.6-7.96A6 6 0 006.3 8.6 4.7 4.7 0 007 18z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
     <button class="player" id="playerChip" hidden aria-label="Switch player"></button>
     <div class="stars" id="starsBox" hidden aria-label="Stars"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc531" stroke="#e0a100" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="points">0</span></div>
-    <button class="sfx" id="sfxBtn" type="button" aria-pressed="true" aria-label="Sound effects" title="Sound effects on or off"><span aria-hidden="true">🔊</span></button>
   </div>
 
   <main>
@@ -522,7 +462,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 // ================================================================== anonymous usage stats (GoatCounter)
 // Counts visits, device type (from the browser and screen size), how long a visit lasts, which parts are used,
 // and errors. No names, ages, answers or anything typed is ever sent, and no cookies are set.
-const APP_VERSION = "2026-12-15c";
+const APP_VERSION = "2026-12-15-voice";
 const STATS_URL = "https://pavan01.goatcounter.com/count";
 const statsOn = /(^|\.)kidsquizhouse\.com$/.test(location.hostname);
 const statsSent = new Set(), statsStart = Date.now();
@@ -563,7 +503,6 @@ addEventListener("unhandledrejection", (e) => statError("crash", e.reason && (e.
 <script src="lessons.js"></script>
 <script src="telugu.js"></script>
 <script src="words.js"></script>
-<script src="voice/clips.js"></script>
 <script>
 {
 // ================================================================== helpers
@@ -587,8 +526,8 @@ const AV_COLOURS = ["#e0457b", "#7b5cff", "#1fa6e0", "#2bb673", "#ff8a1f", "#c77
 const band = (age) => age <= 6 ? 0 : age <= 8 ? 1 : age <= 10 ? 2 : 3;
 const startLevel = (age) => band(age) * 3 + 1;
 const qRank = (q) => band(q.age) * 3 + (q.d || 1);
-const KIND_INFO = {math: {name: "Maths", colour: "#0a78ab"}, spell: {name: "Spelling", colour: "#c25a00"}, telugu: {name: "Telugu", colour: "#b54700"}};
-const info = (k) => KIND_INFO[k] || TOPICS[k] || {name: k, colour: "#6a45f5"};
+const KIND_INFO = {math: {name: "Maths", colour: "#1fa6e0"}, spell: {name: "Spelling", colour: "#ff8a1f"}, telugu: {name: "Telugu", colour: "#d35400"}};
+const info = (k) => KIND_INFO[k] || TOPICS[k] || {name: k, colour: "#7b5cff"};
 
 // ================================================================== storage: players on this device
 const KEY = "kidsQuizHouse";
@@ -655,93 +594,121 @@ function wireVoicePicker() {
   fillVoices();
   $("vRate").value = vPref.rate || 1; $("vPitch").value = vPref.pitch || 1.1;
   $("vSel").onchange = (e) => { vPref.name = e.target.value; saveVPref(); pickVoice(); };
-  if ($("vNatural")) $("vNatural").onchange = (e) => { vPref.natural = e.target.checked; saveVPref(); };
+  $("vKind").onchange = (e) => { vPref.device = e.target.value === "device"; saveVPref(); hush(); $("vSelRow").hidden = !vPref.device; $("vPitch").closest("label").hidden = !vPref.device; };
+  $("vPitch").closest("label").hidden = !vPref.device;
   $("vRate").onchange = (e) => { vPref.rate = +e.target.value; saveVPref(); };
   $("vPitch").onchange = (e) => { vPref.pitch = +e.target.value; saveVPref(); };
   $("vTest").onclick = () => { const was = S.settings.read; S.settings.read = true; speak(`Hi ${P.name}! I'm Ira the unicorn. Let's learn something amazing today!`).catch(() => {}); S.settings.read = was; };
-  // with the natural voice on, "Hi <name>!" is the device voice and the rest is the natural one, so both can be heard
-}
-// ---------- natural voice: clips made ahead of time (voice/*.mp3, see tools/voice); the device's voice reads anything else
-// A clip belongs to one sentence. voiceKey/voiceId/sentences must match tools/voice/harvest.mjs.
-const CLIPS = new Set(window.KQH_CLIPS || []);
-const voiceKey = (s) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/\+/g, " plus ").replace(/[−–]/g, " minus ").replace(/×/g, " times ").replace(/÷/g, " divided by ").replace(/=/g, " equals ")
-  .replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/'(?!\p{L})|(?<!\p{L})'/gu, " ").replace(/\s+/g, " ").trim();
-function voiceId(s) { let h = 0x811c9dc5; for (const ch of voiceKey(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); }
-const sentences = (t) => (t.match(/[^.!?]+[.!?]*["')]*\s*/g) || [t]).map((x) => x.trim()).filter(Boolean);
-const naturalOn = () => CLIPS.size > 0 && vPref.natural !== false;
-const voiceMissing = window.kqhVoiceMissing = new Set(); // lines read by the device voice this visit (for adding clips later)
-function clipFor(t) { if (!naturalOn()) return null; const id = voiceId(t); if (CLIPS.has(id)) return "voice/" + id + ".mp3"; voiceMissing.add(t); return null; }
-const vAudio = typeof Audio === "function" ? new Audio() : null;
-if (vAudio) vAudio.preload = "auto";
-// iPad Safari only lets a page play sound by itself after a tap has started it once
-let vUnlocked = false;
-function unlockVoice() {
-  if (vUnlocked || !vAudio || !naturalOn()) return; vUnlocked = true;
-  try { vAudio.src = "voice/silence.mp3"; const p = vAudio.play(); if (p) p.catch(() => { vUnlocked = false; }); } catch (e) { vUnlocked = false; }
-}
-addEventListener("pointerdown", unlockVoice, true); addEventListener("keydown", unlockVoice, true);
-let voiceGen = 0;
-function stopVoice() { voiceGen++; try { synth && synth.cancel(); } catch (e) {} try { if (vAudio && !vAudio.paused) vAudio.pause(); } catch (e) {} }
-// clips are fetched as a whole file and played from memory: iPad Safari's ranged audio requests don't mix well with the offline copy
-const clipMem = new Map();
-function clipBlob(url) {
-  if (clipMem.has(url)) { const p = clipMem.get(url); clipMem.delete(url); clipMem.set(url, p); return p; }
-  const p = fetch(url).then((r) => r.ok ? r.blob() : null).then((b) => b && b.size ? URL.createObjectURL(b) : null).catch(() => null);
-  p.then((u) => { if (!u) clipMem.delete(url); });
-  clipMem.set(url, p);
-  if (clipMem.size > 40) { const [k, old] = clipMem.entries().next().value; clipMem.delete(k); old.then((u) => u && setTimeout(() => URL.revokeObjectURL(u), 30000)); }
-  return p;
-}
-async function playClip(url, rate, gen) {
-  const src = await clipBlob(url);
-  if (!src || !vAudio || gen !== voiceGen) return !!src && gen !== voiceGen;
-  return new Promise((res) => {
-    let done = false; const end = (ok) => { if (done) return; done = true; clearTimeout(guard); vAudio.onended = vAudio.onerror = null; res(ok); };
-    const guard = setTimeout(() => end(true), 12000);
-    try {
-      vAudio.onended = () => end(true); vAudio.onerror = () => end(false);
-      vAudio.src = src; vAudio.playbackRate = Math.min(1.6, Math.max(0.7, rate / 0.95 * (vPref.rate || 1)));
-      try { vAudio.preservesPitch = true; } catch (e) {}
-      const p = vAudio.play(); if (p) p.catch(() => end(false));
-    } catch (e) { end(false); }
-  });
-}
-function sayPart(t, rate, gen) {
-  return new Promise((res) => {
-    if (!synth || gen !== voiceGen) return res();
-    try {
-      const u = new SpeechSynthesisUtterance(t);
-      if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "en-AU"; u.rate = rate * (vPref.rate || 1); u.pitch = vPref.pitch || 1.1;
-      u.onend = u.onerror = () => { clearTimeout(g); res(); };
-      const g = setTimeout(res, 1500 + t.length * 110 / (vPref.rate || 1));
-      synth.speak(u);
-    } catch (e) { res(); }
-  });
 }
 // Ira bounces while anyone is talking
 let talkT = null;
-const voiceBusy = () => (synth && (synth.speaking || synth.pending)) || (vAudio && !vAudio.paused && !vAudio.ended && /^blob:/.test(vAudio.src));
 function markTalking() {
   document.body.classList.add("talking"); clearInterval(talkT);
-  let quiet = 0; talkT = setInterval(() => { if (voiceBusy()) quiet = 0; else if (++quiet > 2) { document.body.classList.remove("talking"); clearInterval(talkT); } }, 200);
+  let quiet = 0; talkT = setInterval(() => { if (VOICE.busy || (synth && (synth.speaking || synth.pending))) quiet = 0; else if (++quiet > 2) { document.body.classList.remove("talking"); clearInterval(talkT); } }, 200);
 }
+// turn text into the words that are spoken, then into lookup keys for the recorded voice
+function vText(t) {
+  return String(t).replace(/[ఀ-౿]+/g, "").replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/…/g, "...")
+    .replace(/(\d),(\d{3})\b/g, "$1$2").replace(/(\d)\.(\d)/g, "$1 point $2").replace(/(\d)\s*\/\s*(\d)/g, "$1 over $2")
+    .replace(/²/g, " squared").replace(/(\d)\s*%/g, "$1 percent").replace(/\s*\+\s*/g, " plus ").replace(/\s*−\s*/g, " take away ")
+    .replace(/(\d)\s+-\s+(\d)/g, "$1 take away $2").replace(/\s*×\s*/g, " times ").replace(/\s*÷\s*/g, " divided by ")
+    .replace(/\s*=\s*\?/g, "").replace(/\s*=\s*/g, " equals ").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
+}
+const vKey = (t) => String(t).toLowerCase().replace(/[^a-z0-9']+/g, " ").replace(/(^| )'+|'+( |$)/g, " ").replace(/\s+/g, " ").trim();
+const vSentences = (t) => (vText(t).match(/[^.!?]+[.!?]*["')]*\s*/g) || [vText(t)]).map((s) => s.trim()).filter((s) => /[a-z0-9]/i.test(s));
+// ================================================================== Ira's recorded voice
+// Every sentence the game says is looked up in voice/index.json. Whole sentences were recorded where possible;
+// other sentences are joined from recorded pieces (numbers, phrases, names of things). Anything that isn't
+// recorded falls back to the device's own voice. Grown-ups can switch to the device voice in the Grown-ups tab.
+const VOICE = {idx: null, loading: null, packs: {}, playing: [], busy: false};
+const useClips = () => !vPref.device;
+function vIndex() {
+  if (!VOICE.loading) VOICE.loading = fetch("voice/index.json").then((r) => r.ok ? r.json() : null).then((j) => (VOICE.idx = j)).catch(() => { VOICE.loading = null; return null; });
+  return VOICE.loading;
+}
+function vPack(i) {
+  return VOICE.packs[i] || (VOICE.packs[i] = fetch("voice/" + VOICE.idx.packs[i]).then((r) => { if (!r.ok) throw new Error("voice pack " + r.status); return r.arrayBuffer(); })
+    .catch((e) => { delete VOICE.packs[i]; throw e; }));
+}
+const vDecoded = new Map();
+async function vBuffer(key) {
+  if (vDecoded.has(key)) return vDecoded.get(key);
+  const [p, off, len] = VOICE.idx.clips[key], buf = await vPack(p);
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  const ab = await new Promise((res, rej) => { const pr = actx.decodeAudioData(buf.slice(off, off + len), res, rej); if (pr && pr.catch) pr.catch(rej); });
+  if (vDecoded.size > 300) vDecoded.delete(vDecoded.keys().next().value);
+  vDecoded.set(key, ab); return ab;
+}
+// the fewest recorded pieces that cover the sentence, or null if something isn't recorded
+function vPlan(sentence) {
+  const C = VOICE.idx && VOICE.idx.clips; if (!C) return null;
+  let k = vKey(sentence);
+  const nm = P && vKey(P.name);
+  if (nm) k = (" " + k + " ").split(" " + nm + " ").join(" ").replace(/\s+/g, " ").trim();
+  if (!k) return [];
+  if (C[k]) return [k];
+  const w = k.split(" "), n = w.length, best = new Array(n + 1).fill(null); best[0] = [];
+  for (let i = 0; i < n; i++) {
+    if (!best[i]) continue;
+    for (let j = Math.min(n, i + 16); j > i; j--) {
+      const piece = w.slice(i, j).join(" ");
+      if (C[piece] && (!best[j] || best[j].length > best[i].length + 1)) best[j] = [...best[i], piece];
+    }
+  }
+  return best[n];
+}
+function vStop() { for (const s of VOICE.playing) { try { s.onended = null; s.stop(); } catch (e) {} } VOICE.playing = []; VOICE.busy = false; }
+async function vPlay(plan, rate, my) {
+  if (!plan.length) return true;
+  const wait = new Promise((r) => setTimeout(() => r("slow"), 2500));
+  const bufs = await Promise.race([Promise.all(plan.map(vBuffer)), wait]);
+  if (bufs === "slow" || my !== speakId) return bufs !== "slow";
+  try { await actx.resume(); } catch (e) {}
+  const gap = rate < 0.9 ? 0.35 : plan.length > 1 ? 0.05 : 0;
+  let t = actx.currentTime + 0.03;
+  return new Promise((res) => {
+    VOICE.busy = true;
+    bufs.forEach((b, i) => {
+      const src = actx.createBufferSource(); src.buffer = b; src.playbackRate.value = Math.min(1.3, Math.max(0.8, vPref.rate || 1));
+      src.connect(actx.destination); src.start(t); t += b.duration / src.playbackRate.value + gap;
+      VOICE.playing.push(src);
+      if (i === bufs.length - 1) src.onended = () => { VOICE.busy = false; VOICE.playing = []; res(true); };
+    });
+    setTimeout(() => res(true), (t - actx.currentTime) * 1000 + 800);
+  });
+}
+// the device voice, one sentence at a time
+function synthSay(t, rate) {
+  return new Promise((res) => {
+    if (!synth) return res();
+    try {
+      const u = new SpeechSynthesisUtterance(t.replace(/\bIra\b/g, "Aira"));
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : "en-AU"; u.rate = rate * (vPref.rate || 1); u.pitch = vPref.pitch || 1.1;
+      u.onend = u.onerror = () => res(); synth.speak(u);
+      setTimeout(res, 1500 + t.length * 110 / (vPref.rate || 1));
+    } catch (e) { res(); }
+  });
+}
+let speakId = 0;
+function hush() { speakId++; vStop(); try { synth?.cancel(); } catch (e) {} }
+// start fetching the common voice pieces once the game has loaded, so the first words aren't delayed
+addEventListener("load", () => setTimeout(() => { if (useClips()) vIndex().then((j) => { if (j && j.preload) j.preload.forEach((i) => vPack(i).catch(() => {})); }); }, 1500));
 function speak(text, rate = 0.95) {
   if (Array.isArray(text)) return sayAll(text, rate);
-  text = String(text).replace(/[ఀ-౿]+/g, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
-  if (!S || !S.settings.read || !text) return Promise.reject();
-  // one short sentence at a time sounds much more natural than one long run
-  const parts = sentences(text), clips = parts.map(clipFor);
-  if (!synth && !clips.some(Boolean)) return Promise.reject();
-  stopVoice(); const gen = voiceGen;
-  clips.forEach((c) => c && clipBlob(c)); // start loading every sentence now, so there's no gap between them
+  if (!S || !S.settings.read) return Promise.reject();
+  const parts = vSentences(text);
+  if (!parts.length) return Promise.reject();
+  hush(); const my = speakId;
   markTalking();
   return (async () => {
-    for (let i = 0; i < parts.length; i++) {
-      if (gen !== voiceGen) return;
-      // a clip that can't play (say, offline before it was ever heard) falls back to the device voice
-      if (clips[i] && await playClip(clips[i], rate, gen)) continue;
-      if (gen === voiceGen) await sayPart(parts[i], rate, gen);
+    if (useClips()) await Promise.race([vIndex(), new Promise((r) => setTimeout(r, 1500))]);
+    for (const p of parts) {
+      if (my !== speakId) return;
+      const plan = useClips() ? vPlan(p) : null;
+      let ok = false;
+      if (plan) ok = await vPlay(plan, rate, my).catch(() => false);
+      if (!ok && my === speakId) { if (useClips()) stat("voice/not-recorded", "Voice: a sentence used the device voice"); await synthSay(p, rate); }
     }
   })();
 }
@@ -755,7 +722,7 @@ function idb(mode, fn) { return adb().then((db) => new Promise((res, rej) => { c
 const audioGet = (k) => idb("readonly", (st) => st.get(k)), audioPut = (k, b) => idb("readwrite", (st) => st.put(b, k)), audioDel = (k) => idb("readwrite", (st) => st.delete(k));
 function loadRecSet() { try { idb("readonly", (st) => st.getAllKeys()).then((k) => { recSet = new Set(k || []); }).catch(() => {}); } catch (e) {} }
 function playBlob(blob) {
-  return new Promise((res) => { try { stopVoice(); playing?.pause(); const url = URL.createObjectURL(blob), a = new Audio(url); playing = a;
+  return new Promise((res) => { try { playing?.pause(); const url = URL.createObjectURL(blob), a = new Audio(url); playing = a;
     a.onended = a.onerror = () => { URL.revokeObjectURL(url); res(); }; a.play().catch(() => res()); setTimeout(res, 8000); } catch (e) { res(); } });
 }
 // Telugu and Hindi letters sit in the same order in Unicode, so Telugu converts to Devanagari almost letter for letter.
@@ -771,7 +738,7 @@ function teToDeva(t, letter) {
 }
 const plainTr = (tr) => String(tr).replace(/\(.*?\)/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 function sayWith(text, v, rate) {
-  return new Promise((res) => { try { stopVoice(); const u = new SpeechSynthesisUtterance(text); if (v) { u.voice = v; u.lang = v.lang; } u.rate = rate; u.pitch = 1;
+  return new Promise((res) => { try { vStop(); synth.cancel(); const u = new SpeechSynthesisUtterance(text); if (v) { u.voice = v; u.lang = v.lang; } u.rate = rate; u.pitch = 1;
     u.onend = u.onerror = () => res(); synth.speak(u); markTalking(); setTimeout(res, 4000); } catch (e) { res(); } });
 }
 // which voice Telugu words are spoken with on this device, best first
@@ -850,8 +817,8 @@ function makeTelugu(skill) {
 // ================================================================== lessons & skills
 const TOPIC_LESSON = window.QUIZ_TOPIC_LESSON || {};
 const lessonById = (id) => LESSONS.find((l) => l.id === id);
-const SUBJECT_INFO = {maths: {name: "Maths", colour: "#0a78ab"}, spelling: {name: "Spelling", colour: "#c25a00"}, telugu: {name: "Telugu", colour: "#b54700"}};
-const subjInfo = (s) => SUBJECT_INFO[s] || TOPICS[s] || {name: s, colour: "#6a45f5"};
+const SUBJECT_INFO = {maths: {name: "Maths", colour: "#1fa6e0"}, spelling: {name: "Spelling", colour: "#ff8a1f"}, telugu: {name: "Telugu", colour: "#d35400"}};
+const subjInfo = (s) => SUBJECT_INFO[s] || TOPICS[s] || {name: s, colour: "#7b5cff"};
 const subjectEnabled = (s) => s === "telugu" ? S.settings.topics.telugu === true : s === "maths" ? S.settings.topics.math !== false : s === "spelling" ? S.settings.topics.spell !== false : S.settings.topics[s] !== false;
 const lessonFits = (l) => P.age >= l.ages[0] - 1 && P.age <= l.ages[1] + 1;
 function lessonFor(topic, text) {
@@ -1009,82 +976,19 @@ function rememberSession() {
 }
 
 // ---------- sounds & confetti
-// Every sound effect is made in code here with the Web Audio API (no sound files, nothing to license or download).
-// Sounds are short and soft. The 🔊 switch in the top bar turns them off on this device (read-aloud is not affected),
-// and Grown-ups → "Sounds and confetti" turns them off for one child.
 let actx = null;
-const SFX_KEY = "kqhSfx";
-let sfxOff = false; try { sfxOff = localStorage.getItem(SFX_KEY) === "off"; } catch (e) {}
-const sfxAllowed = () => !sfxOff && !(S && S.settings.sounds === false);
-function audio() {
-  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-  if (actx.state === "suspended") { try { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
-  return actx;
-}
-// one note: optional glide to f2, a soft 6ms fade-in (no clicks) and a quick fade-out
-function note(f, dur, {when = 0, type = "sine", vol = 0.1, f2 = 0} = {}) {
-  if (!sfxAllowed()) return;
+function tone(freq, dur, when = 0, type = "sine", vol = 0.12) {
+  if (!S || S.settings.sounds === false) return;
   try {
-    const a = audio(), t0 = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur * .8);
-    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + .02);
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur);
   } catch (e) {}
 }
-function tone(freq, dur, when = 0, type = "sine", vol = 0.12) { note(freq, dur, {when, type, vol}); }
-// a soft whoosh of filtered noise (paint splash, car puff)
-let noiseBuf = null;
-function swish(dur, {when = 0, vol = 0.08, from = 600, to = 3000} = {}) {
-  if (!sfxAllowed()) return;
-  try {
-    const a = audio(), t0 = a.currentTime + when;
-    if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate, a.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-    src.buffer = noiseBuf; f.type = "bandpass"; f.Q.value = 1.2; f.frequency.setValueAtTime(from, t0); f.frequency.exponentialRampToValueAtTime(to, t0 + dur);
-    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + dur * .3); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    src.connect(f); f.connect(g); g.connect(a.destination); src.start(t0); src.stop(t0 + dur + .02);
-  } catch (e) {}
-}
-const wob = (f) => f * (0.94 + Math.random() * 0.12); // tiny pitch change so repeated taps don't sound robotic
-const sndTap = () => note(wob(520), .07, {f2: wob(820), vol: .05});                                        // soft bubble pop for buttons
-const sndRight = () => { note(784, .16, {type: "triangle", vol: .11}); note(988, .16, {when: .09, type: "triangle", vol: .11}); note(1319, .35, {when: .18, type: "triangle", vol: .12}); note(2637, .3, {when: .2, vol: .025}); };
-const sndWrong = () => { note(392, .22, {f2: 330, vol: .07}); note(349, .3, {when: .2, f2: 294, vol: .06}); };   // a gentle "uh-oh", not a buzzer
-const sndFanfare = () => { [523, 659, 784].forEach((f, i) => note(f, .2, {when: i * .11, type: "triangle", vol: .11}));
-  [1047, 1319, 1568].forEach((f) => note(f, .7, {when: .33, type: "triangle", vol: .06})); note(2093, .5, {when: .36, vol: .02}); };
-const sndPop = () => { note(wob(300), .09, {f2: 900, vol: .1}); note(wob(1568), .14, {when: .07, type: "triangle", vol: .05}); };   // a part clicks on
-const sndSplash = () => { swish(.32, {vol: .09, from: 500, to: 2600}); note(wob(700), .12, {when: .05, f2: 1100, vol: .05}); };     // paint
-const sndThunk = () => { note(180, .14, {f2: 90, vol: .14}); note(wob(1175), .12, {when: .06, type: "triangle", vol: .05}); };     // something lands
-const sndCoin = () => { note(988, .08, {type: "square", vol: .04}); note(1319, .3, {when: .07, type: "square", vol: .04}); };      // spending stars
-const sndSparkle = () => [1568, 2093, 2637, 3136].forEach((f, i) => note(f, .18, {when: i * .06, type: "triangle", vol: .045}));
-const sndVroom = () => { note(70, 1.3, {type: "sawtooth", vol: .035, f2: 210}); note(140, 1.3, {type: "triangle", vol: .05, f2: 300}); swish(.5, {when: .05, vol: .05, from: 300, to: 900});
-  note(440, .1, {when: 1.35, type: "square", vol: .035}); note(440, .14, {when: 1.5, type: "square", vol: .035}); };                // vroom… beep beep!
-const sndRobot = () => [523, 784, 659, 988, 880, 1175].forEach((f, i) => note(wob(f), .1, {when: i * .14, type: i % 2 ? "square" : "triangle", vol: .04}));
-function setSfx(on) {
-  sfxOff = !on; try { localStorage.setItem(SFX_KEY, on ? "on" : "off"); } catch (e) {}
-  const b = document.getElementById("sfxBtn"); if (!b) return;
-  b.setAttribute("aria-pressed", String(on)); b.firstElementChild.textContent = on ? "🔊" : "🔇";
-}
-setSfx(!sfxOff);
-document.getElementById("sfxBtn").onclick = () => { setSfx(sfxOff); if (!sfxOff) sndTap(); };
-// soft pop on everyday buttons (answer buttons, games and buying have their own sounds)
-const TAP_SFX = ".go:not(#check),.btn:not(#bGo),.alt,.hcard,.tile,.key,.gametile,.hubtile,.tabs button,.hswitch button,.lesson,.who button,.ages button,.avgrid button,.roomtabs button,.chcats button,.tpal,.iact,.say,.hear,.linkbtn";
-document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("button"); if (b && !b.disabled && b.matches(TAP_SFX)) sndTap(); }, true);
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-// replay a CSS animation class on an element
-function anim(el, cls) { if (!el || calm()) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); el.addEventListener("animationend", () => el.classList.remove(cls), {once: true}); }
-// a little burst of stars or sparkles flying out from an element
-function burst(el, {n = 10, e = ["⭐", "✨", "🌟"], spread = 90, size = 22} = {}) {
-  if (!el || calm() || !el.getBoundingClientRect) return;
-  const r = el.getBoundingClientRect(); if (!r.width && !r.height) return;
-  const box = document.createElement("div"); box.className = "burst"; box.setAttribute("aria-hidden", "true");
-  box.style.left = r.left + r.width / 2 + "px"; box.style.top = r.top + r.height / 2 + "px";
-  box.innerHTML = Array.from({length: n}, (_, i) => { const ang = (i / n) * Math.PI * 2 + Math.random() * .5, d = spread * (.6 + Math.random() * .5);
-    return `<i style="--dx:${Math.round(Math.cos(ang) * d)}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(Math.random() * 120 - 60)}deg;--sz:${Math.round(size * (.7 + Math.random() * .5))}px">${pick(e)}</i>`; }).join("");
-  document.body.append(box); setTimeout(() => box.remove(), 900);
-}
-// the star counter bumps whenever stars go up
-(() => { const pts = document.getElementById("points"); let last = +pts.textContent || 0;
-  new MutationObserver(() => { const v = +pts.textContent || 0; if (v > last) anim(document.getElementById("starsBox"), "bump"); last = v; }).observe(pts, {childList: true, characterData: true, subtree: true}); })();
+const sndRight = () => { tone(660, .15); tone(880, .25, .12); };
+const sndWrong = () => tone(220, .3, 0, "triangle", .08);
+const sndFanfare = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .3, i * .13));
 function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const box = document.createElement("div"); box.className = "confetti";
@@ -1203,7 +1107,7 @@ function roundEnd() {
     <div class="big">+${R.stars} ⭐</div>
     ${goalHtml()}
     ${got.length ? `<h2 class="sec" style="margin-top:14px">New badge${got.length > 1 ? "s" : ""}!</h2><div class="newb">${got.map((b) => `<div class="badge2"><div class="e">${b.e}</div><small>${esc(b.n)}</small></div>`).join("")}</div>` : ""}
-    ${mystery ? `<p style="margin-top:14px;font-weight:700">A mystery box! Tap it to open.</p><button class="mystery" id="mystery" aria-label="Open the mystery box">🎁</button><p id="mysteryOut" style="font:700 22px Fredoka,sans-serif;color:#8a6100;min-height:28px"></p>` : ""}
+    ${mystery ? `<p style="margin-top:14px;font-weight:700">A mystery box! Tap it to open.</p><button class="mystery" id="mystery" aria-label="Open the mystery box">🎁</button><p id="mysteryOut" style="font:700 22px Fredoka,sans-serif;color:#b07d00;min-height:28px"></p>` : ""}
     ${back ? `<button class="go" id="backRound">Back to my round</button>` : `<button class="go" id="again">Play another round</button>`}
     <button class="alt" id="toLearn">Learn something new</button>
     <button class="linkbtn" id="toHouse">Spend my stars</button></div>`;
@@ -1211,7 +1115,7 @@ function roundEnd() {
   const n = S.days[dk];
   speak(`${R.mode === "lesson" ? "Well done!" : "Round complete!"} You got ${R.right} out of ${R.len} right first time.${n === GOAL ? " And you reached today's goal!" : ""}${got.length ? " You earned a new badge!" : ""}`).catch(() => {});
   if (mystery) $("mystery").onclick = () => { const b = $("mystery"); if (b.disabled) return; b.disabled = true; const win = pick([10, 15, 20, 25, 30, 40]);
-    S.points += win; save(); renderTop(); b.textContent = "✨"; b.style.animation = "none"; $("mysteryOut").textContent = `+${win} bonus stars!`; sndSparkle(); burst(b, {n: 14, spread: 120}); confetti(); speak(`Wow! ${win} bonus stars!`).catch(() => {}); };
+    S.points += win; save(); renderTop(); b.textContent = "✨"; b.style.animation = "none"; $("mysteryOut").textContent = `+${win} bonus stars!`; tone(1047, .4); confetti(); speak(`Wow! ${win} bonus stars!`).catch(() => {}); };
   if (back) $("backRound").onclick = () => { S.round = S.paused.round; S.session = S.paused.session; S.paused = null; save(); if (S.session && S.session.cur) resume(); else next(); };
   else $("again").onclick = () => startRound("mix");
   $("toLearn").onclick = () => tab("learn");
@@ -1330,7 +1234,6 @@ function answer(ok, el) {
     S.points += pts; S.session = null; save(); renderTop(); sndRight();
     if (cur.options) el.classList.add("right");
     if (k === "spell") document.querySelectorAll(".slot").forEach((s) => s.classList.add("ok"));
-    anim(el, "boing"); burst(el, {n: tries === 1 ? 12 : 7}); anim($("iraFace"), "wiggle");
     const msg = tries === 1 ? pick([`Brilliant, ${P.name}!`, "You got it!", "Super thinking!", `Yes! Well done, ${P.name}!`, "Wow, you're a star!", "Woohoo! That's right!"]) : pick(["Great, you worked it out!", "Yay! You kept trying and got it!"]);
     $("card").querySelector(".explain")?.remove();
     $("card").insertAdjacentHTML("beforeend", `<div class="yay">${msg} +${pts} ⭐</div><div class="pop">+${pts}</div>`);
@@ -1351,7 +1254,7 @@ function answer(ok, el) {
   if (tries === 1) { S.miss[k]++; const floor = Math.max(1, startLevel(P.age) - 3); if (S.miss[k] >= 2 && S.levels[k] > floor) { S.levels[k]--; S.miss[k] = 0; } }
   if (fast && cur.options) quickWrong++;
   rememberSession(); renderTop();
-  el.classList.add("shake"); anim($("iraFace"), "nod");
+  el.classList.add("shake");
   if (cur.options) el.classList.add("wrong");
   if (k === "spell") document.querySelectorAll(".slot").forEach((s, i) => s.classList.add(cur.tiles[picked[i]] === cur.word[i] ? "ok" : "bad"));
   const why = k === "spell" ? `Let's sound it out: ${cur.word.split("").join(" · ")}. That spells ${cur.word}. ${TRICKY[cur.word] || ""}` : cur.why;
@@ -1474,7 +1377,7 @@ function closePip() { stopMic(); }
 function stopMic() { try { rec?.stop(); } catch (e) {} recOn = false; $("mic")?.classList.remove("on"); }
 function toggleMic() {
   if (recOn) { stopMic(); return; }
-  try { synth?.cancel(); } catch (e) {}
+  hush();
   rec = new Rec(); rec.lang = "en-AU"; rec.interimResults = true; rec.maxAlternatives = 1;
   rec.onstart = () => { recOn = true; $("mic")?.classList.add("on"); iraBubble("I'm listening…", false); };
   rec.onresult = (e) => { const r = e.results[e.results.length - 1]; const text = r[0].transcript; iraBubble("“" + text + "”", false);
@@ -1487,7 +1390,6 @@ function toggleMic() {
 // ================================================================== avatars
 const AV_ANIMALS = ["🦄", "🐱", "🐶", "🐼", "🦊", "🐰", "🐯", "🐸", "🐵", "🐨", "🐧", "🦁", "🐻", "🐹", "🐙", "🦖", "🐬", "🦋"];
 const AV_BGS = ["#ffd6e0", "#fff1b8", "#d6f5e3", "#dfe3ff", "#ffe0c2", "#c9ecff", "#f3d9ff", "#e8e8e8"];
-const AV_BG_NAMES = ["Pink", "Yellow", "Mint", "Lavender", "Peach", "Sky blue", "Lilac", "Grey"];
 const AV_ACCS = [{e: "", n: "Nothing", p: 0}, {e: "🎀", n: "Bow", p: 0}, {e: "⭐", n: "Star", p: 0}, {e: "🌸", n: "Flower", p: 20}, {e: "🎩", n: "Top hat", p: 40},
   {e: "🕶️", n: "Sunglasses", p: 40}, {e: "🎧", n: "Headphones", p: 50}, {e: "🧢", n: "Cap", p: 50}, {e: "👑", n: "Crown", p: 80}, {e: "🪄", n: "Magic wand", p: 100}, {e: "🚀", n: "Rocket pack", p: 150}];
 function avatarHtml(p, size = 32) {
@@ -1507,7 +1409,7 @@ function avatarScreen(fromNew) {
     <h2 class="sec">My characters</h2>
     <div class="avgrid chpick">${(S.chars || []).map((x) => `<button type="button" data-avch="${x.id}" aria-pressed="${a.ch === x.id}" aria-label="${esc(x.name)}">${charSvg(x, "face")}</button>`).join("")}<button type="button" id="avMake" class="mkav"><span>＋</span><small>${(S.chars || []).length ? "Make or add" : "Make one or pick a friend"}</small></button></div>
     <h2 class="sec">Or an animal</h2><div class="avgrid">${AV_ANIMALS.map((x) => `<button type="button" data-ava="${x}" aria-pressed="${!a.ch && a.a === x}">${x}</button>`).join("")}</div>
-    <h2 class="sec">Colour</h2><div class="avgrid">${AV_BGS.map((c) => `<button type="button" data-avb="${c}" aria-pressed="${a.bg === c}" style="background:${c}" aria-label="${AV_BG_NAMES[AV_BGS.indexOf(c)] || "Colour"}"></button>`).join("")}</div>
+    <h2 class="sec">Colour</h2><div class="avgrid">${AV_BGS.map((c) => `<button type="button" data-avb="${c}" aria-pressed="${a.bg === c}" style="background:${c}" aria-label="Colour"></button>`).join("")}</div>
     <h2 class="sec">Extras</h2><p class="muted" style="margin:0 0 6px">You have ⭐ ${S.points}. Buy an extra once and keep it forever.</p>
     <div class="avgrid acc">${AV_ACCS.map((x) => { const own = !x.p || S.accOwned.includes(x.e);
       return `<button type="button" data-avc="${x.e}" aria-pressed="${a.acc === x.e}" ${!own && S.points < x.p ? "disabled" : ""}><span>${x.e || "✖️"}</span><small>${own ? esc(x.n) : "⭐ " + x.p}</small></button>`; }).join("")}</div>
@@ -1783,7 +1685,7 @@ function drawHouse() {
     checkBadges(); save(); renderTop(); drawHouse(); sndFanfare(); confetti(); speak(`Wow, a ${T2.name}! Let's decorate it.`).catch(() => {}); });
   document.querySelectorAll("[data-buy]").forEach((b) => b.onclick = () => { const it = shopItem(b.dataset.buy); if (S.points < it.p) return;
     S.points -= it.p; S.inventory[it.id] = (S.inventory[it.id] || 0) + 1; addToRoom(it.id, 50, 60);
-    checkBadges(); save(); renderTop(); drawHouse(); sndCoin(); speak(`You bought a ${it.n}! It's in your ${rooms.find((r) => r[0] === h.room)[1].toLowerCase()}. Drag it where you like.`).catch(() => {});
+    checkBadges(); save(); renderTop(); drawHouse(); tone(880, .2); speak(`You bought a ${it.n}! It's in your ${rooms.find((r) => r[0] === h.room)[1].toLowerCase()}. Drag it where you like.`).catch(() => {});
     $("stage")?.scrollIntoView({behavior: "smooth", block: "center"}); });
   document.querySelectorAll("[data-paint]").forEach((b) => b.onclick = () => { const [part, c] = b.dataset.paint.split(":");
     if (h[part] === c) return; if (!S.paints.includes(c)) { if (S.points < PAINT_PRICE) return; S.points -= PAINT_PRICE; S.paints.push(c); }
@@ -1792,9 +1694,7 @@ function drawHouse() {
 
 function addToRoom(id, x, y) {
   const h = houseNow(), list = h.rooms[h.room];
-  list.push({id, x, y, s: 1, f: 0}); sel = list.length - 1; sndThunk();
-  // once it's drawn, the new thing pops into the room
-  requestAnimationFrame(() => { const t = document.querySelector("#stage .thing.sel"); anim(t, "popped"); burst(t, {n: 6, e: ["✨"], spread: 50, size: 18}); });
+  list.push({id, x, y, s: 1, f: 0}); sel = list.length - 1; tone(660, .1);
 }
 
 function renderStage() {
@@ -1832,7 +1732,7 @@ function startMove(e, el) {
     el.style.left = t.x + "%"; el.style.top = t.y + "%"; el.classList.toggle("leaving", ev.clientY > r.bottom + 8); };
   const up = (ev) => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.classList.remove("drag");
     if (ev.clientY > r.bottom + 8) { list.splice(i, 1); sel = -1; tone(330, .12); save(); drawHouse(); return; }
-    anim(el, "landed"); note(220, .1, {f2: 140, vol: .08}); save(); };
+    save(); };
   el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
 }
 
@@ -1898,11 +1798,10 @@ function drawParent(open) {
     <div class="lvgrid">${keys.map((k) => `<label>${esc(info(k).name)}<select data-lv="${k}">${Array.from({length: 12}, (_, i) => `<option ${S.levels[k] === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label>`).join("")}</div>
     <h2 class="sec">Settings</h2>
     <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setRead" ${S.settings.read ? "checked" : ""}> Read questions aloud</label>
-    <div class="voicebox" ${synth || CLIPS.size ? "" : "hidden"}>
+    <div class="voicebox">
       <h3>Ira's voice <small class="muted">(this device)</small></h3>
-      ${CLIPS.size ? `<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="vNatural" ${vPref.natural !== false ? "checked" : ""}> Natural voice (recorded ahead of time)</label>
-      <p class="muted small" style="margin:2px 0 8px">Questions, tips, lessons and Ira's words use a natural recorded voice. Lines with names or changing numbers use the device voice chosen below.</p>` : ""}
-      <label ${synth ? "" : "hidden"}>Device voice <select id="vSel"></select></label>
+      <label>Voice <select id="vKind"><option value="ira" ${vPref.device ? "" : "selected"}>Ira (the same on every device)</option><option value="device" ${vPref.device ? "selected" : ""} ${synth ? "" : "disabled"}>This device's own voice</option></select></label>
+      <label ${vPref.device ? "" : "hidden"} id="vSelRow">Device voice <select id="vSel"></select></label>
       <label>Speed <input type="range" id="vRate" min="0.75" max="1.15" step="0.05"></label>
       <label>Pitch <input type="range" id="vPitch" min="0.9" max="1.4" step="0.05"></label>
       <button type="button" class="btn" id="vTest">▶ Test voice</button>
@@ -2764,7 +2663,7 @@ function drawTown() {
   document.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { townPick = townPick === b.dataset.pick ? null : b.dataset.pick; townTool = null; drawTown(); });
   document.querySelectorAll("[data-tbuy]").forEach((b) => b.onclick = () => { const it = bld(b.dataset.tbuy);
     if (!it || it.lv > townLevel() || S.points < it.p) return;
-    S.points -= it.p; T.owned[it.id] = (T.owned[it.id] || 0) + 1; townPick = it.id; townTool = null; save(); renderTop(); sndCoin();
+    S.points -= it.p; T.owned[it.id] = (T.owned[it.id] || 0) + 1; townPick = it.id; townTool = null; save(); renderTop(); sndRight();
     speak(`You bought a ${it.n}! Now tap where to build it.`).catch(() => {}); drawTown(); $("town").scrollIntoView({behavior: "smooth", block: "center"}); });
   document.querySelectorAll(".tc").forEach((c) => c.onclick = () => townTap(+c.dataset.x, +c.dataset.y));
   startWalkers();
@@ -2779,13 +2678,12 @@ function townTap(x, y) {
     T.tiles[key] = {k: String(townPick).startsWith("home:") ? "home" : "b", id: townPick};
     const left = String(townPick).startsWith("home:") ? 0 : townSpare(townPick);
     if (!left) townPick = null;
-    sndThunk(); save();
+    tone(660, .08); tone(990, .1, .06); save();
     const after = townLevel();
-    const landed = () => { const c = document.querySelector(`.tc[data-x="${x}"][data-y="${y}"]`); anim(c?.querySelector(".tbe,.tbh"), "drop"); setTimeout(() => burst(c, {n: 7, e: ["✨", "⭐"], spread: 60, size: 18}), 250); };
     if (after > before) { const got = checkBadges(null); save(); renderTop(); sndFanfare(); confetti();
       speak(`Hooray! Your town grew to level ${after}. ${TOWN_LEVELS[after - 1].size > TOWN_LEVELS[before - 1].size ? "You've got more land, and " : ""}new buildings are unlocked!`).catch(() => {});
-      drawTown(); landed(); $("tMsg").textContent = `🎉 Level ${after}! New buildings unlocked in the shop.${got.length ? " New badge: " + got.map((b) => b.n).join(", ") + "!" : ""}`; return; }
-    drawTown(); landed(); return;
+      drawTown(); $("tMsg").textContent = `🎉 Level ${after}! New buildings unlocked in the shop.${got.length ? " New badge: " + got.map((b) => b.n).join(", ") + "!" : ""}`; return; }
+    return drawTown();
   }
   if (t && t.k === "home") { const i = +t.id.slice(5); if (S.houses[i]) { S.active = i; S.houseView = "home"; save(); return drawHouse(); } }
   if (t && t.k === "b") { const b = bld(t.id); $("tMsg").textContent = `${b.e} ${b.n}. Tap ✋ Move to move it.`; speak(b.n).catch(() => {}); }
@@ -2933,7 +2831,7 @@ function drawBuild(kind) {
   ${partRows}`;
   wireHouseSwitch();
   const redraw = () => { save(); renderTop(); drawBuild(kind); };
-  $("bGo").onclick = () => { const st = $("bstage"); st.classList.remove("going"); void st.offsetWidth; st.classList.add("going"); if (kind === "car") sndVroom(); else sndRobot(); speak(K.goSay).catch(() => {}); };
+  $("bGo").onclick = () => { const st = $("bstage"); st.classList.remove("going"); void st.offsetWidth; st.classList.add("going"); tone(kind === "car" ? 330 : 660, .25); speak(K.goSay).catch(() => {}); };
   document.querySelectorAll("[data-bgo]").forEach((x) => x.onclick = () => { W.active = +x.dataset.bgo; redraw(); });
   document.querySelectorAll("[data-bnew]").forEach((x) => x.onclick = () => {
     const price = W.list.length === 1 ? 0 : BUILD_SLOT_PRICE;
@@ -2942,15 +2840,10 @@ function drawBuild(kind) {
   document.querySelectorAll("[data-bpart]").forEach((x) => x.onclick = () => { const [cat, id] = x.dataset.bpart.split(":"), part = buildPart(kind, cat, id);
     if (b[cat] === id) return;
     if (!ownsPart(kind, cat, id)) { if (S.points < part[3]) return; S.points -= part[3]; W.owned.push(cat + ":" + id); speak(`You got the ${part[1]}!`).catch(() => {}); }
-    b[cat] = id; sndPop(); checkBadges(); redraw(); partOn(x.dataset.bpart); $("bstage")?.scrollIntoView({behavior: "smooth", block: "center"}); });
+    b[cat] = id; tone(880, .15); checkBadges(); redraw(); $("bstage")?.scrollIntoView({behavior: "smooth", block: "center"}); });
   document.querySelectorAll("[data-bpaint]").forEach((x) => x.onclick = () => { const c = x.dataset.bpaint;
     if (b.c === c) return; if (!W.paints.includes(c)) { if (S.points < BUILD_PAINT_PRICE) return; S.points -= BUILD_PAINT_PRICE; W.paints.push(c); }
-    b.c = c; sndSplash(); redraw(); partOn(null, c); });
-}
-// a new part or colour: the build does a happy squish, sparkles fly, and the part's button pops
-function partOn(part, paint) {
-  const st = $("bstage"); anim(st?.querySelector("svg"), "boing"); burst(st, {n: 9, e: paint ? ["🎨", "✨", "💧"] : ["✨", "⭐", "💫"], spread: 110});
-  anim(document.querySelector(part ? `[data-bpart="${part}"]` : `[data-bpaint="${paint}"]`), "popin");
+    b.c = c; tone(700, .12); redraw(); });
 }
 
 // switch between homes, the town, cars and robots
@@ -2965,7 +2858,7 @@ function wireHouseSwitch() {
 function tab(name) {
   for (const t of ["play", "learn", "games", "house", "parent"]) { $("v-" + t).hidden = t !== name; $("t-" + t).setAttribute("aria-pressed", t === name); }
   stat("used/" + name, "Used: " + name);
-  if (name !== "play") { lockId++; try { synth?.cancel(); } catch (e) {} }
+  if (name !== "play") { lockId++; hush(); }
   if (name !== "games") stopGame();
   if (name !== "house") stopWalkers();
   $("t-games").hidden = S.settings.games === false;
@@ -3002,61 +2895,6 @@ load();
 document.addEventListener("touchmove", (e) => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, {passive: false});
 if (store.lastId && store.players.some((p) => p.id === store.lastId)) choose(store.lastId); else whoScreen();
 }
-
-// ================================================================== keyboard and focus support
-// Screens are redrawn on every tap. For keyboard and switch users, put focus back on the same button after a redraw,
-// so they don't lose their place. Touch users are not affected.
-(() => {
-  let viaKeys = false, lastKey = null;
-  addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key.startsWith("Arrow") || e.key === "Enter" || e.key === " ") viaKeys = true; }, true);
-  addEventListener("pointerdown", () => { viaKeys = false; }, true);
-  const keyOf = (el) => {
-    if (!el || el === document.body) return null;
-    if (el.id) return "#" + CSS.escape(el.id);
-    for (const a of el.attributes) if (a.name.startsWith("data-")) return `[${a.name}="${CSS.escape(a.value)}"]`;
-    return null;
-  };
-  document.addEventListener("focusin", (e) => { const k = keyOf(e.target); if (k) lastKey = k; });
-  let queued = false;
-  const restore = () => {
-    queued = false;
-    if (!viaKeys || !lastKey) return;
-    const a = document.activeElement;
-    if (a && a !== document.body && document.contains(a)) return;
-    const el = document.querySelector(lastKey);
-    if (el && !el.disabled && el.offsetParent !== null) el.focus({preventScroll: true});
-  };
-  new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(restore); } })
-    .observe(document.querySelector("main"), {childList: true, subtree: true});
-
-  // Physical keyboard: number keys, Backspace and Enter on the maths pad; letters on spelling tiles; 1 to 4 for picture answers
-  const click = (el) => { if (el && !el.disabled) { el.click(); return true; } return false; };
-  addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    const t = e.target instanceof Element ? e.target : null;
-    if (t && (t.matches("input,textarea,select") || t.isContentEditable)) return;
-    if (document.querySelector(".pip:not([hidden]), .recwiz")) return;
-    const play = document.getElementById("v-play");
-    if (!play || play.hidden) return;
-    const k = e.key;
-    const onButton = !!(t && t.matches("button"));
-    if (document.querySelector("#card .pad")) {
-      if (/^[0-9.]$/.test(k) && click(document.querySelector(`#card .pad [data-k="${k}"]`))) e.preventDefault();
-      else if (k === "Backspace" && click(document.querySelector('#card .pad [data-k="del"]'))) e.preventDefault();
-      else if (k === "Enter" && !onButton && click(document.getElementById("check"))) e.preventDefault();
-      return;
-    }
-    if (document.querySelector("#card .tiles")) {
-      if (/^[a-z]$/i.test(k)) {
-        const tile = [...document.querySelectorAll("#card .tiles .tile:not(.used)")].find((x) => x.textContent.trim().toLowerCase() === k.toLowerCase());
-        if (click(tile)) e.preventDefault();
-      } else if (k === "Backspace" && click(document.getElementById("undo"))) e.preventDefault();
-      else if (k === "Enter" && !onButton && click(document.getElementById("check"))) e.preventDefault();
-      return;
-    }
-    if (/^[1-4]$/.test(k) && !onButton && click(document.querySelector(`#card .opts .opt[data-i="${+k - 1}"]`))) e.preventDefault();
-  });
-})();
 </script>
 </body>
 </html>

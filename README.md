@@ -37,18 +37,8 @@ Everything is saved on the device only. See `privacy.html`, which is linked from
 
 `sw.js` keeps a copy of the game on the device after the first visit, so it works without internet. If you add or rename files, add them to the list in `sw.js` and change `VERSION` (e.g. to `kqh-v2`).
 
-## Natural voice
-
-Ira's lines, the quiz questions and tips, lessons, spelling and the young maths questions are read with a natural voice recorded ahead of time. The clips are in the `voice` folder, one short mp3 per sentence, and `voice/clips.js` lists them. Anything that changes each time (a child's name, scores, most maths numbers) is read by the device's own voice instead, and so is any line that hasn't got a clip yet. Grown-ups can switch the natural voice off under Grown-ups → Settings.
-
-The voice is Kokoro (82M, voice af_heart), which is free to use, including in a paid app (Apache 2.0 licence). It runs on a computer with no account. After adding or changing questions, lessons or Ira's lines, make the new clips:
-
-1. `pip install kokoro-onnx soundfile` (ffmpeg must be installed too), and download `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the kokoro-onnx "model-files-v1.0" release into one folder.
-2. `node tools/voice/harvest.mjs` lists every line the game reads aloud in `tools/voice/lines.json`.
-3. `python tools/voice/make_clips.py --model <that folder>` makes only the clips that are missing and updates `voice/clips.js`. Add `--voice bf_emma` and `--force` to remake them all in another voice.
-4. Change `VERSION` in `sw.js` as usual.
-
-To see which lines a visit read with the device voice, type `kqhVoiceMissing` in the browser's console.
+## Ira's voice
+Ira speaks with recorded voice clips (the Kokoro "Bella" voice), so she sounds the same on every device. The clips live in the `voice` folder: `index.json` lists every recorded sentence and piece, and the `pack-*.mp3` files hold the audio. Sentences that aren't recorded, such as questions added in the Grown-ups tab, use the device's own voice instead. Grown-ups can switch to the device voice in Grown-ups → Settings. If you change or add questions, ask for the voice clips to be re-recorded.
 
 ## Telugu
 
@@ -68,7 +58,7 @@ In My house, the "My town" switch opens a town map. Children spend stars on town
 In the Build tab (🏠), the switch at the top has Homes, Town, Cars and Robots. In Cars and Robots, children tap parts to put them on: bodies, wheels, stickers, drivers, heads, eyes, arms, legs and colours. A part costs stars once and is then free for all their builds. The second car or robot is free, and later ones cost 150 stars, up to 6 of each. The Drive! and Dance! buttons animate the build.
 
 ## Anonymous stats
-The game sends a few anonymous counts to GoatCounter at `kidsquizhouse.goatcounter.com`: visits, device type, visit length bands, which tabs were opened, the game version, and error messages. No names, ages or answers are sent, and no cookies are set. Stats are only sent from kidsquizhouse.com, not from test copies. To change the GoatCounter address, edit `STATS_URL` in `index.html` and the two `goatcounter` entries in its Content-Security-Policy line.
+The game sends a few anonymous counts to GoatCounter at `pavan01.goatcounter.com`: visits, device type, visit length bands, which tabs were opened, the game version, and error messages. No names, ages or answers are sent, and no cookies are set. Stats are only sent from kidsquizhouse.com, not from test copies. To change the GoatCounter address, edit `STATS_URL` in `index.html` and the two `goatcounter` entries in its Content-Security-Policy line.
 
 ## Updates reach everyone
 When you change any file, also change `VERSION` in `sw.js` (for example `kqh-v10` to `kqh-v11`) and `APP_VERSION` in `index.html`. Devices then fetch the new version the next time the game is opened. The game never reloads in the middle of a round. The Stats dashboard shows which versions are still in use.
