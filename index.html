@@ -722,6 +722,7 @@ function idb(mode, fn) { return adb().then((db) => new Promise((res, rej) => { c
 const audioGet = (k) => idb("readonly", (st) => st.get(k)), audioPut = (k, b) => idb("readwrite", (st) => st.put(b, k)), audioDel = (k) => idb("readwrite", (st) => st.delete(k));
 function loadRecSet() { try { idb("readonly", (st) => st.getAllKeys()).then((k) => { recSet = new Set(k || []); }).catch(() => {}); } catch (e) {} }
 function playBlob(blob) {
+  hush(); // stop Ira's voice first, so the two never talk over each other
   return new Promise((res) => { try { playing?.pause(); const url = URL.createObjectURL(blob), a = new Audio(url); playing = a;
     a.onended = a.onerror = () => { URL.revokeObjectURL(url); res(); }; a.play().catch(() => res()); setTimeout(res, 8000); } catch (e) { res(); } });
 }
@@ -738,7 +739,8 @@ function teToDeva(t, letter) {
 }
 const plainTr = (tr) => String(tr).replace(/\(.*?\)/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 function sayWith(text, v, rate) {
-  return new Promise((res) => { try { vStop(); synth.cancel(); const u = new SpeechSynthesisUtterance(text); if (v) { u.voice = v; u.lang = v.lang; } u.rate = rate; u.pitch = 1;
+  hush(); // stop Ira's recordings and any queued speech before this starts
+  return new Promise((res) => { try { synth.cancel(); const u = new SpeechSynthesisUtterance(text); if (v) { u.voice = v; u.lang = v.lang; } u.rate = rate; u.pitch = 1;
     u.onend = u.onerror = () => res(); synth.speak(u); markTalking(); setTimeout(res, 4000); } catch (e) { res(); } });
 }
 // which voice Telugu words are spoken with on this device, best first
