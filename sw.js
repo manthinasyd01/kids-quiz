@@ -2,13 +2,11 @@
   Kids Quiz House offline support.
   Keeps a copy of the game's own files on the device so it works without internet.
   When online it always gets the newest version first (never a stale browser copy), then falls back to the saved copy.
-  Voice clips (voice/*.mp3) are saved the first time each one plays, so lines already heard work offline too.
   After changing the list of files, bump VERSION so devices refresh their saved copy.
 */
-const VERSION = "kqh-v12";
+const VERSION = "kqh-v11";
 const FILES = [
   "./", "index.html", "privacy.html", "questions.js", "lessons.js", "telugu.js", "words.js", "manifest.webmanifest", "icon.png", "icon-512.png",
-  "voice/clips.js", "voice/silence.mp3",
   "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-600-normal.woff2", "fonts/fredoka-latin-700-normal.woff2",
   "fonts/nunito-latin-500-normal.woff2", "fonts/nunito-latin-700-normal.woff2", "fonts/nunito-latin-800-normal.woff2",
 ];
@@ -30,8 +28,11 @@ self.addEventListener("fetch", (e) => {
     try {
       // "no-cache" checks with the server every time (a quick "not changed" answer when nothing is new),
       // so nobody is stuck on an old copy from the browser's own cache
-      const fresh = await Promise.race([fetch(req.mode === "navigate" ? new Request(req.url, {cache: "no-cache", credentials: "same-origin"}) : new Request(req, {cache: "no-cache"})), new Promise((_, no) => setTimeout(() => no(new Error("slow")), req.mode === "navigate" ? 6000 : 4000))]);
-      if (fresh && fresh.status === 200) cache.put(req, fresh.clone());
+      // voice clips are big: let them take as long as they need on a slow connection
+      const big = new URL(req.url).pathname.includes("/voice/");
+      const request = req.mode === "navigate" ? new Request(req.url, {cache: "no-cache", credentials: "same-origin"}) : new Request(req, {cache: "no-cache"});
+      const fresh = big ? await fetch(request) : await Promise.race([fetch(request), new Promise((_, no) => setTimeout(() => no(new Error("slow")), req.mode === "navigate" ? 6000 : 4000))]);
+      if (fresh && fresh.ok) cache.put(req, fresh.clone());
       return fresh;
     } catch (err) {
       const saved = await cache.match(req, {ignoreSearch: true}) || (req.mode === "navigate" ? await cache.match("index.html") : null);
