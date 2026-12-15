@@ -1,6 +1,6 @@
 # Builds a test copy of the iPhone/iPad app for the simulator (no signing, nothing sent to Apple).
 # Runs from the Actions tab ("Run workflow", once this file is on the main branch) and when the iPhone
-# project itself changes. Not on every game change, because GitHub's free Mac machines are often busy.
+# project itself changes. Uses an Intel Mac: the Apple-chip Macs never picked up the job in Dec 2026.
 name: iPhone app test build
 
 on:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   ios:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
