@@ -28,6 +28,11 @@ jobs:
       - name: Build (debug APK to try on a phone, unsigned AAB to check the store build)
         working-directory: app/android
         run: ./gradlew --no-daemon assembleDebug bundleRelease
+      - name: Check permissions (Google's Families policy - no advertising ID, no location)
+        run: |
+          AAPT2="$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)"
+          "$AAPT2" dump permissions app/android/app/build/outputs/apk/debug/app-debug.apk | tee perms.txt
+          if grep -E "AD_ID|LOCATION|READ_PHONE|CONTACTS|CAMERA" perms.txt; then echo "::error::Permission not allowed in a kids app"; exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: kids-quiz-house-android
@@ -36,7 +41,7 @@ jobs:
             app/android/app/build/outputs/bundle/release/app-release.aab
 
   ios:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -48,6 +53,7 @@ jobs:
       - name: Build for the iPhone simulator (no signing needed)
         working-directory: app/ios/App
         run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
           xcodebuild -version
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
