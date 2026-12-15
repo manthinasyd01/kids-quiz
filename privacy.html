@@ -34,13 +34,13 @@ a{color:var(--berry);font-weight:800}
   <a class="back" href="./">← Back to the game</a>
   <div class="card">
     <h1>Privacy and security</h1>
-    <p class="muted">Kids Quiz House · last updated 9 December 2026</p>
+    <p class="muted">Kids Quiz House · last updated 15 December 2026</p>
 
     <div class="short">
       <ul>
         <li>Everything a child does in the game is saved only on the device they play on.</li>
-        <li>Nothing is sent to us or to any server. We can't see anyone's progress.</li>
-        <li>No accounts, passwords, ads, in-app purchases, tracking or analytics.</li>
+        <li>No names, ages, answers or progress are ever sent anywhere. We can't see anyone's progress.</li>
+        <li>No accounts, passwords, ads, in-app purchases or cookies. We count visits anonymously so we know the game is working (see "Anonymous visit counts").</li>
         <li>The game loads no code, fonts or images from other websites, and works offline after the first visit.</li>
       </ul>
     </div>
@@ -50,11 +50,21 @@ a{color:var(--berry);font-weight:800}
     <ul>
       <li>the first name and age typed in for each player</li>
       <li>stars, levels, badges, lessons finished and the questions they found tricky</li>
-      <li>their homes, furniture and paint colours</li>
+      <li>their homes, furniture, cars, robots and paint colours</li>
       <li>settings chosen in the Grown-ups area, any questions a grown-up added, and any Telugu words a grown-up recorded</li>
       <li>the short questions they asked Ira the unicorn for help (shown to grown-ups in the Grown-ups area)</li>
     </ul>
     <p>This information never leaves the device unless a grown-up makes a backup (see below). It is not shared, sold or used for advertising.</p>
+
+    <h2>Anonymous visit counts</h2>
+    <p>To see how many people play, on which kinds of device, and whether anything goes wrong, the game sends a few anonymous counts to <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, a privacy-friendly statistics service. It uses no cookies and doesn't track anyone across websites. The counts are:</p>
+    <ul>
+      <li>that the game was opened, with the screen width, and the browser and kind of device (phone, tablet or computer)</li>
+      <li>roughly how long the visit lasted, in bands such as "5 to 15 minutes"</li>
+      <li>which parts of the game were opened (for example Play, Games or Build), and which version of the game it was</li>
+      <li>short error messages if something in the game breaks, with any numbers and quoted text removed</li>
+    </ul>
+    <p>No names, ages, answers, typed text, recordings or progress are ever included. GoatCounter sees the device's IP address when a count arrives, like any website, and doesn't store it.</p>
 
     <h2>Talking to Ira (the microphone)</h2>
     <p>The Help screen has an optional microphone button. When a child taps it, the device's built-in speech recognition turns what they say into text. On iPads and iPhones this is Apple's dictation service, which may process the audio on Apple's servers, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Only the resulting text is used, and it stays on the device. The microphone is only used after a tap, and the browser asks permission first. To avoid it completely, turn off the Help button in the Grown-ups area, or decline microphone access.</p>
@@ -82,7 +92,7 @@ a{color:var(--berry);font-weight:800}
     <ul>
       <li>The site is served only over HTTPS (the padlock), so the game files can't be read or changed on the way to the device.</li>
       <li>The game is a plain set of files hosted on GitHub Pages. There is no database, login or server that could be hacked to expose children's information, because none is collected.</li>
-      <li>A strict content security policy stops the game loading code from anywhere else.</li>
+      <li>A strict content security policy stops the game loading code from anywhere else. The only outside address it may contact is the anonymous visit counter.</li>
       <li>Domain records are managed with Cloudflare, without passing traffic through their proxy.</li>
       <li>The Grown-ups area is behind a times-table question. It's a child lock to stop accidental changes, not a security password.</li>
     </ul>
@@ -92,6 +102,7 @@ a{color:var(--berry);font-weight:800}
     <ul>
       <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> hosts the game files.</li>
       <li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides the domain name.</li>
+      <li><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> keeps the anonymous visit counts.</li>
     </ul>
 
     <h2>Children</h2>

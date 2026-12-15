@@ -13,8 +13,10 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kidsquizhouse.goatcounter.com; font-src 'self'; connect-src 'self' https://kidsquizhouse.goatcounter.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
+<link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
@@ -351,8 +353,21 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .hubtile{border:0;border-radius:20px;background:#fff;box-shadow:0 4px 0 rgba(29,35,64,.12),inset 0 0 0 3px var(--line);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 16px Fredoka,sans-serif}
 .hubtile span{font-size:38px;line-height:1}
 .hubtile:active{transform:translateY(2px)}
-.hswitch{display:flex;gap:6px;background:rgba(255,255,255,.6);border-radius:999px;padding:4px;margin:0 auto 12px;max-width:420px}
-.hswitch button{flex:1;border:0;border-radius:999px;background:none;padding:9px 6px;font:700 16px Fredoka,sans-serif;color:var(--ink2)}
+.hswitch{display:flex;gap:4px;background:rgba(255,255,255,.6);border-radius:999px;padding:4px;margin:0 auto 12px;max-width:560px}
+.hswitch button{flex:1;border:0;border-radius:999px;background:none;padding:10px 4px;min-height:48px;font:700 clamp(13px,3.6vw,16px) Fredoka,sans-serif;color:var(--ink2);white-space:nowrap}
+.bstage{border-radius:18px;background:linear-gradient(#dff3ff 70%,#8fd46b 70%);padding:12px 8px 4px;overflow:hidden;margin-top:10px}
+.bstage.car{background:linear-gradient(#dff3ff 78%,#5b6470 78%,#5b6470 84%,#8fd46b 84%)}
+.bstage svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.bstage.car.going svg{animation:drive 1.6s ease-in-out}.bstage.robot.going .rbody{animation:dance 1.2s ease-in-out;transform-origin:200px 300px}
+.bstage.robot .spin{animation:spinp .5s linear infinite;transform-origin:200px 16px;transform-box:view-box}
+@keyframes drive{0%{transform:none}45%{transform:translateX(120%)}46%{transform:translateX(-120%)}100%{transform:none}}
+@keyframes dance{20%{transform:rotate(-8deg)}40%{transform:rotate(8deg) translateY(-10px)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg) translateY(-6px)}}
+@keyframes spinp{50%{transform:scaleX(.2)}}
+@media (prefers-reduced-motion:reduce){.bstage svg,.bstage .rbody,.bstage .spin{animation:none!important}}
+.bcat{font:600 19px Fredoka,sans-serif;margin:18px 0 0}
+.bparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.bparts .item{min-height:96px}.bparts .item[aria-pressed=true],.bparts .item.own{border-color:var(--berry)}
+.hcard.addb{align-content:center;min-height:120px}.hcard.addb .e{line-height:1}
 .hswitch button[aria-selected=true]{background:#fff;color:var(--berry2);box-shadow:0 2px 0 rgba(29,35,64,.12)}
 .townhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .townname{border:0;background:none;padding:0;font:700 24px Fredoka,sans-serif;color:var(--ink);margin-right:auto;text-align:left}
@@ -438,11 +453,52 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
     <button id="t-play" aria-pressed="true"><span class="ti" aria-hidden="true">🎯</span>Play</button>
     <button id="t-learn" aria-pressed="false"><span class="ti" aria-hidden="true">📚</span>Learn</button>
     <button id="t-games" aria-pressed="false"><span class="ti" aria-hidden="true">🎮</span>Games</button>
-    <button id="t-house" aria-pressed="false"><span class="ti" aria-hidden="true">🏠</span>My house</button>
+    <button id="t-house" aria-pressed="false"><span class="ti" aria-hidden="true">🏠</span>Build</button>
     <button id="t-parent" aria-pressed="false"><span class="ti" aria-hidden="true">🔒</span>Grown-ups</button>
   </nav>
 </div>
 
+<script>
+// ================================================================== anonymous usage stats (GoatCounter)
+// Counts visits, device type (from the browser and screen size), how long a visit lasts, which parts are used,
+// and errors. No names, ages, answers or anything typed is ever sent, and no cookies are set.
+const APP_VERSION = "2026-12-15";
+const STATS_URL = "https://kidsquizhouse.goatcounter.com/count";
+const statsOn = /(^|\.)kidsquizhouse\.com$/.test(location.hostname);
+const statsSent = new Set(), statsStart = Date.now();
+function stat(path, title, event = true) {
+  if (!statsOn || statsSent.has(path) || statsSent.size > 40) return;
+  statsSent.add(path);
+  try {
+    const q = new URLSearchParams({p: path, t: title || path, e: event ? "true" : "false", s: String(screen.width), b: navigator.webdriver ? "150" : "0", rnd: Math.random().toString(36).slice(2, 7)});
+    if (!event) q.set("r", document.referrer.replace(/[?#].*/, ""));
+    const url = STATS_URL + "?" + q;
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url))) fetch(url, {mode: "no-cors", keepalive: true}).catch(() => {});
+  } catch (e) {}
+}
+const devKind = () => /iPad|Tablet/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) ? "tablet" : /Mobi|Android/i.test(navigator.userAgent) ? (Math.min(screen.width, screen.height) >= 600 ? "tablet" : "phone") : "computer";
+stat("/", "Kids Quiz House", false);
+stat("device/" + devKind(), "Device: " + devKind());
+stat("version/" + APP_VERSION, "Game version " + APP_VERSION);
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) stat("device/home-screen-app", "Opened from the home screen");
+// how long the visit lasted, sent once when the page is closed or put away
+let statsLenSent = false;
+function statLength() {
+  if (statsLenSent) return; statsLenSent = true;
+  const m = (Date.now() - statsStart) / 60000;
+  const band = m < 1 ? "under 1 min" : m < 5 ? "1-5 min" : m < 15 ? "5-15 min" : m < 30 ? "15-30 min" : m < 60 ? "30-60 min" : "over 1 hour";
+  stat("session/" + band.replace(/\s+/g, "-"), "Visit length: " + band);
+}
+addEventListener("pagehide", statLength);
+document.addEventListener("visibilitychange", () => { if (document.hidden) statLength(); });
+// errors and crashes: the message only (trimmed, numbers removed), never anything the child typed
+function statError(kind, msg, where) {
+  const clean = String(msg || "unknown").replace(/https?:\/\/\S+/g, "").replace(/\d+/g, "#").replace(/["'`].*?["'`]/g, "…").slice(0, 90).trim();
+  stat("error/" + kind + "/" + clean.replace(/[^\w#…. -]/g, "").replace(/\s+/g, "-").slice(0, 80), `${kind === "crash" ? "Crash" : "Problem"}: ${clean}${where ? " (" + where + ")" : ""}`);
+}
+addEventListener("error", (e) => { if (e.message) statError("crash", e.message, (e.filename || "").split("/").pop() + ":" + e.lineno); });
+addEventListener("unhandledrejection", (e) => statError("crash", e.reason && (e.reason.message || e.reason)));
+</script>
 <script src="questions.js"></script>
 <script src="lessons.js"></script>
 <script src="telugu.js"></script>
@@ -491,7 +547,8 @@ function freshState(age) {
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.players)) store = s; } catch (e) {}
 }
-function saveNow() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function saveNow() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { statError("save", e && e.name); } }
+try { navigator.storage?.persist?.().catch(() => {}); } catch (e) {}
 function save() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 300); }
 addEventListener("pagehide", saveNow);
 document.addEventListener("visibilitychange", () => { if (document.hidden) saveNow(); });
@@ -936,6 +993,9 @@ const BADGES = [
   {id: "dress", e: "🎩", n: "Dressed up", ok: () => (S.accOwned || []).length >= 1},
   {id: "home2", e: "🏖️", n: "Second home", ok: () => S.houses && S.houses.length >= 2},
   {id: "home5", e: "🏰", n: "Property tycoon", ok: () => S.houses && S.houses.length >= 5},
+  {id: "car3", e: "🏎️", n: "Car collector", ok: () => S.builds && S.builds.car && S.builds.car.list.length >= 3},
+  {id: "robot3", e: "🤖", n: "Robot inventor", ok: () => S.builds && S.builds.robot && S.builds.robot.list.length >= 3},
+  {id: "parts10", e: "🔧", n: "Master builder", ok: () => S.builds && ((S.builds.car?.owned.length || 0) + (S.builds.robot?.owned.length || 0)) >= 10},
 ];
 function checkBadges(R) {
   const got = [];
@@ -1494,6 +1554,7 @@ let sel = -1, firstDecorVisit = true;
 function drawHouse() {
   migrateHouses();
   if (S.houseView === "town") return drawTown();
+  if (BUILD[S.houseView]) { stat("used/build-" + S.houseView, "Used: build a " + S.houseView); return drawBuild(S.houseView); }
   stopWalkers();
   const h = houseNow(), T = HOUSES[h.type];
   const rooms = ROOMS[h.type];
@@ -2395,7 +2456,7 @@ const INTRO = [
   {pic: () => "📚", t: () => "Learn", s: "Short lessons teach you clever tricks. I'll read them to you."},
   {pic: () => "🎮", t: () => "Games", s: "Play tic-tac-toe, word tiles and more against Robo the robot."},
   {pic: () => "🧸", t: () => "Make characters", s: "Design your very own characters."},
-  {pic: () => "🏠", t: () => "My house", s: "Spend your stars on homes and things, and decorate them with your characters!"},
+  {pic: () => "🏠", t: () => "Build", s: "Spend your stars on homes, cars and robots, and decorate them with your characters!"},
   {pic: () => "🏙️", t: () => "My town", s: "Build a whole town with roads, parks and shops. Your characters will walk around it!"},
   {pic: () => "💡", t: () => "Stuck?", s: "Tap me under any question and I'll give you a hint."},
 ];
@@ -2416,7 +2477,7 @@ function introScreen(step = 0) {
 function hubTiles(noRound) {
   const list = [...(noRound ? [] : [["round", "🎯", "Play a round"]]), ["learn", "📚", "Learn"]];
   if (S.settings.games !== false) list.push(["games", "🎮", "Games"]);
-  list.push(["chars", "🧸", "Make a character"], ["house", "🏠", "My house"], ["town", "🏙️", "My town"]);
+  list.push(["chars", "🧸", "Make a character"], ["house", "🏠", "My house"], ["town", "🏙️", "My town"], ["car", "🚗", "Build a car"], ["robot", "🤖", "Build a robot"]);
   return `<div class="hub">${list.map(([k, e, n]) => `<button type="button" class="hubtile" data-hub="${k}"><span aria-hidden="true">${e}</span>${n}</button>`).join("")}</div>`;
 }
 function wireHub() {
@@ -2424,7 +2485,7 @@ function wireHub() {
     const k = b.dataset.hub;
     if (k === "round") return startRound("mix");
     if (k === "chars") { tab("games"); return charHome(); }
-    if (k === "town") { S.houseView = "town"; return tab("house"); }
+    if (k === "town" || k === "car" || k === "robot") { S.houseView = k; return tab("house"); }
     if (k === "house") S.houseView = "home";
     tab(k);
   });
@@ -2563,9 +2624,143 @@ function startWalkers() {
   }, 1800);
 }
 
-// switch between inside a home and the whole town
+// ================================================================== workshop: build cars and robots
+// Same idea as the homes: spend stars on parts and paint once, then use them on any build for free.
+const BUILD_PAINT_PRICE = 25, BUILD_SLOT_PRICE = 150, BUILD_MAX = 6;
+const BUILD_COLOURS = [["#e0457b","Berry"],["#1fa6e0","Blue"],["#ff8a1f","Orange"],["#2bb673","Green"],["#7b5cff","Purple"],["#ffc531","Yellow"],["#5b6470","Silver"],["#1d2340","Midnight"]];
+const BUILD = {
+  car: {name: "car", plural: "cars", e: "🚗", go: "Drive!", goSay: "Vroom vroom! Off we go!",
+    parts: [
+      ["body", "Car", [["racer","Racer","🏎️",0],["jeep","Jeep","🚙",80],["truck","Truck","🛻",120],["bus","Bus","🚌",150],["monster","Monster truck","🚚",250]]],
+      ["wheels", "Wheels", [["classic","Classic","⚫",0],["sporty","Sporty","🛞",40],["rainbow","Rainbow","🌈",80],["gold","Gold","🥇",150]]],
+      ["top", "On top", [["none","Nothing","➖",0],["spoiler","Spoiler","🪽",40],["siren","Siren","🚨",60],["surf","Surfboard","🏄",70],["rocket","Rocket boost","🚀",180]]],
+      ["deco", "Stickers", [["none","None","➖",0],["stripes","Stripes","〰️",20],["star","Star","⭐",30],["flames","Flames","🔥",50],["num","Number 7","7️⃣",30]]],
+      ["driver", "Driver", [["kid","Me","🧒",0],["dog","Puppy","🐶",30],["cat","Kitten","🐱",30],["unicorn","Unicorn","🦄",60],["robot","Robot","🤖",60]]],
+    ]},
+  robot: {name: "robot", plural: "robots", e: "🤖", go: "Dance!", goSay: "Beep boop! Robot dance!",
+    parts: [
+      ["head", "Head", [["box","Box","⬜",0],["round","Round","⚪",40],["tv","TV","📺",60],["dome","Dome","🔮",80]]],
+      ["eyes", "Eyes", [["dots","Dots","👀",0],["big","Big eyes","👁️",20],["hearts","Hearts","😍",40],["visor","Visor","🕶️",50]]],
+      ["ant", "Antenna", [["none","None","➖",0],["ball","Ball","📡",20],["two","Two","✌️",30],["prop","Propeller","🚁",60]]],
+      ["body", "Body", [["box","Box","🟦",0],["barrel","Barrel","🛢️",50],["heart","Heart","💖",70],["star","Star","🌟",90]]],
+      ["arms", "Arms", [["stick","Sticks","🦾",0],["claw","Claws","🦀",40],["wave","Waving","👋",30],["boxer","Boxing","🥊",90]]],
+      ["legs", "Legs", [["legs","Legs","🦿",0],["wheels","Wheels","🛞",50],["tracks","Tracks","🚜",90],["jet","Jets","🚀",120]]],
+    ]},
+};
+const buildPart = (kind, cat, id) => BUILD[kind].parts.find((p) => p[0] === cat)[2].find((o) => o[0] === id);
+function newBuild(kind) { const b = {c: BUILD_COLOURS[0][0]}; for (const [cat, , opts] of BUILD[kind].parts) b[cat] = opts[0][0]; return b; }
+function migrateBuilds() {
+  if (!S.builds) S.builds = {};
+  for (const kind of Object.keys(BUILD)) {
+    const W = S.builds[kind] = S.builds[kind] || {};
+    if (!Array.isArray(W.list) || !W.list.length) W.list = [newBuild(kind)];
+    if (!Array.isArray(W.owned)) W.owned = [];
+    if (!Array.isArray(W.paints)) W.paints = [BUILD_COLOURS[0][0]];
+    if (!(W.active >= 0 && W.active < W.list.length)) W.active = 0;
+    for (const b of W.list) for (const [cat, , opts] of BUILD[kind].parts) if (!opts.some((o) => o[0] === b[cat])) b[cat] = opts[0][0];
+  }
+}
+const ownsPart = (kind, cat, id) => !buildPart(kind, cat, id)[3] || S.builds[kind].owned.includes(cat + ":" + id);
+
+function carSvg(b) {
+  const c = b.c, dark = "rgba(0,0,0,.18)";
+  const wheelFill = {classic: "#2b2b38", sporty: "#2b2b38", rainbow: "url(#rbw)", gold: "#f2b705"}[b.wheels];
+  const big = b.body === "monster", wr = big ? 46 : 30, wy = big ? 205 : 200;
+  const wheel = (x) => `<g><circle cx="${x}" cy="${wy}" r="${wr}" fill="${wheelFill}"/><circle cx="${x}" cy="${wy}" r="${wr * .45}" fill="${b.wheels === "sporty" ? "#e8ecf5" : "#c9cfdc"}"/>${b.wheels === "sporty" ? `<path d="M${x - wr * .4} ${wy}h${wr * .8}M${x} ${wy - wr * .4}v${wr * .8}" stroke="#2b2b38" stroke-width="5"/>` : ""}</g>`;
+  const lift = big ? -24 : 0;
+  const bodies = {
+    racer: `<path d="M40 175 Q50 140 120 135 L170 105 Q215 92 265 108 L310 135 Q370 138 380 175 Z" fill="${c}"/><path d="M180 112 Q215 100 255 112 L285 135 L170 135 Z" fill="#cfefff"/>`,
+    jeep: `<rect x="45" y="120" width="320" height="60" rx="14" fill="${c}"/><path d="M120 120 L140 70 H270 L285 120 Z" fill="${c}"/><path d="M150 78 H200 V118 H136 Z M210 78 H262 L274 118 H210 Z" fill="#cfefff"/><rect x="360" y="130" width="14" height="40" rx="5" fill="${dark}"/>`,
+    truck: `<rect x="40" y="125" width="330" height="55" rx="12" fill="${c}"/><path d="M240 125 L255 70 H340 Q360 70 365 95 L370 125 Z" fill="${c}"/><path d="M265 78 H335 Q350 78 352 98 L355 120 H258 Z" fill="#cfefff"/><rect x="45" y="112" width="190" height="16" rx="6" fill="${dark}"/>`,
+    bus: `<rect x="35" y="60" width="340" height="122" rx="22" fill="${c}"/>${[60, 125, 190, 255].map((x) => `<rect x="${x}" y="78" width="52" height="42" rx="8" fill="#cfefff"/>`).join("")}<rect x="318" y="78" width="40" height="80" rx="8" fill="#cfefff"/><rect x="35" y="140" width="340" height="10" fill="${dark}"/>`,
+    monster: `<rect x="50" y="115" width="310" height="60" rx="16" fill="${c}"/><path d="M110 115 L130 62 H270 L295 115 Z" fill="${c}"/><path d="M140 70 H200 V110 H124 Z M210 70 H262 L282 110 H210 Z" fill="#cfefff"/><rect x="70" y="170" width="270" height="14" fill="#5b6470"/>`,
+  };
+  const driverAt = {racer: [215, 128], jeep: [170, 112], truck: [300, 112], bus: [338, 115], monster: [165, 104]}[b.body];
+  const driver = `<text x="${driverAt[0]}" y="${driverAt[1]}" font-size="40" text-anchor="middle">${{kid: "🧒", dog: "🐶", cat: "🐱", unicorn: "🦄", robot: "🤖"}[b.driver]}</text>`;
+  const topY = {racer: 108, jeep: 70, truck: 70, bus: 60, monster: 62}[b.body];
+  const tops = {none: "", spoiler: `<path d="M40 150 L30 112 H90 L80 150" fill="${dark}"/><rect x="22" y="104" width="76" height="12" rx="5" fill="#1d2340"/>`,
+    siren: `<rect x="195" y="${topY - 26}" width="40" height="26" rx="8" fill="#e0245e"/><rect x="215" y="${topY - 26}" width="20" height="26" rx="6" fill="#1fa6e0"/>`,
+    surf: `<ellipse cx="210" cy="${topY - 12}" rx="120" ry="12" fill="#ffc531" stroke="#ff8a1f" stroke-width="4"/>`,
+    rocket: `<rect x="-10" y="135" width="55" height="26" rx="10" fill="#9aa3b5"/><path d="M-10 140 L-60 148 L-10 156 Z" fill="#ff8a1f"/><path d="M-10 143 L-40 148 L-10 153 Z" fill="#ffc531"/>`}[b.top];
+  const decos = {none: "", stripes: `<rect x="60" y="150" width="300" height="9" fill="#fff" opacity=".8"/><rect x="60" y="164" width="300" height="5" fill="#fff" opacity=".8"/>`,
+    star: `<text x="110" y="172" font-size="38" text-anchor="middle">⭐</text>`, flames: `<path d="M55 170 q30 -40 50 -10 q20 -35 40 -5 q15 -30 35 5 Z" fill="#ff8a1f"/><path d="M60 170 q25 -25 40 -5 q20 -22 32 0 Z" fill="#ffc531"/>`,
+    num: `<circle cx="120" cy="155" r="22" fill="#fff"/><text x="120" y="167" font-size="32" font-weight="800" text-anchor="middle" fill="#1d2340" font-family="Fredoka,sans-serif">7</text>`}[b.deco];
+  const wx = b.body === "bus" ? [100, 310] : [100, 300];
+  return `<svg viewBox="-70 0 520 260" role="img" aria-label="${esc(b.body)} car"><defs><linearGradient id="rbw" x1="0" x2="1"><stop offset="0" stop-color="#e0457b"/><stop offset=".33" stop-color="#ffc531"/><stop offset=".66" stop-color="#2bb673"/><stop offset="1" stop-color="#1fa6e0"/></linearGradient></defs>
+    <g transform="translate(0 ${lift})">${tops}${bodies[b.body]}${decos}${driver}</g>${wheel(wx[0])}${wheel(wx[1])}</svg>`;
+}
+
+function robotSvg(b) {
+  const c = b.c, metal = "#c9cfdc", dark = "#1d2340";
+  const heads = {box: `<rect x="140" y="40" width="120" height="95" rx="14" fill="${c}"/>`, round: `<circle cx="200" cy="88" r="58" fill="${c}"/>`,
+    tv: `<rect x="128" y="42" width="144" height="94" rx="10" fill="${metal}"/><rect x="140" y="52" width="120" height="74" rx="8" fill="${c}"/><circle cx="262" cy="130" r="4" fill="${dark}"/>`,
+    dome: `<path d="M138 132 V100 a62 62 0 0 1 124 0 V132 Z" fill="${c}"/><path d="M150 100 a50 50 0 0 1 100 0" fill="#cfefff" opacity=".7"/>`};
+  const eyes = {dots: `<circle cx="175" cy="88" r="9" fill="${dark}"/><circle cx="225" cy="88" r="9" fill="${dark}"/>`,
+    big: `<circle cx="175" cy="86" r="18" fill="#fff"/><circle cx="225" cy="86" r="18" fill="#fff"/><circle cx="179" cy="88" r="8" fill="${dark}"/><circle cx="229" cy="88" r="8" fill="${dark}"/>`,
+    hearts: `<text x="175" y="100" font-size="30" text-anchor="middle">❤️</text><text x="225" y="100" font-size="30" text-anchor="middle">❤️</text>`,
+    visor: `<rect x="150" y="74" width="100" height="26" rx="13" fill="${dark}"/><rect x="162" y="82" width="76" height="8" rx="4" fill="#5ef0ff"/>`}[b.eyes];
+  const mouth = `<rect x="182" y="112" width="36" height="8" rx="4" fill="${dark}" opacity=".7"/>`;
+  const ant = {none: "", ball: `<line x1="200" y1="40" x2="200" y2="12" stroke="${dark}" stroke-width="5"/><circle cx="200" cy="10" r="9" fill="#e0245e"/>`,
+    two: `<line x1="170" y1="40" x2="155" y2="10" stroke="${dark}" stroke-width="5"/><line x1="230" y1="40" x2="245" y2="10" stroke="${dark}" stroke-width="5"/><circle cx="155" cy="8" r="8" fill="#ffc531"/><circle cx="245" cy="8" r="8" fill="#ffc531"/>`,
+    prop: `<line x1="200" y1="40" x2="200" y2="18" stroke="${dark}" stroke-width="5"/><ellipse class="spin" cx="200" cy="16" rx="44" ry="7" fill="#1fa6e0"/>`}[b.ant];
+  const bodies = {box: `<rect x="130" y="145" width="140" height="120" rx="16" fill="${c}"/>`, barrel: `<ellipse cx="200" cy="205" rx="78" ry="64" fill="${c}"/>`,
+    heart: `<rect x="130" y="145" width="140" height="120" rx="20" fill="${c}"/><text x="200" y="222" font-size="54" text-anchor="middle">💖</text>`,
+    star: `<rect x="130" y="145" width="140" height="120" rx="20" fill="${c}"/><text x="200" y="222" font-size="54" text-anchor="middle">⭐</text>`}[b.body];
+  const panel = b.body === "box" || b.body === "barrel" ? `<rect x="170" y="175" width="60" height="40" rx="8" fill="${metal}"/><circle cx="185" cy="195" r="6" fill="#2bb673"/><circle cx="215" cy="195" r="6" fill="#e0245e"/>` : "";
+  const armL = {stick: `<rect x="80" y="160" width="50" height="14" rx="7" fill="${metal}"/><circle cx="78" cy="167" r="13" fill="${c}"/>`,
+    claw: `<rect x="80" y="160" width="50" height="14" rx="7" fill="${metal}"/><path d="M80 152 q-30 15 0 30 l6 -9 q-14 -6 0 -12 Z" fill="${dark}"/>`,
+    wave: `<rect x="84" y="128" width="14" height="50" rx="7" fill="${metal}" transform="rotate(-20 98 170)"/><text x="78" y="128" font-size="34" text-anchor="middle">✋</text><rect x="96" y="162" width="36" height="14" rx="7" fill="${metal}"/>`,
+    boxer: `<rect x="90" y="160" width="40" height="14" rx="7" fill="${metal}"/><circle cx="78" cy="167" r="22" fill="#e0245e"/>`}[b.arms];
+  const armR = b.arms === "wave" ? `<rect x="80" y="160" width="50" height="14" rx="7" fill="${metal}"/><circle cx="78" cy="167" r="13" fill="${c}"/>` : armL;
+  const legs = {legs: `<rect x="155" y="262" width="22" height="34" rx="8" fill="${metal}"/><rect x="223" y="262" width="22" height="34" rx="8" fill="${metal}"/><rect x="145" y="292" width="42" height="14" rx="7" fill="${dark}"/><rect x="213" y="292" width="42" height="14" rx="7" fill="${dark}"/>`,
+    wheels: `<rect x="185" y="262" width="30" height="18" fill="${metal}"/><circle cx="200" cy="290" r="20" fill="${dark}"/><circle cx="200" cy="290" r="8" fill="${metal}"/>`,
+    tracks: `<rect x="135" y="268" width="130" height="38" rx="19" fill="${dark}"/>${[155, 185, 215, 245].map((x) => `<circle cx="${x}" cy="287" r="9" fill="${metal}"/>`).join("")}`,
+    jet: `<path d="M165 262 h70 l-10 22 h-50 Z" fill="${metal}"/><path d="M180 284 L200 312 L220 284 Z" fill="#ff8a1f"/><path d="M188 284 L200 302 L212 284 Z" fill="#ffc531"/>`}[b.legs];
+  return `<svg viewBox="0 0 400 320" role="img" aria-label="robot"><g class="rbody">${legs}${bodies}${panel}<g transform="translate(400 0) scale(-1 1)">${armR}</g>${armL}${ant}${heads[b.head]}${eyes}${b.eyes === "hearts" || b.head === "tv" ? "" : mouth}</g></svg>`;
+}
+const buildSvg = (kind, b) => kind === "car" ? carSvg(b) : robotSvg(b);
+
+function drawBuild(kind) {
+  migrateBuilds(); stopWalkers();
+  const K = BUILD[kind], W = S.builds[kind], b = W.list[W.active];
+  const cards = W.list.map((x, i) => `<button class="hcard ${i === W.active ? "on" : ""}" data-bgo="${i}">${buildSvg(kind, x)}<b>${K.e} ${i + 1}</b></button>`).join("")
+    + (W.list.length < BUILD_MAX ? `<button class="hcard locked addb" data-bnew="1"><div class="e" style="font-size:42px">➕</div><b>New ${K.name}</b><small>${W.list.length === 1 ? "Free!" : (S.points >= BUILD_SLOT_PRICE ? "Buy for" : "Save up") + " ⭐ " + BUILD_SLOT_PRICE}</small></button>` : "");
+  const partRows = K.parts.map(([cat, label, opts]) => `<h3 class="bcat">${esc(label)}</h3><div class="bparts">${opts.map(([id, n, e, p]) => {
+    const own = ownsPart(kind, cat, id), on = b[cat] === id;
+    return `<button class="item ${on ? "own" : ""}" data-bpart="${cat}:${id}" ${!own && S.points < p ? "disabled" : ""} aria-pressed="${on}"><div class="e">${e}</div><div class="n">${esc(n)}</div><div class="p">${on ? "Using" : own ? "Free" : "⭐ " + p}</div></button>`; }).join("")}</div>`).join("");
+  const paints = BUILD_COLOURS.map(([c, n]) => { const own = W.paints.includes(c), on = b.c === c;
+    return `<button class="item ${on ? "own" : ""}" data-bpaint="${c}" ${!own && S.points < BUILD_PAINT_PRICE ? "disabled" : ""}><div class="e"><span class="sw" style="background:${c};width:34px;height:34px"></span></div><div class="n">${n}</div><div class="p">${on ? "Using" : own ? "Free" : "⭐ " + BUILD_PAINT_PRICE}</div></button>`; }).join("");
+  $("v-house").innerHTML = `${houseSwitch(kind)}
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px">
+      <h2 class="sec" style="margin:0">${esc(P.name)}'s ${K.name} ${W.active + 1}</h2><span class="muted">You have ⭐ ${S.points}</span></div>
+    <div class="bstage ${kind}" id="bstage">${buildSvg(kind, b)}</div>
+    <p style="text-align:center;margin:10px 0 0"><button class="btn primary" id="bGo" type="button">${K.e} ${K.go}</button></p>
+    <p class="muted" style="margin:8px 0 0;text-align:center"><b>Tap</b> a part to put it on. Buy a part once and use it on all your ${K.plural}.</p>
+  </div>
+  <h2 class="sec">My ${K.plural}</h2><div class="hstrip">${cards}</div>
+  <h2 class="sec">Colour</h2><div class="bparts">${paints}</div>
+  ${partRows}`;
+  wireHouseSwitch();
+  const redraw = () => { save(); renderTop(); drawBuild(kind); };
+  $("bGo").onclick = () => { const st = $("bstage"); st.classList.remove("going"); void st.offsetWidth; st.classList.add("going"); tone(kind === "car" ? 330 : 660, .25); speak(K.goSay).catch(() => {}); };
+  document.querySelectorAll("[data-bgo]").forEach((x) => x.onclick = () => { W.active = +x.dataset.bgo; redraw(); });
+  document.querySelectorAll("[data-bnew]").forEach((x) => x.onclick = () => {
+    const price = W.list.length === 1 ? 0 : BUILD_SLOT_PRICE;
+    if (S.points < price) { speak(`You need ${price - S.points} more stars for a new ${K.name}. Keep playing!`).catch(() => {}); return; }
+    S.points -= price; W.list.push(newBuild(kind)); W.active = W.list.length - 1; checkBadges(); sndFanfare(); confetti(); speak(`A brand new ${K.name}! Let's build it.`).catch(() => {}); redraw(); });
+  document.querySelectorAll("[data-bpart]").forEach((x) => x.onclick = () => { const [cat, id] = x.dataset.bpart.split(":"), part = buildPart(kind, cat, id);
+    if (b[cat] === id) return;
+    if (!ownsPart(kind, cat, id)) { if (S.points < part[3]) return; S.points -= part[3]; W.owned.push(cat + ":" + id); speak(`You got the ${part[1]}!`).catch(() => {}); }
+    b[cat] = id; tone(880, .15); checkBadges(); redraw(); $("bstage")?.scrollIntoView({behavior: "smooth", block: "center"}); });
+  document.querySelectorAll("[data-bpaint]").forEach((x) => x.onclick = () => { const c = x.dataset.bpaint;
+    if (b.c === c) return; if (!W.paints.includes(c)) { if (S.points < BUILD_PAINT_PRICE) return; S.points -= BUILD_PAINT_PRICE; W.paints.push(c); }
+    b.c = c; tone(700, .12); redraw(); });
+}
+
+// switch between homes, the town, cars and robots
 function houseSwitch(on) {
-  return `<div class="hswitch" role="tablist"><button type="button" role="tab" data-hv="home" aria-selected="${on === "home"}">🏠 My homes</button><button type="button" role="tab" data-hv="town" aria-selected="${on === "town"}">🏙️ My town</button></div>`;
+  return `<div class="hswitch" role="tablist">${[["home", "🏠", "Homes"], ["town", "🏙️", "Town"], ["car", "🚗", "Cars"], ["robot", "🤖", "Robots"]].map(([k, e, n]) => `<button type="button" role="tab" data-hv="${k}" aria-selected="${on === k}"><span aria-hidden="true">${e}</span> ${n}</button>`).join("")}</div>`;
 }
 function wireHouseSwitch() {
   document.querySelectorAll("[data-hv]").forEach((b) => b.onclick = () => { S.houseView = b.dataset.hv; townTool = null; townPick = null; save(); drawHouse(); });
@@ -2574,6 +2769,7 @@ function wireHouseSwitch() {
 // ================================================================== tabs + boot
 function tab(name) {
   for (const t of ["play", "learn", "games", "house", "parent"]) { $("v-" + t).hidden = t !== name; $("t-" + t).setAttribute("aria-pressed", t === name); }
+  stat("used/" + name, "Used: " + name);
   if (name !== "play") { lockId++; try { synth?.cancel(); } catch (e) {} }
   if (name !== "games") stopGame();
   if (name !== "house") stopWalkers();
@@ -2591,8 +2787,15 @@ $("t-parent").onclick = () => tab("parent");
 $("playerChip").onclick = whoScreen;
 
 // offline support: keep a copy of the game on this device
-if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost") {
-  try { navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch (e) {}
+// a new version reloads straight away at start-up, or else the next time the game is reopened, never mid-round
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  try {
+    const hadSW = !!navigator.serviceWorker.controller, bootAt = Date.now();
+    let freshVersion = false;
+    navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then((r) => { r.update().catch(() => {}); document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (!hadSW) return; if (Date.now() - bootAt < 8000) { saveNow(); location.reload(); } else freshVersion = true; });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && freshVersion) { saveNow(); freshVersion = false; document.addEventListener("visibilitychange", () => { if (!document.hidden) location.reload(); }, {once: true}); } });
+  } catch (e) {}
 }
 const netState = () => { $("offline").hidden = navigator.onLine; };
 addEventListener("online", netState); addEventListener("offline", netState); netState();

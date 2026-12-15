@@ -50,3 +50,12 @@ New players see a short welcome tour, then a "What would you like to do?" choose
 
 ## My town
 In My house, the "My town" switch opens a town map. Children spend stars on town buildings, lay roads for free, and place their own homes. The town levels up as buildings go up, unlocking bigger land and new buildings, and their characters walk around the roads.
+
+## Cars and robots
+In the Build tab (🏠), the switch at the top has Homes, Town, Cars and Robots. In Cars and Robots, children tap parts to put them on: bodies, wheels, stickers, drivers, heads, eyes, arms, legs and colours. A part costs stars once and is then free for all their builds. The second car or robot is free, and later ones cost 150 stars, up to 6 of each. The Drive! and Dance! buttons animate the build.
+
+## Anonymous stats
+The game sends a few anonymous counts to GoatCounter at `kidsquizhouse.goatcounter.com`: visits, device type, visit length bands, which tabs were opened, the game version, and error messages. No names, ages or answers are sent, and no cookies are set. Stats are only sent from kidsquizhouse.com, not from test copies. To change the GoatCounter address, edit `STATS_URL` in `index.html` and the two `goatcounter` entries in its Content-Security-Policy line.
+
+## Updates reach everyone
+When you change any file, also change `VERSION` in `sw.js` (for example `kqh-v10` to `kqh-v11`) and `APP_VERSION` in `index.html`. Devices then fetch the new version the next time the game is opened. The game never reloads in the middle of a round. The Stats dashboard shows which versions are still in use.
