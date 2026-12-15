@@ -24,6 +24,19 @@
 @font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+/* Christmas theme (on in December unless a grown-up switches it off). Pure CSS: no images or files to load. */
+body.xmas{background:linear-gradient(#cfe9ff,#e9f7ff 60%,#fff 100%)}
+body.xmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.9;
+  background-image:radial-gradient(circle,#fff 1.6px,transparent 2.2px),radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,#fff 2px,transparent 2.6px);
+  background-size:97px 113px,61px 79px,139px 151px;background-position:0 0,23px 41px,57px 9px;animation:snow 22s linear infinite}
+body.xmas::after{content:"";position:fixed;left:0;right:0;top:0;height:14px;pointer-events:none;z-index:50;
+  background:radial-gradient(circle at 12px 6px,#ffc531 5px,transparent 6px) 0 0/44px 14px repeat-x,radial-gradient(circle at 12px 6px,#e0457b 4px,transparent 5px) 22px 4px/44px 14px repeat-x}
+body.xmas .card{border-top:6px solid #2bb673;position:relative;z-index:1}
+.xmasbadge{display:inline-block;margin:0 auto 10px;padding:6px 16px;border-radius:999px;background:#c12f64;color:#fff;font:700 15px Fredoka,sans-serif;box-shadow:0 3px 0 #7d1a3f}
+body:not(.xmas) .xmasbadge{display:none}
+.countdown{display:inline-block;margin:0 auto 10px;padding:6px 16px;border-radius:999px;background:#7b5cff;color:#fff;font:700 15px Fredoka,sans-serif}
+@keyframes snow{to{background-position:0 113px,23px 120px,57px 160px}}
+@media (prefers-reduced-motion:reduce){body.xmas::before{animation:none}}
 </style>
 <style>
 /* VOICE occasion: a child's game, bright and warm, never noisy
@@ -594,6 +607,7 @@ function wireVoicePicker() {
   fillVoices();
   $("vRate").value = vPref.rate || 1; $("vPitch").value = vPref.pitch || 1.1;
   $("vSel").onchange = (e) => { vPref.name = e.target.value; saveVPref(); pickVoice(); };
+  if ($("setXmas")) $("setXmas").onchange = (e) => { vPref.xmas = e.target.checked; saveVPref(); applyTheme(); };
   $("vKind").onchange = (e) => { vPref.device = e.target.value === "device"; saveVPref(); hush(); $("vSelRow").hidden = !vPref.device; $("vPitch").closest("label").hidden = !vPref.device; };
   $("vPitch").closest("label").hidden = !vPref.device;
   $("vRate").onchange = (e) => { vPref.rate = +e.target.value; saveVPref(); };
@@ -1800,6 +1814,7 @@ function drawParent(open) {
     <div class="lvgrid">${keys.map((k) => `<label>${esc(info(k).name)}<select data-lv="${k}">${Array.from({length: 12}, (_, i) => `<option ${S.levels[k] === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label>`).join("")}</div>
     <h2 class="sec">Settings</h2>
     <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setRead" ${S.settings.read ? "checked" : ""}> Read questions aloud</label>
+    <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="setXmas" ${document.body.classList.contains("xmas") ? "checked" : ""}> Christmas look (snow and lights)</label>
     <div class="voicebox">
       <h3>Ira's voice <small class="muted">(this device)</small></h3>
       <label>Voice <select id="vKind"><option value="ira" ${vPref.device ? "" : "selected"}>Ira (the same on every device)</option><option value="device" ${vPref.device ? "selected" : ""} ${synth ? "" : "disabled"}>This device's own voice</option></select></label>
@@ -2564,11 +2579,24 @@ function introScreen(step = 0) {
   if ($("inSkip")) $("inSkip").onclick = () => { S.introDone = true; save(); chooserScreen(); };
   $("inNext").onclick = () => { if (last) { S.introDone = true; save(); chooserScreen(); } else introScreen(step + 1); };
 }
+// Christmas look: on in December unless a grown-up has switched it off on this device
+function applyTheme() {
+  const on = vPref.xmas === undefined ? new Date().getMonth() === 11 : !!vPref.xmas;
+  document.body.classList.toggle("xmas", on);
+}
+applyTheme();
+// after 25 December, a countdown to New Year on the home screen
+function newYearBadge() {
+  const now = new Date(), ny = new Date(now.getFullYear() + 1, 0, 1);
+  if (now.getMonth() !== 11 || now.getDate() < 26) return "";
+  const days = Math.ceil((ny - now) / 86400000);
+  return `<span class="countdown">🎆 ${days} ${days === 1 ? "day" : "days"} until New Year!</span>`;
+}
 function hubTiles(noRound) {
   const list = [...(noRound ? [] : [["round", "🎯", "Play a round"]]), ["learn", "📚", "Learn"]];
   if (S.settings.games !== false) list.push(["games", "🎮", "Games"]);
   list.push(["chars", "🧸", "Make a character"], ["house", "🏠", "My house"], ["town", "🏙️", "My town"], ["car", "🚗", "Build a car"], ["robot", "🤖", "Build a robot"]);
-  return `<div class="hub">${list.map(([k, e, n]) => `<button type="button" class="hubtile" data-hub="${k}"><span aria-hidden="true">${e}</span>${n}</button>`).join("")}</div>`;
+  return `<div>${document.body.classList.contains("xmas") ? `<span class="xmasbadge">🎄 Merry Christmas, ${esc(P ? P.name : "friend")}!</span>` : ""}${newYearBadge()}</div><div class="hub">${list.map(([k, e, n]) => `<button type="button" class="hubtile" data-hub="${k}"><span aria-hidden="true">${e}</span>${n}</button>`).join("")}</div>`;
 }
 function wireHub() {
   document.querySelectorAll("[data-hub]").forEach((b) => b.onclick = () => {
