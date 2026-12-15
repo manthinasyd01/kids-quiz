@@ -28,9 +28,11 @@ That keeps the store privacy answers simple: **Data not collected** (Apple) and 
 
 ## Building
 
-Every push that changes the game or this folder builds test copies on GitHub
-(Actions tab → "Mobile app test builds"): an Android APK that installs on a phone, an unsigned Android
-store bundle, and an iPhone simulator build. Nothing is sent to a store.
+Every push that changes the game or this folder builds an Android test copy on GitHub
+(Actions tab → "Android app test build"): an APK that installs on a phone and an unsigned store bundle,
+plus a check that no permission a kids app mustn't have crept in. The iPhone simulator build runs only when
+started by hand (Actions tab → "iPhone app test build" → Run workflow), because GitHub's free Mac machines
+are often busy. Nothing is sent to a store.
 
 On a computer with the tools installed (Node 22+, Android Studio for Android, a Mac with Xcode 26+ for iPhone):
 

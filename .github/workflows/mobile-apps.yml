@@ -1,7 +1,7 @@
-# Builds test copies of the iPhone/iPad and Android apps from the game files.
+# Builds a test copy of the Android app from the game files.
 # Runs on every push that changes the game or the app folder (not on the website alone), and from the Actions tab.
 # It does NOT publish anything to a store: store builds need signing keys, added later as repository secrets.
-name: Mobile app test builds
+name: Android app test build
 
 on:
   workflow_dispatch:
@@ -39,26 +39,3 @@ jobs:
           path: |
             app/android/app/build/outputs/apk/debug/app-debug.apk
             app/android/app/build/outputs/bundle/release/app-release.aab
-
-  ios:
-    runs-on: macos-15
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json}
-      - name: Copy the game into the app
-        working-directory: app
-        run: npm ci && npm run sync -- ios
-      - name: Build for the iPhone simulator (no signing needed)
-        working-directory: app/ios/App
-        run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-          xcodebuild -version
-          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kids-quiz-house-ios-simulator
-          path: app/ios/App/build/Build/Products/Debug-iphonesimulator/App.app
