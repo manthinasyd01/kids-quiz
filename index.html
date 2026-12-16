@@ -262,6 +262,7 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .stepnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .stepnav .go{margin:0}
 .end h1{margin-bottom:4px}.end .big{font:700 46px Fredoka,sans-serif;color:#b07d00}
+.topicpick{margin-top:14px}.topicpick summary{cursor:pointer;color:var(--ink2);font:600 16px Fredoka,sans-serif;padding:8px}
 .sumtiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
 .sumtiles div{background:#f6f3ff;border-radius:16px;padding:10px 6px;text-align:center}
 .sumtiles b{display:block;font:700 26px Fredoka,sans-serif;color:var(--berry2)}
@@ -501,7 +502,7 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 // ================================================================== anonymous usage stats (GoatCounter)
 // Counts visits, device type (from the browser and screen size), how long a visit lasts, which parts are used,
 // and errors. No names, ages, answers or anything typed is ever sent, and no cookies are set.
-const APP_VERSION = "2026-12-16-homelink";
+const APP_VERSION = "2026-12-16-quiet";
 const STATS_URL = "https://pavan01.goatcounter.com/count";
 const statsOn = /(^|\.)kidsquizhouse\.com$/.test(location.hostname);
 const statsSent = new Set(), statsStart = Date.now();
@@ -1286,8 +1287,8 @@ function homeScreen() {
       : `<button class="go" id="begin">Play a round</button>`}
     ${tricky ? `<button class="alt" id="review">Practise my tricky ones (${due || tricky})</button>` : ""}
     ${hubTiles(true)}
-    <p class="muted" style="margin-top:16px">Or play a round on one topic:</p>
-    <div class="choices">${kinds.map(([k, n]) => `<button data-kind="${k}" style="background:${info(k).colour}">${esc(n)}</button>`).join("")}</div>
+    <details class="topicpick"><summary>Or play one topic</summary>
+    <div class="choices">${kinds.map(([k, n]) => `<button data-kind="${k}" style="background:${info(k).colour}">${esc(n)}</button>`).join("")}</div></details>
     <button class="alt" id="endDay">🌙 I'm done for today</button>
     <button class="linkbtn" id="switchP">Not ${esc(P.name)}? Switch player</button>
     <p style="margin:6px 0 0"><a class="linkbtn" href="privacy.html">Privacy & security</a></p></div>`;
