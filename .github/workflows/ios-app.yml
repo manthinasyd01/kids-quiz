@@ -35,3 +35,26 @@ jobs:
         with:
           name: kids-quiz-house-ios-simulator
           path: app/ios/App/build/Build/Products/Debug-iphonesimulator/App.app
+      # Opens the app in an iPhone simulator on GitHub's Mac, waits, and saves a screenshot plus the app's log
+      # (JavaScript errors show up there as "JS Error" / "[error]"), so we can see it working without a Mac of our own.
+      - name: Try the app in an iPhone simulator
+        if: always()
+        run: |
+          set -x
+          xcrun simctl list runtimes
+          RT=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"]]; r.sort(key=lambda x:[int(n) for n in x["version"].split(".")]); old=[x for x in r if x["version"].startswith("17.")]; print((old or r)[-1]["identifier"])')
+          UDID=$(xcrun simctl create smoke com.apple.CoreSimulator.SimDeviceType.iPhone-15 "$RT" 2>/dev/null || xcrun simctl create smoke "iPhone 16" "$RT")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" app/ios/App/build/Build/Products/Debug-iphonesimulator/App.app
+          mkdir -p smoke
+          xcrun simctl launch --console-pty "$UDID" com.kidsquizhouse.app > smoke/app-console.txt 2>&1 &
+          sleep 25
+          xcrun simctl io "$UDID" screenshot smoke/screen.png
+          xcrun simctl spawn "$UDID" log show --last 2m --style compact --predicate 'process == "App"' > smoke/app-log.txt 2>&1 || true
+          echo "----- app console -----"; cat smoke/app-console.txt | head -200
+          echo "----- errors in log -----"; grep -iE "error|exception|⚡️" smoke/app-log.txt | head -100 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-smoke-test
+          path: smoke/
