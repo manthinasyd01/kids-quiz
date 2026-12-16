@@ -38,7 +38,7 @@ Everything is saved on the device only. See `privacy.html`, which is linked from
 `sw.js` keeps a copy of the game on the device after the first visit, so it works without internet. If you add or rename files, add them to the list in `sw.js` and change `VERSION` (e.g. to `kqh-v2`).
 
 ## Ira's voice
-Ira speaks with recorded voice clips (the Kokoro "Bella" voice), so she sounds the same on every device. The clips live in the `voice` folder: `index.json` lists every recorded sentence and piece, and the `pack-*.mp3` files hold the audio. Sentences that aren't recorded, such as questions added in the Grown-ups tab, use the device's own voice instead. Grown-ups can switch to the device voice in Grown-ups → Settings. If you change or add questions, ask for the voice clips to be re-recorded.
+Ira speaks with recorded voice clips (the Kokoro "Bella" voice), so she sounds the same on every device. The clips live in the `voice` folder: `index.json` lists every recorded sentence and piece, and the `pack-*.mp3` files hold the audio. The game fetches only the few KB of each clip when Ira first says it (not whole packs), and keeps it for offline play. Sentences that aren't recorded, such as questions added in the Grown-ups tab, use the device's own voice instead. Grown-ups can switch to the device voice in Grown-ups → Settings. If you change or add questions, ask for the voice clips to be re-recorded.
 
 ## Telugu
 

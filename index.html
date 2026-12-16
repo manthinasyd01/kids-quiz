@@ -13,6 +13,17 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://www.kidsquizhouse.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kids Quiz House">
+<meta property="og:title" content="Kids Quiz House">
+<meta property="og:description" content="A free read-aloud learning quiz for ages 4 to 12: maths, spelling, science and more, with stars to build a dream house.">
+<meta property="og:url" content="https://www.kidsquizhouse.com/">
+<meta property="og:image" content="https://www.kidsquizhouse.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kids Quiz House: a read-aloud learning quiz for ages 4 to 12">
+<meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://pavan01.goatcounter.com; font-src 'self'; connect-src 'self' https://pavan01.goatcounter.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -475,7 +486,7 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 // ================================================================== anonymous usage stats (GoatCounter)
 // Counts visits, device type (from the browser and screen size), how long a visit lasts, which parts are used,
 // and errors. No names, ages, answers or anything typed is ever sent, and no cookies are set.
-const APP_VERSION = "2026-12-15-voice";
+const APP_VERSION = "2026-12-16-lazyvoice";
 const STATS_URL = "https://pavan01.goatcounter.com/count";
 const statsOn = /(^|\.)kidsquizhouse\.com$/.test(location.hostname);
 const statsSent = new Set(), statsStart = Date.now();
@@ -640,16 +651,27 @@ function vIndex() {
   if (!VOICE.loading) VOICE.loading = fetch("voice/index.json").then((r) => r.ok ? r.json() : null).then((j) => (VOICE.idx = j)).catch(() => { VOICE.loading = null; return null; });
   return VOICE.loading;
 }
-function vPack(i) {
-  return VOICE.packs[i] || (VOICE.packs[i] = fetch("voice/" + VOICE.idx.packs[i]).then((r) => { if (!r.ok) throw new Error("voice pack " + r.status); return r.arrayBuffer(); })
-    .catch((e) => { delete VOICE.packs[i]; throw e; }));
+// fetch only the bytes of one clip from its pack (a few KB), not the whole 3 MB pack.
+// If the server ever sends the whole pack instead, keep it and slice clips from it.
+const vClipLoads = new Map();
+function vClip(p, off, len) {
+  if (VOICE.packs[p]) return VOICE.packs[p].then((b) => b.slice(off, off + len));
+  const k = p + ":" + off;
+  if (!vClipLoads.has(k)) vClipLoads.set(k, fetch("voice/" + VOICE.idx.packs[p] + "?r=" + off + "-" + len, {headers: {Range: "bytes=" + off + "-" + (off + len - 1)}})
+    .then(async (r) => {
+      if (!r.ok) throw new Error("voice clip " + r.status);
+      const b = await r.arrayBuffer();
+      if (b.byteLength === len) return b;
+      VOICE.packs[p] = Promise.resolve(b); return b.slice(off, off + len);
+    }).finally(() => vClipLoads.delete(k)));
+  return vClipLoads.get(k);
 }
 const vDecoded = new Map();
 async function vBuffer(key) {
   if (vDecoded.has(key)) return vDecoded.get(key);
-  const [p, off, len] = VOICE.idx.clips[key], buf = await vPack(p);
+  const [p, off, len] = VOICE.idx.clips[key], buf = await vClip(p, off, len);
   actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-  const ab = await new Promise((res, rej) => { const pr = actx.decodeAudioData(buf.slice(off, off + len), res, rej); if (pr && pr.catch) pr.catch(rej); });
+  const ab = await new Promise((res, rej) => { const pr = actx.decodeAudioData(buf, res, rej); if (pr && pr.catch) pr.catch(rej); });
   if (vDecoded.size > 300) vDecoded.delete(vDecoded.keys().next().value);
   vDecoded.set(key, ab); return ab;
 }
@@ -706,8 +728,9 @@ function synthSay(t, rate) {
 }
 let speakId = 0;
 function hush() { speakId++; vStop(); try { synth?.cancel(); } catch (e) {} }
-// start fetching the common voice pieces once the game has loaded, so the first words aren't delayed
-addEventListener("load", () => setTimeout(() => { if (useClips()) vIndex().then((j) => { if (j && j.preload) j.preload.forEach((i) => vPack(i).catch(() => {})); }); }, 1500));
+// fetch the list of recorded sentences once the game has loaded, so the first words aren't delayed.
+// Each clip is then fetched on its own when Ira first says it (small, so it's quick on mobile data).
+addEventListener("load", () => setTimeout(() => { if (useClips()) vIndex(); }, 1500));
 function speak(text, rate = 0.95) {
   if (Array.isArray(text)) return sayAll(text, rate);
   if (!S || !S.settings.read) return Promise.reject();
