@@ -68,7 +68,7 @@ body{margin:0;background:radial-gradient(circle at 20% 0%,var(--sky2),var(--sky)
 button{font:inherit;cursor:pointer;color:inherit}
 .app{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px max(4vw,16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-right,0px))}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.brand{font:700 24px Fredoka,Nunito,sans-serif;letter-spacing:-.01em;margin-right:auto;color:#1d2340}
+.brand{font:700 24px Fredoka,Nunito,sans-serif;letter-spacing:-.01em;margin-right:auto;color:#1d2340;border:0;background:none;padding:0;cursor:pointer;text-align:left}
 .stars{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px 6px 8px;font:700 20px Fredoka,sans-serif;box-shadow:0 2px 0 rgba(29,35,64,.12)}
 .star{width:26px;height:26px}
 .lv{display:flex;gap:6px}
@@ -474,7 +474,7 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 <body>
 <div class="app">
   <div class="top">
-    <div class="brand">Kids Quiz House</div>
+    <button type="button" class="brand" id="brand" aria-label="Kids Quiz House, go to the home screen">Kids Quiz House</button>
     <span class="offline" id="offline" hidden role="img" aria-label="Playing offline" title="Playing offline"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 18h10a4 4 0 00.6-7.96A6 6 0 006.3 8.6 4.7 4.7 0 007 18z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
     <button class="player" id="playerChip" hidden aria-label="Switch player"></button>
     <div class="stars" id="starsBox" hidden aria-label="Stars"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc531" stroke="#e0a100" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="points">0</span></div>
@@ -501,7 +501,7 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 // ================================================================== anonymous usage stats (GoatCounter)
 // Counts visits, device type (from the browser and screen size), how long a visit lasts, which parts are used,
 // and errors. No names, ages, answers or anything typed is ever sent, and no cookies are set.
-const APP_VERSION = "2026-12-16-jokes";
+const APP_VERSION = "2026-12-16-homelink";
 const STATS_URL = "https://pavan01.goatcounter.com/count";
 const statsOn = /(^|\.)kidsquizhouse\.com$/.test(location.hostname);
 const statsSent = new Set(), statsStart = Date.now();
@@ -3089,6 +3089,8 @@ $("t-learn").onclick = () => tab("learn");
 $("t-games").onclick = () => tab("games");
 $("t-parent").onclick = () => tab("parent");
 $("playerChip").onclick = whoScreen;
+// the name at the top goes back to the home screen (a question in progress is kept, with "Carry on")
+$("brand").onclick = () => { if (P && S) { tab("play"); homeScreen(); } else whoScreen(); };
 
 // offline support: keep a copy of the game on this device
 // a new version reloads straight away at start-up, or else the next time the game is reopened, never mid-round
