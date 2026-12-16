@@ -5,7 +5,7 @@ A read-aloud learning quiz for ages 4 to 12: maths, spelling, science, geography
 ## Put it online with GitHub Pages
 
 1. On github.com, click **+** → **New repository**. Name it `kids-quiz`, choose **Public**, and click **Create repository**.
-2. Click **uploading an existing file**, drag in everything: the `fonts` folder and the files `index.html`, `privacy.html`, `sw.js`, `telugu.js`, `questions.js`, `lessons.js`, `icon.png`, `icon-512.png`, `manifest.webmanifest`, `README.md`), and click **Commit changes**.
+2. Click **uploading an existing file**, drag in everything: the `fonts` and `voice` folders and the files `index.html`, `privacy.html`, `sw.js`, `telugu.js`, `questions.js`, `lessons.js`, `words.js`, `icon.png`, `icon-512.png`, `share.png`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, `CNAME` and `README.md`, and click **Commit changes**.
 3. Go to **Settings** → **Pages**. Under "Build and deployment", set **Source** to **Deploy from a branch**, choose **main** and **/ (root)**, and click **Save**.
 4. After a minute or two, it's live at `https://<your-username>.github.io/kids-quiz/`
 
@@ -44,6 +44,9 @@ Ira speaks with recorded voice clips (the Kokoro "Bella" voice), so she sounds t
 
 Telugu words, numbers and letters live in `telugu.js`. Check them with a Telugu speaker and edit any line to match how your family says it. Turn Telugu on per child in Grown-ups → Topics, and record your own voice for each word under Grown-ups → Telugu.
 
+
+## End of the day
+The "I'm done for today" button (on the home screen and after each round) shows a summary of the day: minutes played, questions, right first time, stars, lessons and topics practised, level-ups, and what to practise tomorrow. Grown-ups → Stats to date shows totals per topic and one row per day; tap a day to see its summary. Day-by-day stats are kept on the device only, for the last 400 days.
 
 ## Games
 The Games tab has Memory match, Bubble pop, Copy the colours, Tic-tac-toe and Word tiles. `words.js` is the word list for Word tiles (about 10,000 common words, with rude and grown-up words removed). Games give at most 30 stars a day; Grown-ups can hide the tab or unlock it only after a quiz round.

@@ -262,6 +262,17 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .stepnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .stepnav .go{margin:0}
 .end h1{margin-bottom:4px}.end .big{font:700 46px Fredoka,sans-serif;color:#b07d00}
+.sumtiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.sumtiles div{background:#f6f3ff;border-radius:16px;padding:10px 6px;text-align:center}
+.sumtiles b{display:block;font:700 26px Fredoka,sans-serif;color:var(--berry2)}
+.sumtiles small{font-weight:700;color:var(--ink2)}
+.sumsec{text-align:left;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:#fff;border:2px solid var(--line)}
+.sumsec h3{margin:0 0 6px;font:700 18px Fredoka,sans-serif}
+.sumsec ul{margin:0;padding-left:20px}.sumsec li{margin:3px 0}
+.daytable{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.daytable th,.daytable td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+.daytable th:first-child,.daytable td:first-child{text-align:left}
+.daytable button{border:0;background:none;color:var(--berry2);text-decoration:underline;font:inherit;padding:0}
 .newb{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
 .mystery{display:block;margin:12px auto 0;border:0;background:none;font-size:70px;line-height:1;cursor:pointer;animation:wob 1.2s ease-in-out infinite}
 @keyframes wob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -486,7 +497,7 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 // ================================================================== anonymous usage stats (GoatCounter)
 // Counts visits, device type (from the browser and screen size), how long a visit lasts, which parts are used,
 // and errors. No names, ages, answers or anything typed is ever sent, and no cookies are set.
-const APP_VERSION = "2026-12-16-lazyvoice";
+const APP_VERSION = "2026-12-16-daysummary";
 const STATS_URL = "https://pavan01.goatcounter.com/count";
 const statsOn = /(^|\.)kidsquizhouse\.com$/.test(location.hostname);
 const statsSent = new Set(), statsStart = Date.now();
@@ -566,7 +577,7 @@ function freshState(age) {
   for (const t of Object.keys(TOPICS)) { topics[t] = t === "shows" ? age <= 8 : true; levels[t] = L; }
   return {points: 0, levels, run: {}, miss: {}, owned: [], wall: "#fff1b8", roof: "#e0457b", custom: [],
     settings: {read: true, pip: true, sounds: true, teLetters: false, topics}, stats: {asked: 0, first: 0}, recent: [], pipLog: [], session: null, turn: 0, triviaTurn: 0,
-    skills: {}, mistakes: {}, days: {}, lessonsDone: [], badges: [], rounds: 0, graduated: 0, round: null, paused: null};
+    skills: {}, mistakes: {}, days: {}, lessonsDone: [], badges: [], rounds: 0, graduated: 0, round: null, paused: null, daily: {}};
 }
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.players)) store = s; } catch (e) {}
@@ -872,6 +883,23 @@ function lessonFor(topic, text) {
 }
 const DAY = 86400000;
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+// ---------- what happened each day (for the end-of-day summary and the grown-ups' stats). Kept on this device only.
+function dayLog(k = todayKey()) {
+  S.daily = S.daily || {};
+  if (!S.daily[k]) {
+    S.daily[k] = {ms: 0, asked: 0, first: 0, stars: 0, topics: {}, lessons: [], badges: [], fixed: 0, games: 0, lv0: Object.assign({}, S.levels)};
+    const keys = Object.keys(S.daily).sort(); while (keys.length > 400) delete S.daily[keys.shift()];
+  }
+  return S.daily[k];
+}
+function logAnswer(kind, ok) {
+  const d = dayLog(), t = d.topics[kind] = d.topics[kind] || {a: 0, r: 0};
+  d.asked++; t.a++; if (ok) { d.first++; t.r++; }
+}
+// time played: counted in 15-second steps while the game is on screen and someone has touched it in the last 2 minutes
+let lastTouch = 0;
+for (const ev of ["pointerdown", "keydown"]) addEventListener(ev, () => { lastTouch = Date.now(); }, {capture: true, passive: true});
+setInterval(() => { if (S && P && !document.hidden && Date.now() - lastTouch < 120000) { dayLog().ms += 15000; save(); } }, 15000);
 function skillStatus(id) {
   const k = S.skills[id]; if (!k || k.r + k.w === 0) return "none";
   return k.r >= 5 && k.r / (k.r + k.w) >= 0.75 ? "mastered" : "learning";
@@ -1126,6 +1154,7 @@ const BADGES = [
 function checkBadges(R) {
   const got = [];
   for (const b of BADGES) if (!S.badges.includes(b.id) && b.ok(R)) { S.badges.push(b.id); got.push(b); }
+  if (got.length) dayLog().badges.push(...got.map((b) => b.id));
   return got;
 }
 
@@ -1133,7 +1162,7 @@ function roundEnd() {
   const R = S.round || {n: 0, right: 0, stars: 0, len: 0, mode: "mix"};
   S.rounds++; const dk = todayKey(); S.days[dk] = (S.days[dk] || 0) + 1;
   let extra = "";
-  if (R.mode === "lesson" && R.lesson && !S.lessonsDone.includes(R.lesson)) { S.lessonsDone.push(R.lesson); S.points += 15; R.stars += 15; extra = "Lesson complete! +15 bonus stars"; }
+  if (R.mode === "lesson" && R.lesson && !S.lessonsDone.includes(R.lesson)) { S.lessonsDone.push(R.lesson); S.points += 15; R.stars += 15; dayLog().stars += 15; dayLog().lessons.push(R.lesson); extra = "Lesson complete! +15 bonus stars"; }
   const got = checkBadges(R);
   const mystery = S.rounds % 3 === 0;
   const back = R.mode === "lesson" && S.paused;
@@ -1149,18 +1178,97 @@ function roundEnd() {
     ${mystery ? `<p style="margin-top:14px;font-weight:700">A mystery box! Tap it to open.</p><button class="mystery" id="mystery" aria-label="Open the mystery box">🎁</button><p id="mysteryOut" style="font:700 22px Fredoka,sans-serif;color:#b07d00;min-height:28px"></p>` : ""}
     ${back ? `<button class="go" id="backRound">Back to my round</button>` : `<button class="go" id="again">Play another round</button>`}
     <button class="alt" id="toLearn">Learn something new</button>
-    <button class="linkbtn" id="toHouse">Spend my stars</button></div>`;
+    <button class="linkbtn" id="toHouse">Spend my stars</button>
+    <button class="linkbtn" id="endDay2">🌙 I'm done for today</button></div>`;
   sndFanfare(); confetti();
   const n = S.days[dk];
   speak(`${R.mode === "lesson" ? "Well done!" : "Round complete!"} You got ${R.right} out of ${R.len} right first time.${n === GOAL ? " And you reached today's goal!" : ""}${got.length ? " You earned a new badge!" : ""}`).catch(() => {});
   if (mystery) $("mystery").onclick = () => { const b = $("mystery"); if (b.disabled) return; b.disabled = true; const win = pick([10, 15, 20, 25, 30, 40]);
-    S.points += win; save(); renderTop(); b.textContent = "✨"; b.style.animation = "none"; $("mysteryOut").textContent = `+${win} bonus stars!`; tone(1047, .4); confetti(); speak(`Wow! ${win} bonus stars!`).catch(() => {}); };
+    S.points += win; dayLog().stars += win; save(); renderTop(); b.textContent = "✨"; b.style.animation = "none"; $("mysteryOut").textContent = `+${win} bonus stars!`; tone(1047, .4); confetti(); speak(`Wow! ${win} bonus stars!`).catch(() => {}); };
   if (back) $("backRound").onclick = () => { S.round = S.paused.round; S.session = S.paused.session; S.paused = null; save(); if (S.session && S.session.cur) resume(); else next(); };
   else $("again").onclick = () => startRound("mix");
   $("toLearn").onclick = () => tab("learn");
+  $("endDay2").onclick = endDayScreen;
   $("toHouse").onclick = () => tab("house");
 }
 
+// ---------- end of the day: what they did, learned, improved, and what to practise next
+const mins = (ms) => Math.round((ms || 0) / 60000);
+const pct = (r, a) => a ? Math.round(100 * r / a) : 0;
+function shortDate(k) { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, {weekday: "short", day: "numeric", month: "short"}); }
+function niceDate(k) { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "long"}); }
+function streakDays() { let n = 0; for (let d = new Date(); S.days[todayKey(d)] || S.daily?.[todayKey(d)]?.asked; d = new Date(d.getTime() - DAY)) n++; return n; }
+function daySummary(k = todayKey()) {
+  const d = (S.daily || {})[k] || {ms: 0, asked: 0, first: 0, stars: 0, topics: {}, lessons: [], badges: [], fixed: 0, games: 0, lv0: {}};
+  const acc = pct(d.first, d.asked);
+  const topics = Object.entries(d.topics).sort((a, b) => b[1].a - a[1].a);
+  const before = Object.entries(S.daily || {}).filter(([dk, v]) => dk < k && v.asked >= 5);
+  const usual = before.length ? pct(before.reduce((n, [, v]) => n + v.first, 0), before.reduce((n, [, v]) => n + v.asked, 0)) : null;
+  const ups = k === todayKey() ? Object.keys(d.lv0 || {}).filter((t) => (S.levels[t] || 0) > d.lv0[t]).map((t) => [info(t).name, d.lv0[t], S.levels[t]]) : [];
+  const learned = [...d.lessons.map((id) => lessonById(id)?.title).filter(Boolean).map((t) => `Lesson: ${t}`),
+    ...topics.map(([t, v]) => `${info(t).name}: ${v.a} question${v.a > 1 ? "s" : ""}, ${v.r} right first time`)];
+  const grew = [...ups.map(([n, a, b]) => `${n} went up from level ${a} to level ${b}`),
+    ...(d.fixed ? [`Fixed ${d.fixed} tricky one${d.fixed > 1 ? "s" : ""} for good`] : []),
+    ...(usual !== null && d.asked >= 5 && acc > usual ? [`${acc}% right first time, better than the usual ${usual}%`] : []),
+    ...topics.filter(([, v]) => v.a >= 3 && v.r === v.a).map(([t]) => `Every ${info(t).name} question right first time`)];
+  const gaps = topics.filter(([, v]) => v.a >= 3 && v.r / v.a < 0.6).map(([t, v]) => `${info(t).name} (${v.r} of ${v.a} right first time)`);
+  const tricky = k === todayKey() ? allMistakes().length : 0;
+  const cheers = [...d.badges.map((id) => BADGES.find((b) => b.id === id)).filter(Boolean).map((b) => `${b.e} New badge: ${b.n}`),
+    ...((S.days[k] || 0) >= GOAL ? ["🎯 Reached the daily goal"] : []),
+    ...(k === todayKey() && streakDays() >= 2 ? [`🔥 Played ${streakDays()} days in a row`] : [])];
+  return {d, acc, learned, grew, gaps, tricky, cheers};
+}
+function summaryHtml(k = todayKey(), forKid = true) {
+  const {d, acc, learned, grew, gaps, tricky, cheers} = daySummary(k);
+  const list = (items) => `<ul>${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  const sec = (title, items, empty) => items.length || empty ? `<div class="sumsec"><h3>${title}</h3>${items.length ? list(items) : `<p class="muted" style="margin:0">${esc(empty)}</p>`}</div>` : "";
+  if (!d.asked && !d.ms && !d.games) return `<p>${forKid ? "We didn't play much today. Come back tomorrow for a fresh round!" : "Nothing was played on this day."}</p>`;
+  return `<div class="sumtiles">
+      <div><b>${mins(d.ms)}</b><small>minutes played</small></div>
+      <div><b>${d.asked}</b><small>questions</small></div>
+      <div><b>${acc}%</b><small>right first time</small></div>
+      <div><b>⭐ ${d.stars}</b><small>stars earned</small></div></div>
+    ${sec("🏆 Congratulations", cheers.length ? cheers : [d.asked ? `You answered ${d.asked} questions. Great effort!` : "You came to play. Great effort!"])}
+    ${sec("📚 What you learned", learned, d.games ? `Played ${d.games} game${d.games > 1 ? "s" : ""}` : "")}
+    ${sec("🌱 How you grew", grew, "")}
+    ${sec(forKid ? "💪 Tomorrow, let's practise" : "💪 Gaps to work on", [...gaps, ...(tricky ? [`${tricky} tricky question${tricky > 1 ? "s" : ""} waiting in "Practise my tricky ones"`] : [])], "")}`;
+}
+function endDayScreen() {
+  tab("play"); lockId++; hush();
+  if (S.round && S.round.n && !S.paused) save();
+  const {d} = daySummary();
+  $("card").innerHTML = `<div class="start end">
+    <div style="width:110px;margin:0 auto">${UNI}</div>
+    <h1>See you tomorrow, ${esc(P.name)}!</h1>
+    <p class="muted" style="margin:0">Here's your day</p>
+    ${summaryHtml(todayKey(), true)}
+    <button class="go" id="sumBack" style="margin-top:16px">Keep playing</button>
+    <button class="linkbtn" id="sumSwitch">Switch player</button></div>`;
+  if (S.settings.sounds !== false) { sndFanfare(); confetti(); }
+  speak(`See you tomorrow, ${P.name}! ${d.asked ? `Today you answered ${d.asked} questions and earned ${d.stars} stars.` : ""} Well done!`).catch(() => {});
+  $("sumBack").onclick = homeScreen;
+  $("sumSwitch").onclick = whoScreen;
+}
+// grown-ups: everything since day-by-day tracking began, then one row per day
+function statsHtml() {
+  const days = Object.entries(S.daily || {}).filter(([, v]) => v.asked || v.ms || v.games).sort((a, b) => a[0] < b[0] ? 1 : -1);
+  if (!days.length) return `<p class="muted">Day-by-day stats start from today. Play a round and they'll appear here.</p>`;
+  const sum = (f) => days.reduce((n, [, v]) => n + (f(v) || 0), 0);
+  const topics = {};
+  for (const [, v] of days) for (const [t, x] of Object.entries(v.topics || {})) { const o = topics[t] = topics[t] || {a: 0, r: 0}; o.a += x.a; o.r += x.r; }
+  const rows = Object.entries(topics).sort((a, b) => b[1].a - a[1].a);
+  return `<p class="muted" style="margin:0">Since ${esc(niceDate(days[days.length - 1][0]))}: ${days.length} day${days.length > 1 ? "s" : ""} played · ${mins(sum((v) => v.ms))} minutes · ${sum((v) => v.asked)} questions, ${pct(sum((v) => v.first), sum((v) => v.asked))}% right first time · ⭐ ${sum((v) => v.stars)} stars earned · ${sum((v) => v.lessons.length)} lessons</p>
+    ${rows.length ? `<table class="daytable"><thead><tr><th>Topic</th><th>Questions</th><th>Right 1st time</th></tr></thead><tbody>${rows.map(([t, v]) =>
+      `<tr><td>${esc(info(t).name)}</td><td>${v.a}</td><td>${pct(v.r, v.a)}%</td></tr>`).join("")}</tbody></table>` : ""}
+    <table class="daytable" style="margin-top:12px"><thead><tr><th>Day</th><th>Mins</th><th>Qs</th><th>Right</th><th>⭐</th></tr></thead><tbody>${days.slice(0, 30).map(([k, v]) =>
+      `<tr><td><button type="button" data-day="${k}">${esc(shortDate(k))}</button></td><td>${mins(v.ms)}</td><td>${v.asked}</td><td>${pct(v.first, v.asked)}%</td><td>${v.stars}</td></tr>`).join("")}</tbody></table>
+    <p class="note" style="margin-top:6px">Tap a day to see its summary. Kept on this device only.</p>`;
+}
+function dayDetail(k) {
+  $("parent").innerHTML = `<h2 class="sec" style="margin-top:0">${esc(P.name)}: ${esc(niceDate(k))}</h2>${summaryHtml(k, false)}
+    <button class="btn" id="dayBack" style="margin-top:14px">Back to grown-ups</button>`;
+  $("dayBack").onclick = () => drawParent(true);
+}
 function homeScreen() {
   if (!S.introDone) return introScreen(0);
   tab("play");
@@ -1176,6 +1284,7 @@ function homeScreen() {
     ${hubTiles(true)}
     <p class="muted" style="margin-top:16px">Or play a round on one topic:</p>
     <div class="choices">${kinds.map(([k, n]) => `<button data-kind="${k}" style="background:${info(k).colour}">${esc(n)}</button>`).join("")}</div>
+    <button class="alt" id="endDay">🌙 I'm done for today</button>
     <button class="linkbtn" id="switchP">Not ${esc(P.name)}? Switch player</button>
     <p style="margin:6px 0 0"><a class="linkbtn" href="privacy.html">Privacy & security</a></p></div>`;
   if ($("carry")) $("carry").onclick = () => { $("carry").disabled = true; if (!S.round) S.round = {mode: "mix", n: 0, right: 0, stars: 0, len: ROUND_LEN, used: []}; resume(); };
@@ -1183,6 +1292,7 @@ function homeScreen() {
   if ($("review")) $("review").onclick = () => startRound("review");
   document.querySelectorAll("[data-kind]").forEach((b) => b.onclick = () => startRound("topic", {topic: b.dataset.kind}));
   $("switchP").onclick = whoScreen;
+  $("endDay").onclick = endDayScreen;
   $("avEdit").onclick = () => avatarScreen(false);
   wireHub();
   if (s && s.cur) speak(`Welcome back, ${P.name}!`).catch(() => {});
@@ -1256,6 +1366,7 @@ function answer(ok, el) {
   const fast = Date.now() - unlockedAt < 900;
   tries++;
   const k = levelKey();
+  if (tries === 1) logAnswer(k, ok);
   S.run[k] = S.run[k] || 0; S.miss[k] = S.miss[k] || 0;
   if (ok) {
     quickWrong = 0;
@@ -1268,9 +1379,9 @@ function answer(ok, el) {
     }
     if (tries === 1 && cur.skill) { const sk = S.skills[cur.skill] = S.skills[cur.skill] || {r: 0, w: 0}; sk.r++; }
     if (cur.review && S.mistakes[cur.review]) { const m = S.mistakes[cur.review];
-      if (tries === 1) { m.box++; if (m.box >= 3) { delete S.mistakes[cur.review]; S.graduated++; } else m.due = Date.now() + [1, 3, 7][m.box] * DAY; } }
+      if (tries === 1) { m.box++; if (m.box >= 3) { delete S.mistakes[cur.review]; S.graduated++; dayLog().fixed++; } else m.due = Date.now() + [1, 3, 7][m.box] * DAY; } }
     if (S.round) { S.round.n++; if (tries === 1) S.round.right++; S.round.stars += pts; }
-    S.points += pts; S.session = null; save(); renderTop(); sndRight();
+    S.points += pts; dayLog().stars += pts; S.session = null; save(); renderTop(); sndRight();
     if (cur.options) el.classList.add("right");
     if (k === "spell") document.querySelectorAll(".slot").forEach((s) => s.classList.add("ok"));
     const msg = tries === 1 ? pick([`Brilliant, ${P.name}!`, "You got it!", "Super thinking!", `Yes! Well done, ${P.name}!`, "Wow, you're a star!", "Woohoo! That's right!"]) : pick(["Great, you worked it out!", "Yay! You kept trying and got it!"]);
@@ -1827,6 +1938,10 @@ function drawParent(open) {
       ${Object.keys(S.skills).filter((k) => skillStatus(k) === "mastered").length} skills mastered · ${allMistakes().length} tricky ones to practise · ${S.badges.length} badges</p>
     ${(() => { const weak = Object.entries(S.skills).filter(([, v]) => v.w >= 2 && v.r / (v.r + v.w) < 0.6).map(([k]) => lessonById(k)?.title).filter(Boolean);
       return weak.length ? `<p class="muted" style="margin:4px 0 0"><b>Finding these tricky:</b> ${esc(weak.join(", "))}</p>` : ""; })()}
+    <h2 class="sec">Today</h2>
+    <button class="btn" id="todaySum">See today's summary</button>
+    <h2 class="sec">Stats to date</h2>
+    ${statsHtml()}
     <h2 class="sec">Age</h2>
     <div class="row2"><select id="pAge" class="btn">${[4,5,6,7,8,9,10,11,12].map((a) => `<option ${P.age === a ? "selected" : ""}>${a}</option>`).join("")}</select>
       <button class="btn" id="fitAge">Set all levels to match age</button></div>
@@ -1901,6 +2016,8 @@ function drawParent(open) {
     <div class="row2"><button class="btn" id="reset">Reset ${esc(P.name)}'s stars, levels and homes</button><button class="btn" id="removeP">Remove ${esc(P.name)} from this device</button></div>
     <p class="note">Everything is saved on this device only. Ira the unicorn gives step-by-step hints and never the answer; using two or more hints halves the stars for that question.</p>`;
   $("pAge").onchange = (e) => { P.age = +e.target.value; save(); };
+  $("todaySum").onclick = () => dayDetail(todayKey());
+  document.querySelectorAll("[data-day]").forEach((b) => b.onclick = () => dayDetail(b.dataset.day));
   $("replayIntro").onclick = () => { S.introDone = false; save(); introScreen(0); };
   $("fitAge").onclick = () => { const L = startLevel(P.age); for (const k of keys) if (k !== "telugu") S.levels[k] = L; save(); drawParent(true); };
   document.querySelectorAll("[data-topic]").forEach((c) => c.onchange = () => { S.settings.topics[c.dataset.topic] = c.checked; S.session = null; save(); });
@@ -2076,7 +2193,7 @@ function gameOver(id, score, stars, line, again) {
   const st = gameStats(), best = score > (st[id] || 0);
   st.played++; if (id === "ttt") st.ttt = score; else if (best) st[id] = score;
   const g = gameDay(), give = Math.max(0, Math.min(stars, GAME_CAP - g.n));
-  g.n += give; S.points += give;
+  g.n += give; S.points += give; { const d = dayLog(); d.stars += give; d.games++; }
   const got = checkBadges(null);
   save(); renderTop();
   if (give) { sndFanfare(); confetti(); } else sndRight();
