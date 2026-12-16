@@ -49,7 +49,7 @@ Telugu words, numbers and letters live in `telugu.js`. Check them with a Telugu 
 The "I'm done for today" button (on the home screen and after each round) shows a summary of the day: minutes played, questions, right first time, stars, lessons and topics practised, level-ups, and what to practise tomorrow. Grown-ups → Stats to date shows totals per topic and one row per day; tap a day to see its summary. Day-by-day stats are kept on the device only, for the last 400 days.
 
 ## Games
-The Games tab has Memory match, Bubble pop, Copy the colours, Tic-tac-toe and Word tiles. `words.js` is the word list for Word tiles (about 10,000 common words, with rude and grown-up words removed). Games give at most 30 stars a day; Grown-ups can hide the tab or unlock it only after a quiz round.
+The Games tab has Memory match, Bubble pop, Copy the colours, Tic-tac-toe, Word tiles and Knock knock (42 jokes Ira tells one at a time, no stars; add more to `JOKES` in `index.html`). `words.js` is the word list for Word tiles (about 10,000 common words, with rude and grown-up words removed). Games give at most 30 stars a day; Grown-ups can hide the tab or unlock it only after a quiz round.
 
 ## Characters and welcome tour
 New players see a short welcome tour, then a "What would you like to do?" chooser. The Character maker (in Games, the home screen and My house) lets children design up to 12 characters and place them in their homes like furniture. Grown-ups can replay the tour.

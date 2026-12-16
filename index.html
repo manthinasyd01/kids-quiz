@@ -313,6 +313,10 @@ body.talking .iraface .uni,body.talking .explain .owl .uni{animation:talk .45s e
 .rwrec.on{background:#e0245e;animation:recglow 1s ease-in-out infinite}
 @keyframes recglow{50%{box-shadow:0 4px 0 #b51d4b,0 0 0 10px rgba(224,36,94,.25)}}
 .rwnav{display:flex;gap:8px;justify-content:center}.rwnav .btn{flex:1}
+.jokechat{display:flex;flex-direction:column;gap:8px;margin:12px 0 16px}
+.jokechat p{margin:0;padding:10px 16px;border-radius:18px;font:600 20px/1.3 Fredoka,sans-serif;max-width:85%}
+.jokechat .ira{align-self:flex-start;background:#fbe9ff;text-align:left}
+.jokechat .me{align-self:flex-end;background:#e3f6ff;text-align:right}
 .gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .gametile{border:3px solid var(--line);background:#fff;border-radius:22px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:0 4px 0 rgba(29,35,64,.08)}
 .gametile .e{font-size:46px;line-height:1.1}.gametile b{font:700 19px Fredoka,sans-serif}.gametile small{color:var(--ink2);font-size:14px;line-height:1.25}
@@ -497,7 +501,7 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 // ================================================================== anonymous usage stats (GoatCounter)
 // Counts visits, device type (from the browser and screen size), how long a visit lasts, which parts are used,
 // and errors. No names, ages, answers or anything typed is ever sent, and no cookies are set.
-const APP_VERSION = "2026-12-16-daysummary";
+const APP_VERSION = "2026-12-16-jokes";
 const STATS_URL = "https://pavan01.goatcounter.com/count";
 const statsOn = /(^|\.)kidsquizhouse\.com$/.test(location.hostname);
 const statsSent = new Set(), statsStart = Date.now();
@@ -2163,6 +2167,7 @@ const GAMES = [
   {id: "ttt", e: "⭕", n: "Tic-tac-toe", d: "Three in a row against Robo", best: "Wins"},
   {id: "words", e: "🔠", n: "Word tiles", d: "Make words and beat Robo", best: "Best score"},
   {id: "chars", e: "🧸", n: "Character maker", d: "Design characters for your house", best: "Made"},
+  {id: "jokes", e: "🚪", n: "Knock knock", d: "Ira tells you a joke", best: "Heard"},
 ];
 let G = null; // the game that's running
 function gameDay() { const d = todayKey(); if (!S.gameDay || S.gameDay.d !== d) S.gameDay = {d, n: 0}; return S.gameDay; }
@@ -2184,7 +2189,48 @@ function drawGames() {
   $("games").innerHTML = `<h2 class="sec" style="margin-top:0">Games</h2>
     <p class="muted" style="margin:0 0 12px">${left ? `You can win up to ⭐ ${left} more from games today.` : "You've won all your game stars for today. Games are still fun, and quiz rounds win more stars!"}</p>
     <div class="gamegrid">${GAMES.map((x) => `<button type="button" class="gametile" data-game="${x.id}"><span class="e" aria-hidden="true">${x.e}</span><b>${x.n}</b><small>${x.d}</small>${st[x.id] ? `<i>${x.best || "Best"}: ${st[x.id]}</i>` : ""}</button>`).join("")}</div>`;
-  document.querySelectorAll("[data-game]").forEach((b) => b.onclick = () => ({memory: memoryMenu, bubbles: bubbleGame, simon: simonGame, ttt: tttMenu, words: wordGame, chars: charHome})[b.dataset.game]());
+  document.querySelectorAll("[data-game]").forEach((b) => b.onclick = () => ({memory: memoryMenu, bubbles: bubbleGame, simon: simonGame, ttt: tttMenu, words: wordGame, chars: charHome, jokes: jokeGame})[b.dataset.game]());
+}
+// ---------- knock knock jokes: Ira knocks, the child answers, then Ira says the punchline
+const JOKES = [
+  ["Lettuce", "Lettuce in, it's cold out here!"], ["Boo", "Don't cry, it's only a joke!"], ["Cow says", "No silly, a cow says moo!"],
+  ["Olive", "Olive you, and I'm glad you're my friend!"], ["Banana", "Banana split, so ice creamed!"], ["Tank", "You're welcome!"],
+  ["Atch", "Bless you!"], ["Interrupting cow", "Moo! Sorry, I interrupted you!"], ["Hatch", "Bless you! Do you need a tissue?"],
+  ["Orange", "Orange you glad I didn't say banana?"], ["Annie", "Annie thing you can do, I can do too!"], ["Owl", "Owl be seeing you at the zoo!"],
+  ["Ice cream", "Ice cream every time I see a spider!"], ["Water", "Water you doing? Open the door!"], ["Figs", "Figs the doorbell, it's broken!"],
+  ["Honey bee", "Honey bee a dear and open the door!"], ["Wooden shoe", "Wooden shoe like to hear another joke?"], ["Doughnut", "Doughnut ask, it's a secret!"],
+  ["Lion", "Lion on your doorstep, please let me in!"], ["Alpaca", "Alpaca the picnic, you bring the snacks!"], ["Cash", "No thanks, I'd rather have peanuts!"],
+  ["Ya", "Wow, you're excited to see me!"], ["Justin", "Justin time for dinner!"], ["Tuna", "Tuna piano, it sounds funny!"],
+  ["Kanga", "No, it's kangaroo!"], ["Broccoli", "Broccoli doesn't have a last name, silly!"], ["Snow", "Snow use, I forgot my name!"],
+  ["Iva", "Iva sore hand from knocking!"], ["Who", "Is there an owl in here?"], ["Dishes", "Dishes a very nice house you have!"],
+  ["Spell", "W, H, O!"], ["Abby", "Abby birthday to you!"], ["Police", "Police let me in, it's chilly!"],
+  ["Beets", "Beets me, I forgot the joke!"], ["Wanda", "Wanda come out and play?"], ["Avocado", "Avocado cold, can I come in?"],
+  ["Pizza", "Pizza really nice person!"], ["Goat", "Goat to the door and find out!"], ["Robin", "Robin you of a laugh, open up!"],
+  ["Mustache", "I mustache you a question, but I'll shave it for later!"], ["Rabbit", "Rabbit up nicely, it's a present!"], ["Penguin", "Penguin to say hello!"],
+];
+function jokeGame() {
+  stopGame(); G = {id: "jokes"};
+  const st = gameStats();
+  S.jokeOrder = S.jokeOrder && S.jokeOrder.length === JOKES.length ? S.jokeOrder : shuffle(JOKES.map((_, i) => i));
+  S.jokeAt = (S.jokeAt || 0) % JOKES.length;
+  const [who, punch] = JOKES[S.jokeOrder[S.jokeAt]];
+  S.jokeAt++; save();
+  const lines = [];
+  const draw = (btn) => {
+    $("games").innerHTML = `<div class="start"><div class="introuni small">${UNI}</div><h1>Knock knock!</h1>
+      <div class="jokechat" aria-live="polite">${lines.map(([me, t]) => `<p class="${me ? "me" : "ira"}">${esc(t)}</p>`).join("")}</div>
+      ${btn ? `<button class="go" id="jNext">${esc(btn)}</button>` : `<div style="font-size:48px" aria-hidden="true">😂</div>
+        <button class="go" id="jMore">Another joke</button><button class="linkbtn" id="jBack">Back to games</button>`}</div>`;
+    if ($("jMore")) { $("jMore").onclick = jokeGame; $("jBack").onclick = drawGames; }
+  };
+  const ira = (t) => { lines.push([false, t]); speak(t).catch(() => {}); };
+  const step = (n) => {
+    if (G?.id !== "jokes") return;
+    if (n === 0) { ira("Knock knock!"); draw("Who's there?"); $("jNext").onclick = () => { lines.push([true, "Who's there?"]); step(1); }; }
+    if (n === 1) { ira(who + "."); draw(who + " who?"); $("jNext").onclick = () => { lines.push([true, who + " who?"]); step(2); }; }
+    if (n === 2) { ira(punch); st.jokes = (st.jokes || 0) + 1; st.played++; { const d = dayLog(); d.games++; } save(); draw(null); if (S.settings.sounds !== false) { tone(784, .12); tone(988, .12, .12); tone(1175, .2, .24); } }
+  };
+  step(0);
 }
 
 // shared end screen: give capped stars, record a best score, maybe a badge
