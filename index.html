@@ -453,6 +453,7 @@ details.recg{margin-top:8px}details.recg summary{font:600 17px Fredoka,sans-seri
 .avgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .avgrid button{width:56px;height:56px;border-radius:16px;border:3px solid var(--line);background:#fff;font-size:30px;line-height:1}
 .avgrid button[aria-pressed=true]{border-color:var(--berry);box-shadow:0 0 0 3px #ffd6e0}
+.avgrid .mkav{width:auto;min-width:92px;max-width:150px;height:auto;min-height:74px;gap:2px;padding:6px 10px}
 .avgrid.acc button{width:84px;height:74px;display:grid;place-items:center;gap:0;padding:4px}
 .avgrid.acc button small{font:600 13px Fredoka,sans-serif;color:var(--ink2)}
 .avgrid button:disabled{opacity:.4}
@@ -689,7 +690,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 // ================================================================== anonymous usage stats (GoatCounter)
 // Counts visits, device type (from the browser and screen size), how long a visit lasts, which parts are used,
 // and errors. No names, ages, answers or anything typed is ever sent, and no cookies are set.
-const APP_VERSION = "2026-12-27-three-worlds";
+const APP_VERSION = "2026-12-27-three-worlds-2";
 const STATS_URL = "https://pavan01.goatcounter.com/count";
 const statsOn = /(^|\.)kidsquizhouse\.com$/.test(location.hostname);
 const statsSent = new Set(), statsStart = Date.now();
@@ -723,7 +724,7 @@ function statError(kind, msg, where) {
   const clean = String(msg || "unknown").replace(/https?:\/\/\S+/g, "").replace(/\d+/g, "#").replace(/["'`].*?["'`]/g, "…").slice(0, 90).trim();
   stat("error/" + kind + "/" + clean.replace(/[^\w#…. -]/g, "").replace(/\s+/g, "-").slice(0, 80), `${kind === "crash" ? "Crash" : "Problem"}: ${clean}${where ? " (" + where + ")" : ""}`);
 }
-addEventListener("error", (e) => { if (e.message) statError("crash", e.message, (e.filename || "").split("/").pop() + ":" + e.lineno); });
+addEventListener("error", (e) => { if (e.message && !/^ResizeObserver loop/.test(e.message)) statError("crash", e.message, (e.filename || "").split("/").pop() + ":" + e.lineno); });
 addEventListener("unhandledrejection", (e) => statError("crash", e.reason && (e.reason.message || e.reason)));
 </script>
 <script src="ease.js"></script>

@@ -4,7 +4,7 @@
   When online it always gets the newest version first (never a stale browser copy), then falls back to the saved copy.
   After changing the list of files, bump VERSION so devices refresh their saved copy.
 */
-const VERSION = "kqh-v18";
+const VERSION = "kqh-v19";
 // needed to open the game: saved while it installs. If one of these is missing, nothing is saved, so check the list after renaming a file.
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "icon-512.png", "characters.js", "ease.js", "fonts/fredoka-latin-500-normal.woff2",
