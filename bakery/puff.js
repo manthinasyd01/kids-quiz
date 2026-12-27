@@ -1,0 +1,57 @@
+/* The bakery itself, and Puff: a big friendly oven who does the baking. His mouth is the oven door, and he loves being fed. */
+import {T, Clay, paint, rope, tin, box, ball, rod, pill, ring, turned, flat, SHAPES, TAU} from "./clay.js";
+import {soft, mat} from "../3d/kit.js";
+import {eyes} from "../cooking/room.js";
+import {seeded, paper, RAINBOW} from "../cooking/make.js";
+const BERRY = "#4a63b8", SKY = "#a9c8f5", CREAM = "#fff8ea", CHERRY = "#e23b4a", BRASS = "#ffc531";
+const rr = (w, h, r, C = T.Shape) => { const s = new C(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y); return s; };
+const hole = (s, w, h, r, dx = 0, dy = 0) => { const p = rr(w, h, r, T.Path), q = new T.Path(p.getPoints(8).reverse().map((v) => new T.Vector2(v.x + dx, v.y + dy))); s.holes.push(q); return s; };
+
+const wallTex = () => paper(256, 256, (x) => { x.fillStyle = "#8db4ee"; x.fillRect(0, 0, 256, 256); for (const [a, b, r] of [[64, 64, 1], [192, 192, 1], [192, 64, .5], [64, 192, .5]]) { x.fillStyle = r > .8 ? "#a5c6f6" : "#9bbef2"; x.beginPath(); x.arc(a, b, 26 * r, 0, 7); x.arc(a - 17 * r, b + 10 * r, 17 * r, 0, 7); x.arc(a + 17 * r, b + 10 * r, 17 * r, 0, 7); x.fill(); } });
+const tileTex = () => paper(128, 128, (x) => { x.fillStyle = "#c9d8f3"; x.fillRect(0, 0, 128, 128); for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { x.fillStyle = (i + j) % 2 ? "#ffffff" : "#eef4ff"; x.fillRect(i * 64 + 2, j * 64 + 2, 60, 60); } });
+function walls(g, z, w = 30) { const a = wallTex(), b = tileTex(); a.repeat.set(w / 3, 3); b.repeat.set(w / 1.4, 1.4); const W = new T.Mesh(new T.PlaneGeometry(w, 9), new T.MeshStandardMaterial({map: a, roughness: .95})); W.position.set(0, 5.4, z); const t = new T.Mesh(new T.PlaneGeometry(w, 2), new T.MeshStandardMaterial({map: b, roughness: .4})); t.position.set(0, .05, z + .02); W.receiveShadow = t.receiveShadow = true; g.add(W, t); }
+/* the table or counter in front */
+export function counter(q, z0, z1, top = 0) { const d = z1 - z0, z = (z0 + z1) / 2; q.add(soft(30, d, .26, .1), "#fff6e6", 0, top - .13, z, 1, [-Math.PI / 2, 0, 0]); q.add(new T.BoxGeometry(30, 14, .2), "#f28ba0", 0, top - 7.2, z1 - .25); for (let i = -14; i <= 14; i++) { q.add(rod(.42, .42, .07, 22), i % 2 ? "#ffffff" : "#ffd9e1", i * .82, top - .3, z1 - .12, 1, [Math.PI / 2, 0, 0]); q.add(ball(1, 8), CHERRY, i * .82, top - .46, z1 - .07, .06); } }
+const jar = (q, x, y, z, c, k = 1) => { q.add(turned([[0, 0], [.27, 0], [.31, .06], [.31, .5], [.24, .6], [.24, .66]], 20), c, x, y, z, k); q.add(rod(.27, .27, .13, 20), CREAM, x, y + .7 * k, z, k); q.add(ball(1, 8), CHERRY, x, y + .8 * k, z, .07 * k); };
+const bunting = (q, y, z, n = 26, w = 1.0) => { const p = []; for (let i = 0; i <= n; i++) { const x = (i - n / 2) * w, k = y - .32 * Math.sin((i % 6) / 6 * Math.PI); p.push([x, k, z]); if (i % 6) { const s = new T.Shape([[-.26, 0], [.26, 0], [0, -.5]].map(([a, b]) => new T.Vector2(a, b))); q.add(flat(s, .02, .01), ["#ffffff", "#ffd53f", "#ff8fb0", "#7fe0c8"][i % 4], x, k, z + .03); } } q.add(rope(p, .02, {n: 120, m: 5}), "#ffffff"); };
+/* where things are made: Puff stands behind the table */
+export function kitchen() {
+  const g = new T.Group(), q = new Clay(); walls(g, -4.4); counter(q, -1.75, 2.2);
+  for (const s of [-1, 1]) { const x = s * 4.6; for (const y of [1.55, 3.05]) { q.add(soft(4.1, .13, .8, .05), CREAM, x, y, -4); for (const k of [-1, 1]) q.add(soft(.1, .34, .5, .04), BRASS, x + k * 1.6, y - .22, -4.05); } }
+  [["#ff9db9", 0], ["#7d4a2b", 1], ["#ffe35c", 2], ["#a0e6c4", 3]].forEach(([c, i]) => jar(q, -6 + i * .78, 1.62, -4, c)); for (let i = 0; i < 5; i++) q.add(turned([[0, 0], [.3, 0], [.46, .06], [.44, .08], [.28, .03], [0, .03]], 26), i % 2 ? "#ffffff" : "#ff8fb0", 3.4, 1.62 + i * .075, -4);
+  [["#9a7bff", 0], ["#ffa04d", 1], ["#4fb2f2", 2]].forEach(([c, i]) => jar(q, 5.0 + i * .78, 1.62, -4, c)); q.add(turned([[0, 0], [.3, .02], [.52, .34], [.49, .36], [.27, .07], [0, .07]], 28), "#7fe0c8", -5.6, 3.12, -4); q.add(turned([[0, 0], [.24, .02], [.4, .26], [.37, .28], [.22, .06], [0, .06]], 28), "#ffd53f", -4.6, 3.12, -4); for (let i = 0; i < 3; i++) q.add(rod(.26 - i * .04, .26 - i * .04, .18, 24), ["#ff8fb0", "#ffffff", "#7ea2dd"][i], -3.6, 3.2 + i * .18, -4);
+  q.add(pill(.16, 1.0, 14), "#d9a066", 4.6, 3.3, -3.9, 1, [0, 0, Math.PI / 2]); for (const s of [-1, 1]) q.add(pill(.07, .2, 10), CHERRY, 4.6 + s * .82, 3.3, -3.9, 1, [0, 0, Math.PI / 2]); q.add(turned([[0, 0], [.2, 0], [.26, .4], [.3, .45], [.26, .45], [0, .1]], 24), "#ffffff", 3.3, 3.12, -4); for (let i = 0; i < 4; i++) q.add(rod(.025, .025, .8, 6), "#d9a066", 3.22 + i * .06, 3.7, -4, 1, [0, 0, (i - 1.5) * -.16]);
+  bunting(q, 4.75, -4.1); const m = q.mesh(paint(.55)); m.castShadow = false; g.add(m); return g;
+}
+/* the shop: a door and a window onto the street, seen from behind the counter */
+export function shopRoom(back = 0) {
+  const g = new T.Group(), q = new Clay(), z = -6.2 - back; walls(g, z, 40); const f = new T.Mesh(new T.PlaneGeometry(40, 8), new T.MeshStandardMaterial({map: paper(128, 128, (x) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { x.fillStyle = (i + j) % 2 ? "#ffe9c4" : "#fff7e6"; x.fillRect(i * 64, j * 64, 64, 64); } }, [20, 4]), roughness: .8})); f.rotation.x = -Math.PI / 2; f.position.set(0, -1.0, z + 4); f.receiveShadow = true; g.add(f);
+  for (const s of [-1, 1]) { const x = s * 4.7; q.add(soft(4.4, 3.1, .16, .2), CREAM, x, 2.5, z + .08); q.add(soft(4.0, 2.7, .16, .16), "#cfeaff", x, 2.5, z + .11); q.add(ball(1, 22), "#9bd883", x - .8, 1.45, z + .16, [1.1, .45, .04]); q.add(ball(1, 22), "#7cc470", x + .9, 1.42, z + .16, [1.0, .55, .04]); for (const [a, b, r] of [[-.6, 3.1, .3], [-.25, 3.18, .36], [.12, 3.08, .28]]) q.add(ball(1, 14), "#ffffff", x + a, b, z + .18, [r, r * .7, .03]); q.add(soft(.12, 2.7, .08, .04), CREAM, x, 2.5, z + .2);
+    for (let i = 0; i < 8; i++) q.add(rod(.32, .32, .06, 18), i % 2 ? "#ffffff" : CHERRY, x - 2.1 + i * .6, 3.86, z + .3, 1, [Math.PI / 2, 0, 0]); q.add(soft(4.9, .5, .3, .08), "#ffffff", x, 4.1, z + .2); }
+  q.add(soft(2.1, 4.3, .16, .14), CREAM, 0, 1.15, z + .1); q.add(soft(1.75, 4.0, .16, .12), CHERRY, 0, 1.05, z + .16); q.add(soft(1.25, 1.7, .1, .12), "#cfeaff", 0, 1.9, z + .24); q.add(ball(1, 12), BRASS, .62, .6, z + .36, .1); q.add(flat(SHAPES.heart(), .1, .06), "#ffffff", 0, 2.0, z + .33, .3); bunting(q, 5.2, z + .5, 38);
+  const m = q.mesh(paint(.6)); m.castShadow = false; g.add(m); const b = g.bell = new T.Group(), c = new Clay(); c.add(turned([[0, .32], [.08, .3], [.13, .14], [.22, 0], [.2, 0], [0, .2]].reverse(), 20), BRASS, 0, -.34, 0); c.add(ball(1, 8), "#b98a1f", 0, -.36, 0, .05); b.add(c.mesh(paint(.25))); b.position.set(0, 3.75, z + .5); g.add(b); return g;
+}
+/* the stand the bakes sit on: rows of steps. Gives back the spots, front row first */
+export function stand(cols, rows) { const g = new T.Group(), q = new Clay(), spots = [], dx = 1.86; for (let j = rows - 1; j >= 0; j--) { const y = j * .46, z = 1.35 - j * 1.3; if (j) q.add(soft(cols * dx + .5, y, 1.42, .1), j % 2 ? "#ffffff" : "#ffe3ea", 0, y / 2 - .0, z); for (let i = 0; i < cols; i++) q.add(rod(.86, .86, .03, 34), j % 2 ? "#ffd9e1" : "#d5e4ff", (i - (cols - 1) / 2) * dx, y + .012, z); } for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) spots.push(new T.Vector3((i - (cols - 1) / 2) * dx, j * .46 + .03, 1.35 - j * 1.3)); counter(q, 1.35 - rows * 1.3 + .4, 2.35); const m = q.mesh(paint(.5)); g.add(m); g.spots = spots; g.back = 1.35 - rows * 1.3 + .4; g.wide = cols * dx + .5; return g; }
+
+export class Puff {
+  constructor(calm) {
+    this.calm = calm; const g = this.root = new T.Group(), q = new Clay(), b = this.body = new T.Group(); g.add(b); this.t = 0; this.open = 0; this.want = 0; this.hum = 0; this.jig = 0; this.glow = .25; this.wantGlow = .25;
+    const W = 3.5, H = 3.5, shell = hole(rr(W, H, .55), 2.35, 1.42, .3, 0, -.62); q.add(new T.ExtrudeGeometry(shell, {depth: 1.5, bevelEnabled: true, bevelThickness: .14, bevelSize: .12, bevelSegments: 4, curveSegments: 10}), CHERRY, 0, H / 2, -1.5);
+    q.add(new T.BoxGeometry(2.7, 1.8, .1), "#6b2a2a", 0, 1.13, -1.45); for (const s of [-1, 1]) q.add(new T.BoxGeometry(.1, 1.7, 1.4), "#8a3a30", s * 1.24, 1.13, -.75); q.add(new T.BoxGeometry(2.6, .1, 1.4), "#8a3a30", 0, .36, -.75); q.add(new T.BoxGeometry(2.6, .1, 1.4), "#5b2424", 0, 1.9, -.75);
+    q.add(rod(.3, .34, .8, 24), CREAM, .8, 3.95, -.8); q.add(rod(.42, .42, .14, 24), BRASS, .8, 4.36, -.8); q.add(turned([[0, .24], [.2, .2], [.44, .02], [.44, 0]].reverse(), 24), CHERRY, .8, 4.5, -.8);
+    for (const s of [-1, 1]) { q.add(rod(.3, .3, .24, 26), BRASS, s * 1.98, 2.5, -.6, 1, [0, 0, Math.PI / 2]); q.add(soft(.1, .42, .08, .03), CREAM, s * 2.12, 2.5, -.6, 1, [s * .5, Math.PI / 2, 0]); q.add(soft(.5, .36, .6, .1), "#8f2230", s * 1.25, -.12, -.6); q.add(rod(.2, .2, .03, 22), "#ff8c96", s * 1.22, 2.1, .15, 1, [Math.PI / 2, 0, 0]); }
+    q.add(soft(2.75, .1, .16, .04), BRASS, 0, 1.92, .14); b.add(q.mesh(paint(.28)));
+    this.eyes = eyes(b, .62, 2.68, .16, 1.5, true);
+    const d = this.door = new T.Group(), k = new Clay(); d.position.set(0, .4, .14); k.add(new T.ExtrudeGeometry(hole(rr(2.5, 1.46, .32), 1.85, .82, .24, 0, -.06), {depth: .12, bevelEnabled: true, bevelThickness: .04, bevelSize: .04, bevelSegments: 2, curveSegments: 8}), CREAM, 0, .73, 0); k.add(rope([[-.75, 1.34, .2], [-.4, 1.25, .3], [0, 1.21, .33], [.4, 1.25, .3], [.75, 1.34, .2]], .06, {n: 30, m: 10}), BRASS); for (const s of [-1, 1]) k.add(ball(1, 12), BRASS, s * .75, 1.34, .2, .1); d.add(k.mesh(paint(.3)));
+    this.glass = new T.MeshStandardMaterial({color: "#ffd9a0", roughness: .1, transparent: true, opacity: .22, emissive: "#ff9a3d", emissiveIntensity: .2, depthWrite: false}); const gl = new T.Mesh(new T.PlaneGeometry(1.95, .95), this.glass); gl.position.set(0, .67, .06); d.add(gl); b.add(d);
+    this.fire = new T.MeshBasicMaterial({color: "#ff9440", transparent: true, opacity: .3}); const f = new T.Mesh(new T.PlaneGeometry(2.3, 1.45), this.fire); f.position.set(0, 1.12, -1.38); b.add(f); this.inside = new T.Vector3(0, .43, -.62); this.lamp = new T.PointLight("#ffa04d", 0, 5, 1.6); this.lamp.position.set(0, 1.5, .1); b.add(this.lamp);
+  }
+  chimney(v = new T.Vector3()) { return this.body.localToWorld(v.set(.8, 4.75, -.8)); }
+  happy() { this.eyes.joy = 1.6; this.jig = 1; }
+  step(dt) {
+    this.t += dt; this.eyes.step(dt); const k = this.calm ? 0 : 1; this.open += (this.want - this.open) * Math.min(1, dt * 7); this.door.rotation.x = this.open * 1.75; this.glow += (this.wantGlow - this.glow) * Math.min(1, dt * 3); const fl = k * .05 * Math.sin(this.t * 9) * this.glow; this.fire.opacity = clampUp(.12 + this.glow * .75 + fl); this.glass.emissiveIntensity = .1 + this.glow * .5; this.lamp.intensity = this.glow * 9; this.jig = Math.max(0, this.jig - dt * 1.1);
+    const h = k * (this.hum * .02 * Math.sin(this.t * 13) + this.jig * .05 * Math.sin(this.t * 17)), br = k * .008 * Math.sin(this.t * 1.7); this.body.scale.set(1 - h - br, 1 + h + br, 1 - h * .4); this.body.rotation.z = k * (this.hum * .02 * Math.sin(this.t * 6.5) + this.jig * .035 * Math.sin(this.t * 12)); this.body.position.y = k * Math.abs(Math.sin(this.t * 8)) * .12 * this.jig;
+  }
+}
+const clampUp = (v) => Math.max(0, Math.min(1, v));

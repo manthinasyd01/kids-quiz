@@ -1,0 +1,45 @@
+/* Kids Quiz House animals */
+.zoo{position:relative;width:100%;height:600px;container-type:size;border-radius:24px;overflow:hidden;isolation:isolate;background:#bfe6ff;color:#1d2340;font:700 18px/1.3 Nunito,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.zoo.still{height:auto!important;container-type:normal;padding-bottom:12px}.zoo.still .zplain{position:static}
+.zoo *{box-sizing:border-box}
+.zoo button{font:inherit;color:inherit;border:0;background:none;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.zoo button:focus-visible{outline:4px solid #7b5cff;outline-offset:3px}
+.zsky{position:absolute;inset:0;transition:opacity 1.6s}
+.zstars{opacity:0;background-image:radial-gradient(circle at 12% 18%,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 78% 9%,#fff 0 2px,transparent 3px),radial-gradient(circle at 60% 24%,#fff 0 1.3px,transparent 2px),radial-gradient(circle at 34% 9%,#fff 0 1.5px,transparent 2.3px),radial-gradient(circle at 92% 30%,#fff 0 1.4px,transparent 2px),radial-gradient(circle at 22% 33%,#fff 0 1.2px,transparent 2px)}
+.zoo.dark .zstars{opacity:1}
+.zoo .stage3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.zback{position:absolute;left:14px;top:12px;min-height:52px;padding:0 20px 0 14px!important;border-radius:999px;background:#fff!important;box-shadow:0 4px 0 rgba(29,35,64,.16);font:600 19px Fredoka,sans-serif!important;display:flex;align-items:center;gap:6px;z-index:5}
+.zback b{font-size:26px;line-height:1;margin-top:-3px}
+.zback:active,.zask:active,.zfood:active,.zgo:active{transform:translateY(2px)}
+.zback[hidden],.zask[hidden],.ztag[hidden]{display:none!important}
+.zsay{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100% - 420px));min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border-radius:24px;padding:9px 22px;font:600 21px/1.25 Fredoka,sans-serif;box-shadow:0 4px 0 rgba(29,35,64,.12);transition:opacity .3s;z-index:4;pointer-events:none}
+.zsay:empty,.zsay.off{opacity:0}
+.zask{position:absolute;right:14px;top:12px;min-height:52px;padding:0 18px 0 12px!important;border-radius:999px;background:#ffd84d!important;box-shadow:0 4px 0 #d9ac1c;font:600 18px Fredoka,sans-serif!important;display:flex;align-items:center;gap:8px;z-index:5}
+.zask svg{width:28px;height:28px;flex:none}
+.zbar{position:absolute;left:0;right:0;bottom:12px;margin:0 auto;width:calc(var(--n,5)*136px + 20px);max-width:calc(100% - 20px);display:flex;justify-content:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,.86);border-radius:32px;box-shadow:0 6px 0 rgba(29,35,64,.12);z-index:4;transition:transform .35s,opacity .25s}
+.zbar[hidden]{display:none}
+.zgo,.zfood{display:flex!important;flex-direction:column;align-items:center;gap:2px;font:600 16px/1.1 Fredoka,sans-serif!important;flex:1 1 0;min-width:0;position:relative}
+.zgo img,.zfood img{width:86px;height:86px;max-width:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.zgo span,.zfood span{padding:0 2px;min-height:18px;text-align:center}
+.zgo i{width:92px;height:78px;max-width:100%;border-radius:20px;display:grid;place-items:center;overflow:hidden;border:4px solid transparent}
+.zgo i img{width:80px;height:80px}
+.zgo[aria-current=true] i{border-color:#e0457b}
+.zfood img{transition:opacity .15s,transform .2s}
+.zfood.held img{opacity:.22;transform:scale(.8)}
+.zfood.glow::before{content:"";position:absolute;left:50%;top:43px;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:radial-gradient(#ffe27a 30%,rgba(255,226,122,0) 70%);z-index:-1;animation:zglow 1.1s ease-in-out 3 both}
+.zfood.glow img{animation:zbounce 1.1s ease-in-out 3}
+@keyframes zglow{0%,100%{opacity:0;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes zbounce{0%,100%{transform:none}50%{transform:translateY(-9px) scale(1.08)}}
+.ztag{position:absolute!important;left:0;top:0;min-width:88px;min-height:44px;padding:5px 18px!important;border-radius:999px;background:#fff!important;font:600 19px Fredoka,sans-serif!important;box-shadow:0 3px 0 rgba(29,35,64,.16);z-index:3;white-space:nowrap}
+.zveil{position:absolute;inset:0;background:#fff8ea;z-index:9;display:grid;place-items:center;transition:opacity .4s;pointer-events:none;opacity:0}
+.zveil.on{opacity:1;pointer-events:auto}
+.zveil div{display:flex;gap:16px}.zveil i{width:20px;height:26px;border-radius:50%;background:#e0457b;animation:zstep 1s infinite both}.zveil i:nth-child(2){animation-delay:.18s;margin-top:-16px}.zveil i:nth-child(3){animation-delay:.36s}
+@keyframes zstep{0%,100%{opacity:.2}40%{opacity:1}}
+.zplain{position:absolute;inset:0;overflow:auto;padding:74px 16px 24px;touch-action:pan-y}
+.zplain h2{font:700 26px Fredoka,sans-serif;text-align:center;margin:0 0 4px}.zplain p{text-align:center;margin:0 0 16px}
+.zplain ul{list-style:none;margin:0 auto;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.zplain li button{width:100%;min-height:76px;background:#fff!important;border-radius:20px;padding:12px 16px!important;text-align:left;font:600 18px/1.25 Fredoka,sans-serif!important;box-shadow:0 4px 0 rgba(29,35,64,.1);touch-action:pan-y}
+@container (max-width:860px){.zback:not([hidden])~.zsay{top:74px}.zsay{max-width:calc(100% - 24px)}}
+@container (max-width:620px){.zbar{gap:4px;padding:8px}.zgo,.zfood{font-size:13px!important}.zfood img{width:62px;height:62px}.zgo i{width:58px;height:54px;border-radius:14px}.zgo i img{width:54px;height:54px}.zask span{display:none}.zask{padding:0 12px!important}.zsay{font-size:18px}.zfood.glow::before{top:31px}}
+@container (max-height:500px){.zfood img{width:56px;height:56px}.zgo i{height:52px;width:62px}.zgo i img{width:52px;height:52px}.zbar{padding:6px 12px;bottom:6px}.zfood.glow::before{top:28px}}
+@media (prefers-reduced-motion:reduce){.zsky,.zveil,.zbar,.zfood img{transition:none}.zfood.glow img,.zveil i{animation:none}.zfood.glow::before{animation:none;opacity:1}}

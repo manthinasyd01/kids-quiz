@@ -1,0 +1,23 @@
+/* Every book in the library, and its cover (library/README.md says how to add one). The pages are in books/<id>.js and load only when a book is opened.
+   c: the colour of the book, dark enough for white words. out: it isn't on the shelves until a child has come across it: "map", or the id of the place it lies in (index.html has the same list in BOOKS_OUT). cover: a 300 x 300 picture. */
+import {sky, night, sunset, stars, moon, land, hills, waves, cloud, tree, bush, daisy, who, kite, lamp, duck, puddle, sock, drum, booms, notes, bubble, goat, strawberry, beetle, snail, sunflower, moonCoat, button, whale, fish, bun, mouse, suitcase, cat, hat, R, O, P, L, G, each, head, sun, plate, house, shine} from "./art.js";
+export const BOOKS = [
+  {id: "kite", n: "The Shy Kite", c: "#b3261e", cover: () => sky() + cloud(60, 60, .9) + cloud(250, 100, .8) + land(256) + kite(150, 120, 2.300, {r: 10})},
+  {id: "socks", n: "The Sock Parade", c: "#0b6b8a", cover: () => sky("#ffe08a", "#fff3cf") + P("M-2 232H302V302H-2Z", "#ffb648") + sock(52, 240, 2.200, "#2fa8ee", {step: 1, m: "grin"}) + sock(140, 260, 2.300, "#ff8fc0", {ears: 1, step: 1}) + sock(234, 240, 2.200, "#3ccf7e", {step: 1, m: "grin"})},
+  {id: "drum", n: "The Drum You Can Feel", c: "#6a3bb5", cover: () => sky("#ffb07a", "#ffe9c2") + land(246, "#8ed073") + booms(196, 142, 1.800) + who({c: "#8d5524", h: "highpony", hc: "#1d1410", kc: "#ff5c9a", o: "dress", oc: "#7b5cff", aids: "#a05cff"}, 104, 284, 200, {m: "laugh", e: "happy"}) + drum(206, 284, 1.900)},
+  {id: "puddle", n: "The Best Puddle", c: "#1d5fa8", cover: () => sky("#a9c4da", "#e6eef4") + house(60, 190, 1.200, "#ffe1ea", "#8a63ff") + house(240, 190, 1.200, "#fff3d6", "#e0604a") + R(-2, 188, 304, 114, "#a39db8", 0) + puddle(150, 250, 140, 38) + duck(150, 244, 2.300)},
+  {id: "dragon", n: "Bless You, Crumpet!", c: "#1d6b3a", cover: () => sky("#7d74a0", "#b8a8c8") + land(256, "#8f7f9e") + [[190, 60, 18], [246, 40, 11], [270, 96, 20], [212, 120, 12], [252, 160, 15], [184, 182, 9], [282, 212, 12], [160, 28, 9], [226, 222, 17], [276, 262, 9]].map((q) => bubble(...q)).join("") + who({t: "dragon", c: "#8bd67a", h: "none", o: "overalls", oc: "#ffb648", e: "happy", m: "laugh"}, 104, 290, 230)},
+  {id: "berry", n: "One Small Strawberry", c: "#a8244f", cover: () => sky("#fff1cf", "#ffe3ea") + land(236, "#7cc866") + plate(150, 250, 2.300, "") + strawberry(150, 178, 4) + beetle(246, 262, 1.700)},
+  {id: "lamp", n: "The Lamp That Stayed Up Late", c: "#3b3f8f", cover: () => night() + stars(26, 200) + moon(238, 60, 24) + P("M-2 252H302V302H-2Z", "#8d6350") + lamp(140, 262, 2.700, {m: "grin"})},
+  {id: "snail", n: "A Very Fast Snail", c: "#8a4500", out: "map", cover: () => sky() + sun(246, 56, 24) + land(230) + sunflower(60, 250, 1.300) + snail(168, 270, 2.300, {c: "#ff6b8a"}) + L("M40 200H92M30 226H84", "#fff", 6)},
+  {id: "moon", n: "The Moon's Button", c: "#34418f", out: "map", cover: () => night() + stars(40, 290, 9) + cloud(60, 262, 1.300, "#8a90cf") + cloud(240, 274, 1.400, "#8a90cf") + moonCoat(150, 164, 1.900, {m: "smile"})},
+  {id: "hum", n: "The Hum Under the Sea", c: "#0a5f73", out: "sea", cover: () => sky("#4fb8e6", "#16508f") + whale(164, 170, 1.150) + notes(200, 60, 1, "#ffe08a") + fish(60, 60, 1, "#ff9a3d") + fish(100, 260, 1, "#ffd23f")},
+  {id: "bun", n: "The Smallest Bun", c: "#96401a", out: "bakery", cover: () => sky("#ffd9b0", "#fff0d6") + R(-2, 226, 304, 76, "#f0b27a", 0) + O(110, 250, 76, 16, "#fff", "#d9dfee") + bun(110, 250, 2, {m: "smile"}) + mouse(224, 268, 2.300)},
+  {id: "case", n: "The Suitcase That Purred", c: "#0d6b62", out: "airport", cover: () => sky("#ffd1e0", "#fff0f5") + P("M-2 240H302V302H-2Z", "#b9c6dd") + suitcase(146, 272, 2.500, {tail: 1, purr: 1})},
+];
+export const bookOf = (id) => BOOKS.find((b) => b.id === id);
+export const coverSvg = (b) => `<svg class="lb-art" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b.cover()}</svg>`;
+/* a book as a picture of a book: coloured cover, picture, name. Goes inside a button. extra: a ribbon, for one that's half read */
+export const coverHtml = (b, extra = "") => `<span class="lb-cov" style="--c:${b.c}"><span class="lb-cin">${coverSvg(b)}<b>${b.n.replace(/'/g, "’")}</b></span>${extra}</span>`;
+/* the same as one plain drawing, for My things */
+export const coverPic = (b) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><path d="M44 14H246a14 14 0 0 1 14 14V272a14 14 0 0 1-14 14H44Z" fill="${b.c}"/><path d="M44 14H60V286H44a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" fill="rgba(0,0,0,.28)"/>${coverSvg(b).replace("<svg", '<svg x="72" y="50" width="176" height="200"')}</svg>`;

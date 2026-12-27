@@ -1,0 +1,36 @@
+/* The celebrations. Customs were looked up first (see README.md). To add one: a line in MODES, its things in things.js, and it shows up by itself. */
+const D = {n: "Day", top: "#8fd3ff", bot: "#e8f7ff"}, SUMMER = {n: "Summer day", top: "#5cc0ff", bot: "#fff3d0", sun: 1}, STARS = {n: "Starry night", night: 1, stars: 1, moon: 1, top: "#141a4a", bot: "#4a3f8f"},
+  SNOW = {n: "Snowy night", night: 1, stars: 1, moon: 1, snow: 1, air: "snow", top: "#16235c", bot: "#5a78c0"}, SNOWDAY = {n: "Snowy day", snow: 1, air: "snow", top: "#a9d8f5", bot: "#f2f8ff"}, DUSK = {n: "Sunset", dusk: 1, top: "#6a5ad0", bot: "#ffb58a"};
+export const MODES = {
+  xmas: {n: "Christmas", hi: "Merry Christmas!", pal: ["#ff4f5e", "#ffd23f", "#3ccf7e", "#6fc8ff"], skies: [SNOW, SUMMER, {...STARS}, SNOWDAY], strings: ["bulbs", "warm", "icicles", "pine", "flags"], doors: ["wreath", "icingdoor", "flowers"], art: "tree",
+    things: ["tree", "snowman", "gingerman", "gingerhut", "wreath", "stocking", "cane", "deer", "sleigh", "lantern", "bigstar", "cracker", "gumdrop", "swirl", "icing", "button", "biscuit"], show: "snow", tune: [[0, 4, 7, 12, 11, 7, 9, 4, 5, 9, 12, 7, 4, 2, 0], 392]},
+  diwali: {n: "Diwali", hi: "Happy Diwali!", pal: ["#ff8a1f", "#ffd23f", "#ff5fa2", "#a36bff"], skies: [{...STARS, top: "#1a1448", bot: "#7a3f86"}, DUSK, D], strings: ["warm", "marigolds", "lamps", "bulbs", "flags"], doors: ["toran", "flowers"], art: "diya",
+    things: ["diya", "rangoli", "kandil", "diyas", "marigold", "urli", "ladoos", "barfi", "peacock", "fountain", "lotus", "parcel"], show: "fireworks", tune: [[0, 4, 5, 7, 11, 12, 11, 7, 8, 7, 5, 4, 1, 0], 370]},
+  holi: {n: "Holi", hi: "Happy Holi!", pal: ["#ff4f9a", "#ffd23f", "#35c46f", "#2fa8ee"], skies: [{...SUMMER, n: "Spring day", top: "#6ccbff", bot: "#ffe9f4"}, DUSK], strings: ["paper", "flags", "marigolds", "bulbs"], doors: ["flowers", "toran", "balloonarch"], art: "gulal",
+    things: ["gulal", "splat", "pichkari", "waterb", "dhol", "gujiya", "palash", "pinwheel", "marigold", "drinks"], show: "colours", poke: "splat", tune: [[0, 2, 4, 7, 4, 7, 9, 12, 9, 7, 4, 7, 4, 2, 0], 440]},
+  eid: {n: "Eid", hi: "Eid Mubarak!", pal: ["#2fd0b8", "#ffd84d", "#ffffff", "#c9a3ff"], skies: [{...STARS, n: "New moon night", moon: 2, top: "#0f2350", bot: "#2f7a8f"}, D, DUSK], strings: ["stars", "warm", "flags", "bulbs"], doors: ["starfall", "flowers"], art: "fanous",
+    things: ["fanous", "moon", "starlamp", "cookies", "teaset", "envelope", "bangles", "vase", "ketupat", "rangoli", "balloons", "parcel"], names: {rangoli: "Pattern mat"}, show: "stars", tune: [[0, 1, 4, 5, 7, 8, 7, 5, 4, 5, 4, 1, 0], 392]},
+  lunar: {n: "Lunar New Year", hi: "Happy New Year!", pal: ["#ff4636", "#ffc531", "#ff8fb0", "#ffe9a0"], skies: [{...STARS, n: "Lantern night", top: "#2a1140", bot: "#a03a4a"}, D, DUSK], strings: ["redlamps", "paper", "warm", "flags"], doors: ["couplets", "flowers"], art: "redlamp",
+    things: ["redlamp", "lion", "mandarin", "blossom", "bigdrum", "dumplings", "hongbao", "papercut", "poppers", "ricecake", "parcel"], show: "fireworks", tune: [[0, 2, 4, 7, 9, 7, 4, 7, 12, 9, 7, 4, 2, 0], 440]},
+  easter: {n: "Easter", hi: "Happy Easter!", pal: ["#ff9ecb", "#ffe08a", "#9fe0ff", "#a8ecc0"], skies: [{...D, n: "Sunny day", sun: 1, bot: "#fff6e0", air: "petals"}, DUSK], strings: ["eggs", "paper", "flags", "warm"], doors: ["eggring", "flowers"], art: "egg",
+    things: ["egg", "basket", "bunny", "bilby", "chick", "buns", "daffodils", "eggtree", "lamb", "kite"], show: "petals", tune: [[0, 4, 7, 4, 9, 7, 5, 4, 2, 4, 5, 7, 0], 494]},
+  halloween: {n: "Halloween", hi: "Happy Halloween!", pal: ["#ff8a1f", "#8a63ff", "#8bd450", "#ffd35c"], skies: [{...STARS, n: "Moonlit night", top: "#1a1238", bot: "#7a4a9a", air: "leaves"}, {...DUSK, air: "leaves"}], strings: ["bats", "warm", "flags", "bulbs"], doors: ["boo", "balloonarch"], art: "pumpkin",
+    things: ["pumpkin", "ghost", "cat", "cauldron", "spider", "hat", "sweets", "apples", "scarecrow", "turnip", "lantern"], show: "bats", tune: [[0, 3, 7, 6, 3, 0, 8, 7, 3, 2, 0], 330]},
+  bday: {n: "Birthday", hi: "Happy birthday!", pal: ["#ff5c7a", "#ffd23f", "#2fa8ee", "#8a63ff"], skies: [{...D, n: "Party day", sun: 1, bot: "#ffe9f4"}, STARS, DUSK], strings: ["flags", "bulbs", "paper", "warm"], doors: ["balloonarch", "flowers"], art: "cake",
+    things: ["cake", "balloons", "number", "partyhat", "pinata", "bubbler", "cupcakes", "parcel", "drinks", "swirl", "pinwheel"], show: "confetti", tune: [[0, 4, 7, 12, 7, 9, 5, 9, 7, 4, 7, 2, 4, 0], 523]},
+};
+export const ORDER = ["xmas", "diwali", "holi", "eid", "lunar", "easter", "halloween", "bday"];
+/* which one is showing the very first time. After that the game remembers what the child picked. */
+export const firstMode = (m = new Date().getMonth()) => ["lunar", "lunar", "holi", "easter", "eid", "eid", "bday", "bday", "bday", "halloween", "diwali", "xmas"][m];
+/* a quick arrangement for the "Surprise me" button: [thing, x, z, turn, size, colour, y]. w and r stand on the walls and roof. */
+export const SETS = {
+  xmas: [["tree", -3.1, 1.4, 0, 1.15], ["snowman", 2.7, 1.8, -.3], ["deer", 3.9, .9, -.5, 1], ["gingerhut", -1.6, 2.6, .3], ["cane", -1.05, 1.2, 0], ["cane", 1.05, 1.2, PI()], ["sleigh", 4.1, 2.6, -.4, .9], ["lantern", .85, 2.1, 0]],
+  diwali: [["rangoli", 0, 2.35, 0, 1.15], ["diya", -1.25, 2.1], ["diya", 1.25, 2.1], ["diya", -1.0, 3.1], ["diya", 1.0, 3.1], ["diya", 0, 3.5], ["diyas", -2.5, 1.4], ["diyas", 2.5, 1.4], ["urli", -2.4, 2.7], ["ladoos", 2.3, 2.7], ["peacock", 3.9, 1.4, -.4, 1.2], ["fountain", -3.9, 1.7]],
+  holi: [["gulal", -1.5, 2.3], ["waterb", 1.7, 2.0], ["pichkari", 2.8, 2.6, -.5], ["dhol", -3, 1.6, .3], ["splat", -.6, 3.0, 0, 1, "#2fa8ee"], ["splat", .9, 3.2, 0, 1.1, "#ffd23f"], ["palash", 3.8, 1.2], ["gujiya", -2.6, 2.8], ["pinwheel", -1.15, 1.2], ["pinwheel", 1.15, 1.2, 0, 1, "#8bd450"]],
+  eid: [["fanous", -1.25, 1.3], ["fanous", 1.25, 1.3, 0, 1, "#e0457b"], ["moon", -3.2, 1.4, .2, 1.4], ["teaset", 2.3, 2.3], ["cookies", 1.5, 2.8], ["rangoli", 0, 2.4, 0, 1, "#17c1b4"], ["vase", 3.3, 1.5], ["bangles", -2.2, 2.5], ["balloons", 4.2, 1.0, 0, 1, "#ffffff"]],
+  lunar: [["lion", -2.0, 2.3, .4, 1.2], ["bigdrum", 2.2, 2.2], ["mandarin", -1.3, 1.1], ["mandarin", 1.3, 1.1], ["blossom", 3.3, 1.3, 0, 1.1], ["dumplings", 1.2, 3.1], ["ricecake", 3.1, 2.7], ["lion", -3.7, 1.4, .5, 1, "#ffc531"]],
+  easter: [["egg", -1.3, 2.3], ["egg", -.9, 2.8, 0, 1, "#7fd0ff"], ["egg", 1.6, 2.9, 0, 1, "#ffc531"], ["bunny", -2.4, 1.8, .4], ["bilby", 2.3, 1.8, -.4], ["basket", 0, 3.1], ["chick", 1.1, 2.2, -.3], ["daffodils", -3.5, 1.1, 0, 1.2], ["eggtree", 3.5, 1.2, 0, 1.1], ["lamb", -3.4, 2.5, .6]],
+  halloween: [["pumpkin", -1.2, 1.4, .1], ["pumpkin", 1.25, 1.5, -.1, .8, "#fff0dc"], ["ghost", -2.7, 1.8, .3, 1.2], ["cat", 2.1, 2.2, -.3], ["cauldron", 3.2, 1.6], ["sweets", .7, 2.7], ["scarecrow", -4.0, 1.0, .3], ["apples", -1.8, 2.8], ["turnip", 1.9, 3.0, -.2]],
+  bday: [["cake", 0, 2.6, 0, 1.3], ["balloons", -1.5, 1.3], ["balloons", 1.5, 1.3, 0, 1, "#8a63ff"], ["parcel", -2.2, 2.4, .3], ["parcel", -2.8, 2.8, -.2, .75, "#ffc531"], ["cupcakes", 1.8, 2.7], ["drinks", 2.7, 2.2], ["bubbler", 3.6, 1.6, -.3], ["partyhat", -3.6, 1.7]],
+};
+function PI() { return Math.PI; }

@@ -1,0 +1,23 @@
+import {sky, hills, land, sun, cloud, tree, bush, drum, booms, notes, bunting, dog, who, grown, R, O, P, L, G, each, daisy, shine, heart, room, rug, windowPane} from "../art.js";
+const A = {c: "#8d5524", h: "highpony", hc: "#1d1410", kc: "#ff5c9a", o: "dress", oc: "#7b5cff", aids: "#a05cff"}, BEN = {c: "#ffdbac", h: "short", hc: "#d9a441", a: "glasses", o: "hoodie", oc: "#2fa8ee"}, LU = {c: "#c68642", h: "bunches", hc: "#2b1d14", o: "overalls", oc: "#e0457b"};
+const LEAD = {c: "#6e4429", h: "locs", hc: "#2b1d14", m: "grin", e: "happy"}, LOOK = {b: 2, w: "jumper", c1: "#ffc531", c2: "#3b4370"};
+const park = () => sky() + cloud(70, 60, .9) + cloud(320, 52, 1) + bunting(24) + hills(206) + tree(28, 230, .9) + tree(376, 230, .9) + land(226);
+const stage = (x) => R(x - 90, 206, 180, 30, "#b57947", 4, true) + R(x - 96, 198, 192, 12, "#d9a066", 4, true);
+export default {grown: true, pages: [
+  {t: "Asha wears two purple hearing aids. She loves her big round drum.", a: "Asha, with purple hearing aids, stands by a big red drum.", f: "aww",
+    s: () => room("#d6f4e6", "#d9a066") + windowPane(282, 40, 84, 78, sky() + cloud(320, 80, .5)) + rug(206, 266, 150, "#ffc531") + who(A, 144, 274, 172, {e: "happy", m: "grin"}) + drum(262, 272, 1.7)},
+  {t: "At the park, the band was getting ready. Asha could not hear the tune from the back.", a: "A band plays far away. Asha stands at the back of the grass.", f: "oh",
+    s: () => park() + stage(200) + who(BEN, 160, 202, 70, {a: "guitar"}) + who(LU, 206, 202, 70, {m: "grin"}) + grown(LEAD, LOOK, 250, 202, 98) + notes(286, 118, .6) + who(A, 92, 288, 136, {m: "small", flip: 0}) + drum(170, 286, 1.05)},
+  {t: "So she put her hand on the drum. Boom, boom, went the drum, right up her arm.", a: "Asha's hand is on the drum. Wavy lines rise from it.", f: "wow",
+    s: () => park() + who(A, 150, 284, 180, {m: "oh"}) + drum(246, 282, 1.95) + L("M168 220Q186 226 208 212", "#8d5524", 11) + O(212, 210, 8, 6.500, "#8d5524", true) + booms(246, 190, 1.3)},
+  {t: "Asha said, \"I can feel the music!\" She tapped it back.", a: "Asha throws her arms up with a big smile.", f: "wow",
+    s: () => sky("#ffd98a", "#fff3cf") + each(12, (i) => P(`M200 150L${200 + 420 * Math.cos(i * Math.PI / 6)} ${150 + 420 * Math.sin(i * Math.PI / 6)}L${200 + 420 * Math.cos(i * Math.PI / 6 + .24)} ${150 + 420 * Math.sin(i * Math.PI / 6 + .24)}Z`, "#ffe9b0")) + land(250, "#8ed073") + who(A, 176, 282, 200, {arms: "up", m: "laugh", e: "happy"}) + drum(296, 284, 1.5) + booms(296, 218, 1) + notes(60, 110, 1.2) + shine(330, 80, 1.4)},
+  {t: "Ben put his hand on the drum too. Then came Lucia, and a very small dog.", a: "Asha, Ben, Lucia and a small dog stand round the drum.", f: "aww",
+    s: () => park() + who(A, 104, 270, 146, {e: "happy"}) + who(BEN, 196, 262, 146, {m: "grin"}) + who(LU, 296, 270, 146, {m: "oh"}) + drum(200, 292, 1.45) + L("M119 217Q136 238 166 240", "#8d5524", 9) + O(169, 240, 7, 5.500, "#8d5524", true) + L("M282 218Q262 240 238 241", "#c68642", 9) + O(235, 241, 7, 5.500, "#c68642", true) + dog(352, 292, 1)},
+  {t: "Boom, boom! They could feel it in their fingers. They could feel it in their toes.", a: "Everyone jumps as the drum goes boom.", f: "ha",
+    s: () => park() + booms(200, 214, 2, "#ffc531") + who(A, 92, 258, 146, {arms: "up", m: "laugh"}) + who(BEN, 200, 246, 140, {arms: "up", m: "grin"}) + who(LU, 306, 258, 146, {arms: "up", m: "laugh"}) + drum(200, 292, 1.35) + dog(356, 280, .9)},
+  {t: "The band leader asked, \"Will you lead us, Asha?\" So Asha played, and the whole band followed her beat.", a: "Asha drums at the front of the stage while the band plays.", f: "wow",
+    s: () => park() + R(20, 238, 360, 60, "#b57947", 5, true) + R(12, 226, 376, 16, "#d9a066", 5, true) + who(BEN, 74, 232, 118, {a: "guitar", m: "grin"}) + grown(LEAD, LOOK, 316, 232, 168, {arms: "up"}) + who(LU, 372, 232, 110, {arms: "up"}) + who(A, 168, 236, 142, {m: "grin", e: "happy"}) + drum(230, 240, 1.2) + booms(230, 188, .8) + notes(120, 84, 1) + notes(236, 90, .8, "#e0457b")},
+  {t: "The grass shook. The trees danced. And the very small dog did a very big spin.", a: "Trees sway, and the small dog spins in the air.", f: "ha",
+    s: () => sky("#ffb07a", "#ffe9c2") + bunting(24) + hills(206, "#e8b98f") + G(70, 236, 1, tree(0, 0, 1.2), -9) + G(330, 236, 1, tree(0, 0, 1.2), 9) + land(228) + G(200, 164, 1, dog(-2, 24, 1.7), -24) + L("M132 190Q150 236 220 228M268 150Q262 96 206 92", "#fff", 5, `opacity=".9"`) + shine(142, 120, 1.200) + shine(276, 196, 1) + who(A, 116, 290, 98, {arms: "up", m: "laugh"}) + who(BEN, 286, 290, 98, {arms: "up", m: "laugh"}) + daisy(30, 288) + daisy(370, 288, 1, "#ffd1e6")},
+]};

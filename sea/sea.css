@@ -1,0 +1,31 @@
+/* Kids Quiz House sea */
+.sea{position:relative;border-radius:24px;overflow:hidden;background:#35b2e0;color:#17344f;height:clamp(430px,calc(100dvh - 212px),840px)}
+.sea.full{position:fixed;inset:0;height:auto;border-radius:0;z-index:26}
+body.seafull{overflow:hidden}body.seafull #wbox{position:relative;z-index:26}body.seafull .tabs{visibility:hidden}
+.seaview{position:absolute;inset:0;outline:0;touch-action:none;cursor:pointer}.seaview canvas{display:block;width:100%;height:100%;touch-action:none}
+.seaview:focus-visible{box-shadow:inset 0 0 0 4px #ffc531}
+.seab{display:inline-flex;align-items:center;gap:8px;min-height:56px;min-width:56px;padding:5px 16px 5px 8px;border:0;border-radius:999px;background:#fff;color:#17344f;font:600 17px/1.1 Fredoka,sans-serif;box-shadow:0 4px 0 rgba(20,50,90,.28)}
+.seab:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(20,50,90,.28)}.seab:focus-visible,.seait:focus-visible,.seax:focus-visible{outline:4px solid #ffc531;outline-offset:2px}
+.seab svg{width:38px;height:38px;flex:none}.seab b{font-weight:600}
+.seabar{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));right:80px;top:calc(12px + env(safe-area-inset-top,0px));display:flex;flex-wrap:wrap;gap:10px;pointer-events:none}.seabar>*{pointer-events:auto}
+.sea:not(.full) .seabar{top:12px;left:12px}
+.seabig{position:absolute;right:12px;top:12px;padding:9px;justify-content:center}.sea.full .seabig{right:calc(12px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))}
+.seaput{position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:5px 18px 5px 14px}.sea:not(.full) .seaput{bottom:14px}.seaput svg{width:28px;height:28px}
+.seaface{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#d8f4fb;display:flex;align-items:center;justify-content:center;flex:none}.seaface svg,.seaface img{width:46px;height:46px}
+.seasay{position:absolute;left:50%;bottom:20px;transform:translate(-50%,12px);margin:0;max-width:min(78%,440px);width:max-content;background:#fff;color:#17344f;border-radius:18px;padding:10px 18px;font:600 19px/1.25 Fredoka,sans-serif;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.seasay.on{opacity:1;transform:translate(-50%,0)}
+.seahint{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none;color:#fff;font:600 22px/1.2 Fredoka,sans-serif;text-align:center;text-shadow:0 2px 6px rgba(10,50,90,.7);width:min(80%,360px)}
+.seahint span{padding:6px 16px 7px;border-radius:18px;background:rgba(16,50,80,.88);text-shadow:none}
+.seahint i{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.55);border:4px solid #fff;animation:seapress 1.8s ease-in-out infinite}
+@keyframes seapress{0%,100%{transform:translateX(-46px) scale(.82)}50%{transform:translateX(46px) scale(1)}}
+.seasheet{position:absolute;inset:0;background:rgba(12,50,90,.42);display:flex;align-items:center;justify-content:center;padding:14px;z-index:3}
+.seapan{background:#fff;border-radius:24px;width:min(640px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.seapan header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 8px 20px}.seapan h3{margin:0;font:700 24px/1.1 Fredoka,sans-serif}
+.seax{width:48px;height:48px;border:0;border-radius:50%;background:#e4f5fb;color:#17344f;font:700 20px/1 Fredoka,sans-serif}
+.seagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding:6px 16px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.seait{border:3px solid transparent;border-radius:18px;background:#e4f5fb;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#17344f}.seait.on{border-color:#17a3c9;background:#cdeef8}
+.seait span{width:74px;height:74px;display:flex;align-items:center;justify-content:center}.seait svg,.seait img{width:74px;height:74px}.seait b{font:600 16px/1.15 Fredoka,sans-serif;overflow-wrap:anywhere}
+.seanone{grid-column:1/-1;margin:0;padding:22px 10px;text-align:center;font-size:19px}
+.got{animation:seagot .7s ease-out}@keyframes seagot{30%{transform:scale(1.18)}60%{transform:scale(.96)}}
+@media (max-width:560px){.seabar{right:70px;gap:8px}.seab{font-size:15px;min-height:52px;padding-right:12px}.seab svg{width:32px;height:32px}.seaface,.seaface svg,.seaface img{width:40px;height:40px}.seasay{font-size:17px;bottom:80px}.sea{border-radius:18px}}
+@media (prefers-reduced-motion:reduce){.seahint i,.got{animation:none}.seasay{transition:none}}

@@ -1,0 +1,34 @@
+/* Kids Quiz House water park */
+.wpark{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(#a9dcff,#e6f7ff 60%,#cdeec0);color:#17344f;height:clamp(430px,calc(100dvh - 212px),860px)}
+.wpark.night{background:linear-gradient(#27316f,#5a5fae 60%,#4c6f8c)}
+.wpark.full{position:fixed;inset:0;height:auto;border-radius:0;z-index:26}
+body.parkfull{overflow:hidden}body.parkfull #wbox{position:relative;z-index:26}body.parkfull .tabs{visibility:hidden}
+.pkview{position:absolute;inset:0;outline:0;touch-action:none;cursor:pointer}.pkview canvas{display:block;width:100%;height:100%;touch-action:none}
+.pkview:focus-visible{box-shadow:inset 0 0 0 4px #ffc531}
+.pkb{display:inline-flex;align-items:center;gap:8px;min-height:56px;min-width:56px;padding:5px 16px 5px 9px;border:0;border-radius:999px;background:#fff;color:#17344f;font:600 17px/1.1 Fredoka,sans-serif;box-shadow:0 4px 0 rgba(20,50,90,.28)}
+.pkb:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(20,50,90,.28)}.pkb[hidden]{display:none}
+.pkb:focus-visible,.pkit:focus-visible,.pkx:focus-visible,.pkcols button:focus-visible,.pktabs button:focus-visible{outline:4px solid #ffc531;outline-offset:2px}
+.pkb svg{width:36px;height:36px;flex:none}.pkb b{font-weight:600;white-space:nowrap}.pkone{padding:9px;justify-content:center}.pkb.on{background:#ffe08a}
+.pkbar{position:absolute;left:12px;right:80px;top:12px;display:flex;flex-wrap:wrap;gap:10px;pointer-events:none}.pkbar>*,.pkside>*{pointer-events:auto}
+.pkside{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.wpark.full .pkbar{left:calc(12px + env(safe-area-inset-left,0px));top:calc(12px + env(safe-area-inset-top,0px))}.wpark.full .pkside{right:calc(12px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))}
+.pkfaces{display:flex;padding-left:12px}.pkfaces i{width:42px;height:42px;margin-left:-12px;border-radius:50%;overflow:hidden;background:#d8f4fb;border:2px solid #fff;display:flex;align-items:center;justify-content:center;flex:none}.pkfaces svg,.pkfaces img{width:40px;height:40px}
+.pksay{position:absolute;left:50%;bottom:20px;transform:translate(-50%,12px);margin:0;max-width:min(78%,440px);width:max-content;background:#fff;border-radius:18px;padding:10px 18px;font:600 19px/1.25 Fredoka,sans-serif;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}.pksay.on{opacity:1;transform:translate(-50%,0)}
+.pkhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px 20px 10px 14px;font:600 19px/1.25 Fredoka,sans-serif;pointer-events:none;width:max-content;max-width:calc(100% - 28px)}.pkhint[hidden]{display:none}
+.pkhint i{width:34px;height:34px;flex:none;border-radius:50%;background:#ffc531;border:4px solid #ff8a1f;animation:pklift 1.9s ease-in-out infinite}@keyframes pklift{0%,15%{transform:translateY(7px) scale(.82)}55%,75%{transform:translateY(-7px) scale(1)}100%{transform:translateY(7px) scale(.82)}}
+.pksheet{position:absolute;inset:0;background:rgba(12,50,90,.42);display:flex;align-items:center;justify-content:center;padding:14px;z-index:3}.pksheet[hidden]{display:none}
+.pksheet.low{background:none;align-items:flex-end;pointer-events:none;padding:10px}.pksheet.low .pkpan{pointer-events:auto;width:min(760px,100%);max-height:62%;overflow-y:auto;box-shadow:0 6px 0 rgba(20,50,90,.28)}
+.pkpan{background:#fff;border-radius:24px;width:min(680px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.pkpan header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 6px 20px;flex:none}.pkpan h3{margin:0;font:700 23px/1.1 Fredoka,sans-serif}
+.pkx{width:48px;height:48px;border:0;border-radius:50%;background:#e4f5fb;color:#17344f;font:700 20px/1 Fredoka,sans-serif}
+.pknote{margin:0;padding:0 20px 8px;font-size:17px}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;padding:4px 16px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pkit{border:3px solid transparent;border-radius:18px;background:#e4f5fb;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#17344f}.pkit.on{border-color:#17a3c9;background:#cdeef8}
+.pkit span{width:72px;height:72px;display:flex;align-items:center;justify-content:center}.pkit svg,.pkit img{width:72px;height:72px}.pkit b{font:600 16px/1.15 Fredoka,sans-serif;overflow-wrap:anywhere;text-align:center}
+.pkrow{display:flex;overflow-x:auto;overflow-y:hidden;padding-bottom:14px}.pkrow .pkit{flex:0 0 100px}
+.pkcols{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:4px 18px 10px}.pkcols button[data-c]{width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 2px #b9d3e0}.pkcols button.on{box-shadow:0 0 0 5px #17344f}
+.pktidy{margin-left:auto;min-height:46px;border:0;border-radius:999px;background:#e4f5fb;color:#17344f;padding:0 18px;font:600 16px/1 Fredoka,sans-serif}
+.pktabs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 16px 10px}.pktabs button{display:flex;align-items:center;gap:6px;min-height:48px;border:3px solid transparent;border-radius:16px;background:#e4f5fb;color:#17344f;padding:4px 14px;font:600 16px/1.1 Fredoka,sans-serif}.pktabs button.on{border-color:#17a3c9;background:#cdeef8}.pktabs svg{width:32px;height:32px}.pktabs b{font-weight:600}
+@media (max-width:640px){.pkbar{right:70px;gap:7px}.pkbar .pkb:not(#pkWho) b{font-size:15px}.pkb{min-height:50px;min-width:50px;padding-right:12px}.pkb svg{width:30px;height:30px}.pkone{padding:9px}#pkWho b{display:none}.pkfaces i{width:36px;height:36px}.pkfaces svg,.pkfaces img{width:34px;height:34px}.pkhint{font-size:17px}.wpark{border-radius:18px}.pktabs button{padding:4px 10px}.pktabs svg{display:none}.pktabs,.pkcols{flex-wrap:nowrap;overflow-x:auto;padding-top:6px;padding-bottom:10px}.pktabs button,.pkcols button{flex:none}.pktabs b{white-space:nowrap}.pkgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+@media (max-width:480px){.pkbar .pkb b{display:none}.pkbar .pkb:not(#pkWho){padding:9px;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.pkhint i{animation:none}.pksay{transition:none}}

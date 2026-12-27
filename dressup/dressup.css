@@ -1,0 +1,184 @@
+/* Kids Quiz House dress-up */
+.du{position:relative;container-type:size;width:100%;border-radius:28px;overflow:hidden;background:linear-gradient(#ffe3ee,#fff6fb 60%,#ffd9ea);font-family:Nunito,system-ui,sans-serif;color:#1d2340;-webkit-user-select:none;user-select:none;--sky1:#6fc3ff;--sky2:#d8f3ff}
+.du[data-view=run]{background:linear-gradient(var(--sky1),var(--sky2) 46%)}
+.du .stage3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.du-ui{position:absolute;inset:0;pointer-events:none}
+.du-ui button,.du-ui input,.du-panel{pointer-events:auto}
+.du button{font:700 16px Nunito,system-ui,sans-serif;color:#1d2340;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.du button:focus-visible,.du input:focus-visible{outline:4px solid #1d2340;outline-offset:2px}
+.du i{font-style:normal}
+.du-bar{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:8px;z-index:2;flex-wrap:wrap}
+.du-gap{flex:1}
+.du-b{display:flex;align-items:center;gap:7px;min-height:48px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 3px 0 rgba(29,35,64,.16)}
+.du-b i{font-size:22px;line-height:1}
+.du-b.du-yes{background:#ffc531}
+.du-b:active,.du .du-item:active,.du .du-chip:active,.du .du-lane:active{transform:translateY(2px)}
+.du-say{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#fff;border-radius:20px;padding:10px 18px;font:600 20px Fredoka,Nunito,sans-serif;box-shadow:0 4px 0 rgba(29,35,64,.14);max-width:88%;text-align:center;z-index:2}
+.du-panel{position:absolute;background:rgba(255,255,255,.96);box-shadow:0 -4px 24px rgba(29,35,64,.12);overflow:hidden;display:flex;flex-direction:column}
+.du h2{font:600 24px Fredoka,Nunito,sans-serif;margin:2px 0 10px}
+.du h3{font:600 18px Fredoka,Nunito,sans-serif;margin:16px 0 8px}
+/* the mirror room: drawer at the side on a wide screen, underneath on a tall one */
+.du[data-view=studio] .du-panel{left:0;right:0;bottom:0;height:47%;border-radius:26px 26px 0 0}
+.du[data-view=people] .du-panel{left:0;right:0;bottom:0;height:60%;border-radius:26px 26px 0 0}
+.du-tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;background:#fff0f6;flex:none;scrollbar-width:none;position:relative}
+.du-tabs::-webkit-scrollbar{display:none}
+.du-tabs button{flex:none;min-width:66px;min-height:58px;border-radius:16px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px}
+.du-tabs i{font-size:25px;line-height:1.1}
+.du-tabs small{font-size:13px;font-weight:800;color:#4a5178;white-space:nowrap}
+.du-tabs [aria-selected=true]{background:#d6336c}
+.du-tabs [aria-selected=true] small{color:#fff}
+.du-body{flex:1;overflow-y:auto;padding:12px 16px 22px;-webkit-overflow-scrolling:touch}
+.du-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.du .du-item{aspect-ratio:1;border-radius:20px;background:#eef4fd;padding:6px;min-height:72px;border:4px solid transparent}
+.du .du-item img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.du .du-item img:not([src]),.du .du-item img[src=""]{visibility:hidden}
+.du .du-item[aria-pressed=true]{border-color:#e0457b;background:#fff}
+.du-dots{display:flex;flex-wrap:wrap;gap:9px}
+.du .du-dot{width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(29,35,64,.16);padding:0}
+.du .du-dot[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 7px #e0457b}
+.du-pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
+.du .du-pat{padding:0;border-radius:16px;overflow:hidden;aspect-ratio:1;border:4px solid #e6ebf6;background:none}
+.du .du-pat canvas{width:100%;height:100%;display:block}
+.du .du-pat[aria-pressed=true]{border-color:#e0457b}
+.du-two{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.du .du-big{flex:1;min-height:60px;border-radius:20px;font:600 21px Fredoka,Nunito,sans-serif;background:#eef4fd}
+.du .du-big[aria-pressed=true]{background:#d6336c;color:#fff}
+.du .du-chip{min-height:48px;padding:8px 16px;border-radius:999px;background:#eef4fd}
+.du .du-chip.du-strong{background:#ffe08a}
+.du .du-chip.du-pl{background:#dcf5e6}
+.du .du-chip[aria-pressed=true]{background:#d6336c;color:#fff}
+.du-age{display:flex;align-items:baseline;gap:12px;margin-top:14px;font:600 18px Fredoka,Nunito,sans-serif}
+.du-age b{font-size:40px;line-height:1;color:#c12f64;min-width:52px;text-align:center}
+.du-age em{font-style:normal;font:700 16px Nunito,sans-serif;color:#4a5178}
+#duAge{width:100%;height:48px;margin:0;-webkit-appearance:none;appearance:none;background:none;touch-action:pan-y}
+#duAge::-webkit-slider-runnable-track{height:16px;border-radius:9px;background:linear-gradient(90deg,#ffb3d2,#ffc531,#7fd0ff,#c9a3ff)}
+#duAge::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;border-radius:50%;background:#fff;border:6px solid #e0457b;margin-top:-13px;box-shadow:0 3px 6px rgba(29,35,64,.25)}
+#duAge::-moz-range-track{height:16px;border-radius:9px;background:linear-gradient(90deg,#ffb3d2,#ffc531,#7fd0ff,#c9a3ff)}
+#duAge::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#fff;border:6px solid #e0457b}
+.du-name{display:flex;align-items:center;gap:12px;margin-top:16px;font:600 18px Fredoka,Nunito,sans-serif}
+.du-name input{flex:1;min-height:50px;border-radius:16px;border:3px solid #dfe6f3;padding:6px 14px;font:700 18px Nunito,sans-serif;color:#1d2340;background:#fff;-webkit-user-select:text;user-select:text}
+.du-tip{color:#4a5178;font-weight:700;margin:14px 0 0}
+.du-cloth{display:block;flex:none;width:200px;height:200px;border-radius:20px;box-shadow:0 0 0 4px #e6ebf6;touch-action:none;cursor:crosshair}
+.du-drawtop{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fff0f6;flex:none}
+.du-people{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.du-card{border-radius:22px;background:#eef4fd;padding:10px 6px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.du-card img{width:88px;height:88px;object-fit:contain;pointer-events:none}
+.du-card small{color:#4a5178;font-weight:800}
+.du-card.du-new{background:#ffe08a}
+.du-card .du-plus{font:700 44px/1 Fredoka,Nunito,sans-serif}
+/* running */
+.du-nudge .du-lane{animation:dunudge 1.2s ease-in-out infinite}
+.du-nudge .du-lane:nth-child(2){animation-delay:.15s}
+.du-nudge .du-lane:nth-child(3){animation-delay:.3s}
+@keyframes dunudge{0%,60%,100%{transform:none}30%{transform:translateY(-8px)}}
+.du[data-view=run] .du-panel{left:10px;right:10px;bottom:10px;background:none;box-shadow:none;overflow:visible}
+.du-lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:680px;width:100%;margin:0 auto}
+.du .du-lane{min-height:92px;border-radius:22px;background:rgba(255,255,255,.95);border:5px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;line-height:1.1}
+.du .du-lane img{height:50px;width:64px;object-fit:contain;pointer-events:none}
+.du .du-lane i{font-size:38px;line-height:1.2}
+.du .du-lane[aria-pressed=true]{background:#ffe08a}
+.du-tray{background:rgba(255,255,255,.95);border-radius:24px;padding:10px;max-width:860px;width:100%;margin:0 auto;box-shadow:0 4px 0 rgba(29,35,64,.14)}
+.du-items.du-line{display:flex;overflow-x:auto;scrollbar-width:none;position:relative}
+.du-items.du-line::-webkit-scrollbar{display:none}
+.du-items.du-line .du-item{flex:none;width:78px}
+.du-row{display:flex;align-items:center;gap:12px;margin-top:10px;justify-content:space-between}
+.du-row:first-child{margin-top:0}
+.du-row h3{margin:0}
+.du-row .du-dots{flex-wrap:nowrap;overflow-x:auto;padding:7px;scrollbar-width:none;flex:1}
+.du-row .du-dots::-webkit-scrollbar{display:none}
+.du-row .du-dot{flex:none}
+.du-row .du-chip{flex:none}
+.du-all{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;max-height:38vh;overflow:auto}
+.du-flash{position:absolute;inset:0;pointer-events:none;opacity:0}
+.du-flash.on{animation:duflash .9s ease-out}
+@keyframes duflash{0%,30%{opacity:1}100%{opacity:0}}
+.du-no{text-align:center;padding:40px 20px;pointer-events:auto}
+.du-go{min-height:56px;padding:10px 26px;border-radius:999px;background:#ffc531}
+@container (min-aspect-ratio:21/20){
+.du[data-view=studio] .du-panel{left:auto;top:0;height:auto;width:min(46%,430px);border-radius:0}
+.du[data-view=studio] .du-bar{right:calc(min(46%,430px) + 10px)}
+.du[data-view=people] .du-panel{left:auto;top:0;height:auto;width:min(58%,560px);border-radius:0}
+}
+@media (max-width:560px){.du-b span{font-size:14px}.du-b{padding:6px 10px}.du-b i{font-size:20px}.du .du-lane b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.du-flash.on,.du-nudge .du-lane{animation:none}}
+/* keep button words on one line, and colours inside the tray beside Next */
+.du .du-b span{white-space:nowrap}
+.du .du-row{min-width:0}
+.du .du-row .du-dots{flex:1 1 0;min-width:0;overflow-x:auto}
+/* making clothes */
+.du .du-mk{background:#ffe08a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;line-height:1.05}
+.du .du-mk span{display:block;width:40px;height:40px}
+.du .du-mk svg{width:40px;height:40px;display:block}
+.du .du-mk b{font:600 13.5px/1.05 Fredoka,Nunito,sans-serif}
+.du-items.du-line .du-mk{position:sticky;left:0;z-index:2;width:84px;box-shadow:6px 0 0 rgba(255,255,255,.96)}
+.du-mktop{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;flex:none}
+.du-mktop h2{margin:0;flex:1 1 0;min-width:0}
+.du .du-mktop .du-chip{padding:8px 13px;white-space:nowrap}
+.du-cuts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.du .du-cut{border-radius:20px;background:#eef4fd;padding:6px 4px 9px;border:4px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px}
+.du .du-cut svg{width:72px;height:94px;display:block}
+.du .du-cut b{font-size:15px;line-height:1.1}
+.du .du-cut[aria-pressed=true]{border-color:#e0457b;background:#fff}
+.du-foot{position:sticky;bottom:-10px;padding:8px 0;display:flex;justify-content:flex-end;pointer-events:none}
+.du-foot .du-chip{pointer-events:auto;box-shadow:0 3px 0 rgba(29,35,64,.16);font-size:18px}
+/* drawing: the buttons on top never move, the cloth fills what is left */
+.du .du-drawtop .du-chip{white-space:nowrap;background:#fff;box-shadow:0 2px 0 rgba(29,35,64,.14)}
+.du .du-drawtop .du-strong{background:#ffc531}
+.du .du-drawtop .du-clear{background:#ffd9e6}
+.du .du-drawtop [disabled]{opacity:.4;box-shadow:none}
+.du-drawing{display:flex;flex-direction:column;gap:10px;overflow:hidden;padding:12px 14px 14px}
+.du-cw{flex:1 1 0;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.du-tools{flex:none}
+.du-tools .du-brs{margin-top:9px}
+.du-tools .du-dots{padding:5px}
+.du-brs{display:flex;flex-wrap:wrap;gap:8px}
+.du .du-brs .du-chip{padding:0;width:50px;height:48px;min-height:48px;flex:none;display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1}
+.du-nib{display:block;border-radius:50%;background:currentColor}
+.du-tall[data-view=studio][data-draw] .du-panel{height:64%}
+/* there is more further down */
+.du .du-more{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 18px;border-radius:999px;background:#1d2340;color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.du .du-more[hidden]{display:none}
+.du-foot{padding-left:120px}
+.du-panel:has(.du-foot) .du-more{left:14px;transform:none}
+.du-over .stage3d{touch-action:pan-y}
+/* phones upright: more room for the drawer, slimmer bars, tools in one sliding row */
+.du-short[data-view=studio] .du-panel{height:58%}
+.du-short.du-tall[data-view=studio][data-draw] .du-panel{height:76%}
+.du-phone .du-mktop{padding:7px 10px 5px}
+.du.du-phone .du-mktop h2{font-size:20px}
+.du.du-phone .du-mktop .du-chip span{display:none}
+.du-phone .du-tabs{padding:5px 8px}
+.du-phone .du-tabs button{min-height:50px;min-width:58px}
+.du-phone .du-tabs i{font-size:21px}
+.du-phone .du-body{padding:10px 12px 18px}
+.du-phone .du-cuts{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.du.du-phone .du-cut svg{width:56px;height:73px}
+.du.du-phone .du-cut b{font-size:14px}
+.du-phone .du-items{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.du-phone .du-tools .du-dots,.du-phone .du-brs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-12px;padding-right:12px}
+.du-phone .du-tools .du-dot,.du-phone .du-brs .du-chip{flex:none}
+.du-phone .du-drawtop{padding:7px 10px;gap:6px}
+.du-phone .du-drawing{padding:9px 12px 10px}
+.du.du-phone .du-tools .du-dot{width:40px;height:40px}
+/* phones on their side: cloth on the left, tools beside it */
+.du-low .du-tabs{padding:4px 8px}
+.du-low .du-tabs button{min-height:46px}
+.du-low .du-tabs i{font-size:19px}
+.du-low .du-mktop{padding:5px 10px}
+.du-low .du-drawtop{padding:6px 10px}
+.du-low .du-body{padding:8px 12px 14px}
+.du-low[data-view=studio][data-draw] .du-panel{height:auto;width:62%}
+.du-low[data-view=studio][data-draw] .du-bar{right:calc(62% + 10px)}
+.du-low[data-view=studio][data-draw] .du-bar .du-b:not(:first-child){display:none}
+.du-low .du-drawing{flex-direction:row}
+.du-low .du-tools{flex:0 0 46%;overflow-y:auto}
+/* small screens: Dance and Show time are pictures only, so the buttons stay in one row and off the face */
+.du-phone .du-b[data-a=pose] span,.du-phone .du-b[data-a=show] span,.du-low .du-b[data-a=pose] span,.du-low .du-b[data-a=show] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.du-phone .du-b,.du-low .du-b{position:relative;padding:6px 11px;min-width:44px;min-height:46px}
+.du-phone .du-bar,.du-low .du-bar{gap:6px;flex-wrap:nowrap}
+.du.du-low .du-mktop h2{font-size:20px;white-space:nowrap}
+.du-low .du-mktop .du-chip span{display:none}
+.du.du-phone h2.du-ask{display:none}
+.du.du-phone .du-big{min-height:46px;font-size:19px}
+.du.du-phone .du-two{margin:8px 0}
+.du.du-phone h3{margin:10px 0 6px}

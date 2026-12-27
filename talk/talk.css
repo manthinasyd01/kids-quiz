@@ -1,0 +1,67 @@
+/* Let's talk. Two tins and a string under the big tree, on a warm afternoon. */
+.ltk{--tin:#e9edf5;--deep:#0f6d6a;--sunny:#ffc531;--warm:#fff3d9;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;font:17px/1.4 Nunito,system-ui,sans-serif;color:var(--ink)}
+.ltk button{font:600 17px/1.2 Fredoka,Nunito,sans-serif;color:var(--ink)}
+.ltk button:focus-visible{outline:4px solid #1d2340;outline-offset:2px}
+.ltk-who{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.ltk-who button{flex:none;width:78px;border:3px solid transparent;border-radius:20px;background:rgba(255,255,255,.75);padding:5px 4px 6px;scroll-snap-align:start;font-size:14px;text-align:center}
+.ltk-who button[aria-pressed=true]{background:#fff;border-color:var(--deep)}
+.ltk-who .f{display:block;width:54px;height:54px;margin:0 auto 2px}
+.ltk-who .t{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ltk-stage{position:relative;height:430px;border-radius:28px;overflow:hidden;background:#ffd9a8;box-shadow:0 6px 0 rgba(29,35,64,.14)}
+.ltk-stage>svg.bg,.ltk-stage>svg.line{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ltk-stage>svg.line{pointer-events:none}
+.ltk-ch{position:absolute;left:34%;bottom:20px;width:200px;margin-left:-100px;border:0;background:none;padding:0;transform-origin:50% 100%}
+.ltk-ch .fr{display:none}.ltk-ch .fr.on{display:block}
+.ltk-ch .chsvg{width:200px;height:272px;overflow:visible}
+.ltk-bub{position:absolute;left:14px;right:14px;top:14px;max-width:600px;background:#fff;border-radius:22px;padding:11px 18px 12px;font:600 21px/1.28 Fredoka,Nunito,sans-serif;box-shadow:0 4px 0 rgba(29,35,64,.16);min-height:50px}
+.ltk-bub i{position:absolute;left:30%;bottom:-13px;width:0;height:0;border:14px solid transparent;border-top-color:#fff;border-bottom:0;border-left-width:4px}
+.ltk-tin{position:absolute;left:58%;bottom:40px;width:90px;margin-left:-45px}
+.ltk-tin svg{display:block;width:58px;height:58px;margin:0 auto -13px;position:relative;z-index:1}.ltk-tin svg.st{width:90px;height:60px;margin:0;z-index:0}
+.ltk-go{position:absolute;right:18px;bottom:18px;width:148px;height:148px;border:0;border-radius:50%;background:var(--berry);box-shadow:0 7px 0 var(--berry2);padding:0;text-align:center}
+.ltk .ltk-go{color:#fff;font:700 25px/1.05 Fredoka,Nunito,sans-serif}
+.ltk-go:active{transform:translateY(4px);box-shadow:0 3px 0 var(--berry2)}
+.ltk-go svg{display:block;width:62px;height:62px;margin:0 auto 2px}
+.ltk-go b{display:block;font-weight:700;padding:0 8px}
+.ltk-go .ring{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 10px rgba(255,255,255,.75);opacity:0;transform:scale(1)}
+.ltk-go.live{background:#c81e3a;box-shadow:0 7px 0 #8e1026}.ltk-go.live .ring{opacity:1}
+.ltk .ltk-go.live{font-size:19px}
+.ltk-go.busy{background:#8f6a00;box-shadow:0 7px 0 #604700}.ltk .ltk-go.busy{font-size:21px}
+.ltk-again{position:absolute;right:18px;bottom:180px;border:0;border-radius:999px;background:#fff;padding:11px 16px;min-height:46px;box-shadow:0 4px 0 rgba(29,35,64,.18)}
+.ltk-card{background:#fff;border-radius:24px;padding:14px 16px 16px;box-shadow:0 5px 0 rgba(29,35,64,.12)}
+.ltk-card h3{margin:0 0 10px;font:600 20px/1.2 Fredoka,Nunito,sans-serif}
+.ltk-says{display:flex;flex-wrap:wrap;gap:8px}
+.ltk-says button{border:0;border-radius:16px;background:var(--warm);padding:10px 14px;min-height:48px;text-align:left}
+.ltk-says button:active,.ltk-vs button:active{transform:scale(.97)}
+.ltk-says .e{margin-right:7px;font-size:21px}
+.ltk-says.ans{display:grid;gap:10px}.ltk-says.ans button{background:#d9f3ef;font-size:20px;padding:12px 16px;min-height:60px}.ltk-says.ans .e{font-size:30px;vertical-align:-4px;margin-right:10px}
+.ltk-says.ans button.no{background:none;font-size:16px;min-height:44px;color:var(--ink2);padding:6px 16px}
+.ltk-vs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ltk-vs button{border:3px solid transparent;border-radius:18px;background:#f2f4fa;padding:8px 0 7px;font-size:13.5px;line-height:1.1;min-height:78px;text-align:center}
+.ltk-vs .e{display:block;font-size:29px;line-height:1.15;margin-bottom:3px}
+.ltk .ltk-vs button[aria-pressed=true]{color:#fff;border-color:#1d2340}
+.ltk-mic{margin:12px 0 0;font-size:15px;color:var(--ink2)}
+.ltk .ltk-mic button{border:0;background:none;padding:8px 2px;min-height:44px;font:700 15px Nunito,sans-serif;color:var(--berry2);text-decoration:underline}
+.ltk-gate{position:absolute;z-index:5;left:0;top:0;width:100%;height:100%;background:rgba(255,250,238,.97);overflow:auto;padding:16px 18px;text-align:center}
+.ltk-gate h3{font:700 25px/1.15 Fredoka,sans-serif;margin:0 0 6px}
+.ltk-gate p{margin:0 auto 10px;max-width:35em;font-size:16px;line-height:1.38}
+.ltk-gate form{max-width:320px;margin:0 auto}
+.ltk-gate .r{display:flex;gap:10px;margin-top:6px}
+.ltk-gate input{flex:1;min-width:0;font:600 20px Fredoka,sans-serif;padding:9px 12px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.ltk .ltk-gate .ok{flex:none;border:0;border-radius:14px;background:var(--berry2);color:#fff;padding:10px 20px;min-height:48px}
+.ltk .ltk-gate .no{border:0;background:none;min-height:44px;padding:8px 14px;color:var(--ink2);text-decoration:underline}
+@keyframes ltkbob{0%,100%{transform:none}50%{transform:translateY(-5px) rotate(-1deg)}}
+@keyframes ltkhop{0%,100%{transform:none}35%{transform:translateY(-34px) scale(1.03,.98)}80%{transform:scale(1.05,.94)}}
+@keyframes ltkdance{0%,100%{transform:rotate(-7deg)}25%{transform:translateY(-16px)}50%{transform:rotate(7deg)}75%{transform:translateY(-16px)}}
+@keyframes ltklean{0%,100%{transform:rotate(3deg)}50%{transform:rotate(5deg)}}
+.ltk-ch.say{animation:ltkbob .62s ease-in-out infinite}.ltk-ch.hop{animation:ltkhop .55s ease-out}.ltk-ch.dance{animation:ltkdance .72s ease-in-out infinite}.ltk-ch.hear{animation:ltklean 1.6s ease-in-out infinite}
+.ltk-top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:900px){.ltk-top{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}.ltk-stage{height:auto;min-height:452px}.ltk-vs{grid-template-columns:repeat(10,minmax(0,1fr))}.ltk-top .ltk-says button{padding:9px 12px;min-height:46px;font-size:16px}}
+@media (max-width:760px){.ltk-stage{height:400px}.ltk-ch{width:168px;margin-left:-84px;left:30%;bottom:16px}.ltk-ch .chsvg{width:168px;height:228px}.ltk-bub{font-size:19px}}
+@media (max-width:480px){.ltk-stage{height:390px;border-radius:22px}.ltk-ch{width:136px;margin-left:-68px;left:25%}.ltk-ch .chsvg{width:136px;height:185px}.ltk-tin{left:49%;bottom:34px;width:66px;margin-left:-33px}.ltk-tin svg{width:44px;height:44px;margin-bottom:-10px}.ltk-tin svg.st{width:66px;height:44px}
+  .ltk-go{width:122px;height:122px;right:10px;bottom:16px}.ltk .ltk-go{font-size:21px}.ltk-go svg{width:48px;height:48px}.ltk .ltk-go.live{font-size:16px}.ltk-again{right:10px;bottom:150px}.ltk-bub{font-size:18px;left:10px;right:10px;top:10px;padding:9px 14px 10px}.ltk-says button{font-size:16px;padding:9px 12px}.ltk-vs{grid-template-columns:repeat(4,minmax(0,1fr))}.ltk-vs button{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.ltk-ch.say,.ltk-ch.hop,.ltk-ch.dance,.ltk-ch.hear{animation:none}}
+/* the button and the pop-up that other places can use */
+.ltk-open{border:0;border-radius:999px;background:var(--berry);color:#fff;font:700 19px Fredoka,Nunito,sans-serif;padding:12px 22px;min-height:50px;box-shadow:0 5px 0 var(--berry2)}
+.ltk-sheet{position:fixed;left:0;top:0;right:0;bottom:0;z-index:40;background:var(--sky,#bfe6ff);overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 24px}
+.ltk-sheet>div{max-width:1000px;margin:0 auto}
+.ltk-sheet .ltk-x{border:0;border-radius:999px;background:#12784c;color:#fff;font:600 18px Fredoka,Nunito,sans-serif;min-height:48px;padding:10px 22px;margin:0 0 12px;box-shadow:0 4px 0 #0b5535}

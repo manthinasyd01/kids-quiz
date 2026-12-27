@@ -1,0 +1,71 @@
+/* Kids Quiz House workshop benches */
+.ws{position:relative;width:100%;height:620px;border-radius:26px;overflow:hidden;isolation:isolate;background:#bfe6ff;color:#1d2340;font:600 16px/1.25 Fredoka,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 7px 0 rgba(29,35,64,.16),0 16px 34px rgba(29,35,64,.14)}
+.ws *{box-sizing:border-box}.ws [hidden]{display:none!important}
+.ws button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ws button:focus-visible{outline:4px solid #7b5cff;outline-offset:2px}
+.ws .stage3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ws-sky,.ws-stars,.ws-veil{position:absolute;inset:0;pointer-events:none}
+.ws-stars{background-image:radial-gradient(circle at 12% 18%,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 78% 9%,#fff 0 2px,transparent 3px),radial-gradient(circle at 60% 34%,#fff 0 1.3px,transparent 2px),radial-gradient(circle at 34% 9%,#fff 0 1.5px,transparent 2.3px),radial-gradient(circle at 92% 46%,#fff 0 1.4px,transparent 2px),radial-gradient(circle at 22% 63%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 48% 78%,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 84% 72%,#fff 0 1.8px,transparent 2.6px),radial-gradient(circle at 6% 44%,#fff 0 1.8px,transparent 2.6px),radial-gradient(circle at 68% 58%,#fff 0 1.1px,transparent 1.9px)}
+.ws-veil{background:#fff;opacity:0;transition:opacity .3s;z-index:9}.ws-veil.on{opacity:1}
+.ws-top{position:absolute;left:12px;top:12px;display:flex;gap:8px;z-index:6}
+.ws-pill{min-height:48px;padding:0 18px 0 13px!important;border-radius:999px;background:#fff!important;box-shadow:0 4px 0 rgba(29,35,64,.18);display:flex;align-items:center;gap:8px;font-size:17px!important;white-space:nowrap}
+.ws-round{width:48px;height:48px;border-radius:50%;background:#fff!important;box-shadow:0 4px 0 rgba(29,35,64,.18);display:grid;place-items:center;flex:none}
+.ws-pill svg,.ws-round svg{width:26px;height:26px;display:block}
+.ws-pill:active,.ws-round:active,.ws-item:active,.ws-play button:active,.ws-go:active{transform:translateY(2px)}
+.ws-round:disabled{opacity:.45}
+.ws-say{position:absolute;left:12px;top:72px;max-width:min(420px,calc(100% - 24px));padding:9px 16px;border-radius:18px;background:rgba(255,255,255,.94);font:700 17px/1.3 Nunito,sans-serif;z-index:5;transition:opacity .4s;pointer-events:none}
+.ws-say.off,.ws-say:empty{opacity:0}
+.wide .ws-say{max-width:min(420px,calc(100% - 340px))}
+.ws-tray{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -4px 0 rgba(29,35,64,.08);z-index:5;display:flex;flex-direction:column}
+.wide .ws-tray{left:auto;top:0;width:316px;border-radius:26px 0 0 26px;box-shadow:-4px 0 0 rgba(29,35,64,.08)}
+.ws-tabs{display:flex;gap:6px;padding:10px 12px 6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;flex:none}
+.wide .ws-tray{flex-direction:row}.wide .ws-tabs{flex-direction:column;width:118px;overflow:hidden auto;padding:12px 4px 12px 10px;gap:5px;touch-action:pan-y;background:#f4f7fd;border-radius:26px 0 0 26px}.wide .ws-tabs button{width:100%;padding:0 6px!important;border-radius:15px;font-size:15px!important;background:#fff!important;line-height:1.05!important}
+.ws-tabs::-webkit-scrollbar,.ws-items::-webkit-scrollbar{display:none}
+.ws-tabs button{flex:none;min-height:44px;padding:0 15px!important;border-radius:999px;background:#eef2fb!important;font-size:16px!important}
+.ws-tabs button[aria-selected=true]{background:#1d2340!important;color:#fff!important}
+.ws-items{display:flex;gap:8px;padding:4px 12px 14px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;min-height:122px;align-items:flex-start}
+.wide .ws-items{flex:1;flex-wrap:wrap;overflow:hidden auto;touch-action:pan-y;align-content:flex-start;padding:12px 8px 18px;gap:7px}
+.ws-item{flex:none;width:94px;min-height:104px;border-radius:18px;border:3px solid #dfe6f3!important;background:#f7faff!important;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 3px 6px!important;font-size:14px!important;line-height:1.1!important;text-align:center;touch-action:inherit!important}
+.wide .ws-item{width:87px}
+.ws-item img,.ws-item .ws-svg{width:70px;height:70px;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.ws-item .ws-svg svg{width:100%;height:100%;display:block}
+.ws-item i{width:58px;height:58px;border-radius:50%;margin:5px 0 3px;box-shadow:inset 0 -5px 0 rgba(29,35,64,.12),0 0 0 2px rgba(29,35,64,.08)}
+.ws-item.dot{width:78px;min-height:90px}.wide .ws-item.dot{width:55.600px;min-height:74px;font-size:13px!important;padding:2px 0 4px!important;border-radius:14px}.wide .ws-item.dot i{width:40px;height:40px;margin:3px 0 2px}
+.ws-item[aria-pressed=true]{border-color:#e0457b!important;background:#fff0f5!important}
+.ws-h{flex:none;font-size:16px;color:#5a6185;align-self:center;padding:0 4px;max-width:86px}.wide .ws-h{width:100%;max-width:none;align-self:auto;padding:6px 2px 0}
+.wide .ws-form{flex-basis:160px}.ws-form{flex:1 0 270px;display:grid;gap:8px;align-content:start;padding:4px 2px}.ws-form label{font-size:16px;color:#5a6185}
+.ws-form input{width:100%;font:600 20px Fredoka,sans-serif;padding:11px 14px;border:3px solid #dfe6f3;border-radius:16px;background:#fff;color:#1d2340;-webkit-user-select:text;user-select:text}
+.ws-tools{position:absolute;left:12px;top:72px;display:flex;gap:6px;z-index:6;background:rgba(255,255,255,.95);border-radius:20px;padding:6px;box-shadow:0 4px 0 rgba(29,35,64,.14)}
+.ws-tools button{min-width:62px;min-height:58px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 9px!important;font-size:13.5px!important}.ws-tools button:active{background:#eef2fb!important}
+.ws-tools svg{width:26px;height:26px}.ws-tools:not([hidden])~.ws-none,.ws-tools:not([hidden]){animation:wsin .16s ease-out}
+@keyframes wsin{from{opacity:0;transform:translateY(-6px)}}
+.ws-go{position:absolute;z-index:5;left:50%;bottom:calc(var(--tray,186px) + 14px);transform:translateX(-50%);min-height:60px;min-width:168px;padding:0 30px!important;border-radius:999px;background:#c24c08!important;color:#fff!important;font-size:25px!important;font-weight:700!important;box-shadow:0 6px 0 #8f3705,0 12px 22px rgba(29,35,64,.22);text-shadow:0 1px 0 rgba(120,40,0,.4)}
+.wide .ws-go{left:calc((100% - 316px)/2);bottom:18px}
+.ws-go:active{transform:translate(-50%,3px);box-shadow:0 3px 0 #8f3705}
+.ws-play{position:absolute;left:10px;right:10px;bottom:16px;z-index:6;display:flex;gap:10px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.ws-play button{min-height:60px;min-width:92px;padding:6px 18px!important;border-radius:22px;background:#fff!important;box-shadow:0 5px 0 rgba(29,35,64,.24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:17px!important;touch-action:none}
+.ws-play button img{width:66px;height:66px;object-fit:contain;margin-bottom:-2px;pointer-events:none}
+.ws-play button svg{width:30px;height:30px}
+.ws-play button.big{min-height:76px;min-width:150px;font-size:23px!important;font-weight:700!important;background:#c24c08!important;color:#fff!important;box-shadow:0 6px 0 #8f3705;border-radius:30px}
+.ws-play button.big[data-on=true]{transform:translateY(4px);box-shadow:0 2px 0 #8f3705}
+.ws-play button[aria-pressed=true]{background:#ffe08a!important}
+.ws-count{position:absolute;left:0;right:0;top:20%;text-align:center;font:700 clamp(90px,24vw,190px)/1 Fredoka,sans-serif;color:#fff;text-shadow:0 7px 0 rgba(29,35,64,.28);z-index:6;pointer-events:none}
+.ws-count.pop{animation:wspop .9s ease-out both}@keyframes wspop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.08);opacity:1}75%{opacity:1}100%{transform:scale(1);opacity:0}}
+.ws-shelf{position:absolute;inset:0;z-index:8;background:#eaf5ff;padding:14px 16px 22px;overflow:hidden auto;touch-action:pan-y}
+.ws-shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ws-shead h3,.ws-shelf h4{margin:0;font:700 24px Fredoka,sans-serif}.ws-shelf h4{font-size:20px;margin:18px 0 10px}
+.ws-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:12px}
+.ws-card{position:relative}.ws-card>button:first-child{width:100%;min-height:158px;border-radius:22px;background:#fff!important;border:3px solid #dfe6f3!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px!important;font-size:16px!important;touch-action:pan-y}
+.ws-card.on>button:first-child{border-color:#e0457b!important}.ws-card img{width:104px;height:104px;object-fit:contain}.ws-card.new svg,.ws-nopic svg{width:52px;height:52px;color:#e0457b}.ws-nopic{height:104px;display:grid;place-items:center}
+.ws-card b{font-weight:600;overflow-wrap:anywhere}
+.ws-bin{position:absolute;right:-4px;top:-6px;min-width:44px;height:44px;border-radius:999px!important;background:#fff!important;border:3px solid #dfe6f3!important;display:grid;place-items:center;font-size:15px!important}.ws-bin svg{width:18px;height:18px}.ws-bin.sure{background:#d6336c!important;border-color:#d6336c!important;color:#fff!important;padding:0 12px!important}
+.ws-plain{padding:40px 24px;text-align:center;background:#fff;border-radius:26px}
+@media (max-width:480px){.ws-pill{padding:0 14px 0 10px!important;font-size:16px!important}.ws-item{width:86px}.ws-play button{min-width:76px;padding:6px 11px!important;font-size:15.500px!important}.ws-play button img{width:52px;height:52px}.ws-play button{flex:1 1 0;min-width:58px}.ws-play button.big{flex:1 0 100%;min-height:66px}.ws-play{gap:7px;flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.ws *,.ws-count.pop{animation:none!important;transition:none!important}}
+/* benches where things work while you build: on a phone the big button sits at the top, so the board gets the room */
+@media (max-width:600px){
+.ws.live .ws-go{left:auto;right:10px;top:12px;bottom:auto;transform:none;min-height:44px;min-width:0;padding:0 14px!important;font-size:17px!important;box-shadow:0 4px 0 #8f3705;z-index:7}
+.ws.live .ws-go:active{transform:translateY(2px);box-shadow:0 2px 0 #8f3705}
+.ws.live .ws-top .ws-pill{padding:0 12px!important}
+.ws.live .ws-top .ws-pill span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ws.live .ws-say{top:64px;font-size:15px}
+}
