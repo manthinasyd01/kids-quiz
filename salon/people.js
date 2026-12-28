@@ -2,6 +2,7 @@
 import {T, mat, put, soft, ball, rod, pill, ring, flat, SHAPES, release} from "../3d/kit.js";
 import {Human, isHuman, arrives, dressed} from "./human.js";
 import {Hair, STYLES} from "./hair.js";
+import {GEAR, seatGear, threads} from "./heroes.js";
 
 /* the front of the salon: a counter with a comb, a pot of brushes and a towel */
 export function counter(L) {
@@ -33,7 +34,7 @@ export function portraits(stage, list, looks, set, alive) {
     if (!alive() || i >= list.length) { if (one) { if (one.p) { one.p.drop(); release(one.p.root); } release(one.g); } return; }
     const c = list[i++]; try {
       const p = new Human({...c}, true); if (!one) one = {g: new T.Group(), h: null}; if (!one.h) one.h = new Hair(p, one.g); else { const h = one.h, o = one.p; o.head.remove(h.cap, ...h.ties); one.g.remove(o.root); o.drop(); release(o.root); h.p = p; p.head.add(h.cap, ...h.ties); } one.p = p; one.g.add(p.root);
-      const h = one.h, d = looks[c.id] && looks[c.id].h; h.bead.forEach((b) => { b.length = 0; }); if (d && STYLES[d.s] && h.unpack(d.k)) { h.tie = d.t || "rainbow"; h.unpackBeads(d.b); h.unpackPrints(d.p); h.body = {thin: .62, thick: 1.42}[d.w] || 1; h.setStyle(d.s); } else { h.unpackPrints(null); h.body = 1; h.tie = "rainbow"; h.start(arrives(c)); } h.wet.fill(0); h.dirty.fill(3); p.step(1 / 60); h.settle(); h.draw(); set(c.id, stage.shot(one.g, [0, 0, 0], 220, {at: [0, -.3, 0], w: 3.5}));
+      const h = one.h, d = looks[c.id] && looks[c.id].h; h.bead.forEach((b) => { b.length = 0; }); if (d && STYLES[d.s] && h.unpack(d.k)) { h.tie = d.t || "rainbow"; h.unpackBeads(d.b); h.unpackPrints(d.p); h.body = {thin: .62, thick: 1.42}[d.w] || 1; h.setStyle(d.s); } else { h.unpackPrints(null); h.body = 1; h.tie = "rainbow"; h.start(arrives(c)); threads(h, c); } if (GEAR[c.gear] && !(d && d.d)) { const g = GEAR[c.gear](c.gc); seatGear(g, c.gear); p.head.add(g); } h.wet.fill(0); h.dirty.fill(3); p.step(1 / 60); h.settle(); h.draw(); set(c.id, stage.shot(one.g, [0, 0, 0], 220, {at: [0, -.3, 0], w: 3.5}));
     } catch (e) { console.warn("portrait", e); } setTimeout(next, 16);
   }; next();
 }

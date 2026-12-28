@@ -18,7 +18,8 @@ const shots = {}, wait = []; let stage = null, box = null, busy = 0, rest = 0;
 const PLATE = `<ellipse cx="24" cy="36" rx="20" ry="7" fill="#dfe5f2"/><ellipse cx="24" cy="34.500" rx="20" ry="7" fill="#fff"/><ellipse cx="24" cy="34.500" rx="13" ry="4" fill="#eef1f8"/>`;
 /* without 3D, or before the photo is ready: a plate, with the nearest little picture on it */
 function flat(f) { const e = f.e || H.emojiFor(nameOf(f)), c = K.okCol(f.m ? f.m.c === "rainbow" ? "#ff8fd0" : f.m.c : f.l && f.l.tint, "#ffb03a"); return `<svg viewBox="0 0 48 48" aria-hidden="true">${PLATE}${e ? `<text x="24" y="33" font-size="27" text-anchor="middle">${e}</text>` : `<path d="M10 34a14 15 0 0 1 28 0q-14 6-28 0Z" fill="${c}"/><path d="M15 26q3-6 9-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`}</svg>`; }
-function pic(f) { const q = keyOf(f), s = shots[q]; if (f.e) return `<span class="hfood">${flat(f)}</span>`; if (!s && !dead && !wait.some((x) => keyOf(x) === q)) { wait.push(f); snap(); } return `<span class="hfood" data-food="${esc(q)}">${s ? `<img src="${s}" alt="" draggable="false">` : dead ? flat(f) : `<svg viewBox="0 0 48 48" aria-hidden="true">${PLATE}</svg>`}</span>`; }
+const ASK = `<span class="hfood"><svg viewBox="0 0 48 48" aria-hidden="true">${PLATE}<path d="M24 7l2.200 5.800 5.800 2.200-5.800 2.200L24 23l-2.200-5.800L16 15l5.800-2.200Z" fill="#c4285f"/></svg></span>`;   // a new food: an empty plate until the child says what it's like
+function pic(f) { if (f.m && !f.m.shape) return ASK; const q = keyOf(f), s = shots[q]; if (f.e) return `<span class="hfood">${flat(f)}</span>`; if (!s && !dead && !wait.some((x) => keyOf(x) === q)) { wait.push(f); snap(); } return `<span class="hfood" data-food="${esc(q)}">${s ? `<img src="${s}" alt="" draggable="false">` : dead ? flat(f) : `<svg viewBox="0 0 48 48" aria-hidden="true">${PLATE}</svg>`}</span>`; }
 const fill = (f) => { const q = keyOf(f), s = shots[q]; document.querySelectorAll(".hfood[data-food]").forEach((el) => { if (el.dataset.food === q) el.innerHTML = s ? `<img src="${s}" alt="" draggable="false">` : flat(f); }); };
 function snap() {
   if (busy) return; busy = 1; clearTimeout(rest);
@@ -70,14 +71,14 @@ function panel(b) {
   const alive = () => $("fPop") && b.isConnected, pops = () => { $("fPop").innerHTML = found.map((f, i) => btn(f, i, "pop", f.new ? `<i class="hmk">Make it up!</i>` : `<i class="hadd">+ Fridge</i>`)).join(""); $("fPop").querySelectorAll("[data-pop]").forEach((x) => x.onclick = () => take(found[+x.dataset.pop])); };
   const take = (f) => { if (f.new) return invent(b, f.m); const ok = stock(f); if (ok) { kit().fanfareSoft(); note = `${nameOf(f)}: in the fridge!`; } else note = "The fridge is full! Take something out first."; found = []; typed = ""; panel(b); };
   const tell = (t) => { note = t; $("fNote").textContent = t; };
-  const blank = (n) => ({new: 1, m: {name: n, shape: "stack", c: "#ff8fd0", c2: "#ffd23f", tops: ["sprinkles"]}});
+  const blank = (n) => ({new: 1, m: {name: n, shape: "", c: "#ff8fd0", c2: "#ffd23f", tops: []}});
   const look = (send) => {
     typed = $("fWord").value; const r = F.findFood(typed, made()); if (r.empty) { found = []; pops(); if (send) tell("Type a food, then tap Find it."); return; }
     if (r.no) { found = []; pops(); if (send) { typed = $("fWord").value = ""; tell({rude: "Let's use kind words. What food would you like?", grownup: "That one is for grown-ups. What else would you like?"}[r.no] || "We can't eat that! What food would you like?"); } return; }
     if (r.coffee) { const c = F.findFood("babyccino"); found = c.ok ? [fromFind(c)] : []; if (send) tell("Coffee is for grown-ups. Here's a babyccino!"); pops(); return; }
     const words = typed.trim().replace(/\s+/g, " ").slice(0, 18), nice = words ? words[0].toUpperCase() + words.slice(1) : "", l1 = F.suggest(typed, made(), 6).map(fromFind); if (r.ok) { const f = fromFind(r), i = l1.findIndex((x) => keyOf(x) === keyOf(f) || (x.i && x.i === f.i)); if (i >= 0) l1.splice(i, 1); l1.unshift(f); }
-    found = l1.slice(0, 6); if (r.unknown) found.unshift(blank(r.name)); else if (r.ok && !r.sure && !r.mine && words.length > 2) found.push(blank(nice)); pops();
-    if (send) tell(r.unknown ? "That's a new one! Tap it and make it up." : "Here it is! Tap it to put it in the fridge.");
+    found = l1.slice(0, 6); if (r.unknown) found.unshift(blank(r.name)); else if (r.ok && !r.sure && !r.mine && words.length > 2) found[r.weak ? "unshift" : "push"](blank(nice)); pops();
+    if (send) tell(r.unknown ? "That's a new one! Tap it and make it up." : r.ok && !r.sure && !r.mine ? "Is it one of these? You can make your own too." : "Here it is! Tap it to put it in the fridge.");
   };
   $("fType").onsubmit = (e) => { e.preventDefault(); $("fWord").blur(); foods().then(() => { if (alive()) { look(true); if (found.length) kit().tone(880, .12); } }).catch(lost); };
   $("fWord").oninput = () => { if (F) look(false); }; const lost = () => { if (alive()) tell("The foods didn't open. Check the internet, then try again."); };
@@ -87,10 +88,10 @@ function panel(b) {
 /* a food the game doesn't know: the child says what it's like */
 function invent(b, m0) {
   const m = {...m0, tops: [...m0.tops]}, C = [...H.COLS.filter((x, i) => ![3, 6, 9, 12, 14, 20].includes(i)), ["rainbow", "Rainbow"]], swatch = (c) => c === "rainbow" ? "conic-gradient(#ff5c7a,#ff9a3d,#ffd23f,#3ccf7e,#2fa8ee,#8a63ff,#ff5c7a)" : c, dots = (key) => `<div class="hdots">${C.map(([c, n]) => `<button type="button" class="hdot" data-${key}="${c}" aria-label="${n}" aria-pressed="${m[key] === c}" style="background:${swatch(c)}"></button>`).join("")}</div>`;
-  const draw = () => { const y = b.scrollTop; b.innerHTML = `<div class="hinv"><b>${esc(m.name)}</b><div class="hbig">${pic({m})}</div></div><h3 class="tsub">What shape is it?</h3><div class="seg">${F.SHAPES_UP.map(([id, n]) => `<button type="button" data-sh="${id}" aria-pressed="${m.shape === id}">${esc(n)}</button>`).join("")}</div>
+  const draw = () => { const y = b.scrollTop; b.innerHTML = `<div class="hinv"><b>${esc(m.name)}</b><div class="hbig">${pic({m})}</div><p class="hnote" id="iAsk" role="status"></p></div><h3 class="tsub">What shape is it?</h3><div class="seg">${F.SHAPES_UP.map(([id, n]) => `<button type="button" data-sh="${id}" aria-pressed="${m.shape === id}">${esc(n)}</button>`).join("")}</div>
       <h3 class="tsub">What colours?</h3>${dots("c")}${dots("c2")}<h3 class="tsub">What goes on top?</h3><div class="seg">${F.TOPS_UP.map(([id, n]) => `<button type="button" data-tp="${id}" aria-pressed="${m.tops.includes(id)}">${esc(n)}</button>`).join("")}</div><div class="hrow"><button type="button" class="btn" id="iBack">Back</button><button type="button" class="btn primary" id="iOk">Put it in the fridge</button></div>`; b.scrollTop = y;
     const on = (s, fn) => b.querySelectorAll(s).forEach((x) => x.onclick = () => { fn(x.dataset); kit().tone(660, .07); draw(); }); on("[data-sh]", (d) => m.shape = d.sh); on("[data-c]", (d) => m.c = d.c); on("[data-c2]", (d) => m.c2 = d.c2); on("[data-tp]", (d) => { m.tops = m.tops.includes(d.tp) ? m.tops.filter((x) => x !== d.tp) : [...m.tops, d.tp]; });
-    $("iBack").onclick = () => panel(b); $("iOk").onclick = () => { const l = fridge(), i = l.findIndex((x) => x.m && x.m.name === m.name); if (i >= 0) l.splice(i, 1); if (stock({m})) { note = `${m.name}: in the fridge!`; kit().fanfareSoft(); } else note = "The fridge is full! Take something out first."; typed = ""; found = []; panel(b); }; };
+    $("iBack").onclick = () => panel(b); $("iOk").onclick = () => { if (!m.shape) { $("iAsk").textContent = "Pick a shape first."; return; } const l = fridge(), i = l.findIndex((x) => x.m && x.m.name === m.name); if (i >= 0) l.splice(i, 1); if (stock({m})) { note = `${m.name}: in the fridge!`; kit().fanfareSoft(); } else note = "The fridge is full! Take something out first."; typed = ""; found = []; panel(b); }; };
   draw();
 }
 const {R, C, E, L} = T;

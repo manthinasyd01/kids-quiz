@@ -13,9 +13,10 @@ Chicken burger|burger|crispy|zinger
 Pizza|pizza||pepperoni pizza,cheese pizza,dominos,pizza hut,margherita,marguerita
 Crispy chicken|drum||fried chicken,kfc,chicken drumstick,drumstick,chicken wings,wings,kentucky
 Chicken nuggets|nuggets|#dc9434|nuggets,chicken nugget,mcnuggets,popcorn chicken,chicken
-Fish and chips|fishchips||fish n chips,fish chips,fish
+Fish and chips|fishchips||fish n chips,fish chips
+Fish|fishy|#8fc0dc,#f6fbff|grilled fish,whole fish,barramundi,snapper,sardines
 Fish fingers|sticks|#dc9434|fish sticks,fish finger
-Hot dog|hotdog||hotdog,sausage in bread,frankfurter,sausage sandwich,bunnings sausage
+Hot dog|hotdog||hotdog,corn dog,dagwood dog,sausage in bread,frankfurter,sausage sandwich,bunnings sausage
 Sausages|sausages|#a8552f|sausage,snags,snag,bangers
 Sausages and mash|mash|#a8552f|bangers and mash,sausage and mash
 Mashed potato|mash||mash potato,mash,mashed potatoes
@@ -26,6 +27,11 @@ Lasagne|slab|#d5301f,#f3d27a,#fff0c4|lasagna
 Ravioli|dumpling|#f3d27a,#d5301f|tortellini
 Gnocchi|balls|#f6e6bd,#d5301f|
 Meatballs|balls|#7a4527,#d5301f|meat balls,swedish meatballs
+Meatloaf|loaf|#7a4527,#a8603a|meat loaf
+Prawns|prawns|#ff9478|prawn,shrimp,shrimps,king prawns
+Calamari|donuts|#e8b870|squid,squid rings,calamari rings,octopus rings
+Salmon|fillet|#ff8a60,#ffd0b8|grilled salmon,salmon fillet,smoked salmon
+Tuna|fillet|#d0606a,#f0b0b0|tuna steak
 Roast dinner|roast||roast chicken,roast lamb,sunday roast,roast,turkey,roast turkey,christmas dinner,lamb
 Steak|steak|#7a4030|beef,steak and chips,meat,lamb chop,lamb chops
 Schnitzel|steak|#dc9434|chicken schnitzel,schnitty,parmi,parma,parmigiana,cutlet,katsu
@@ -36,13 +42,22 @@ Omelette|flat|#ffd75a|omelet,frittata
 Stew|soup|#8a4b2a,#ff8a1f,#e8c07a|beef stew,casserole,goulash
 Baked potato|potato||jacket potato,potato,potatoes
 Barbecue|skewer|#a8552f,#2bb673,#e8392f|bbq,barbeque,kebab,kebabs,shish kebab,skewers
-Salad|salad||green salad,caesar salad,greek salad,garden salad,lettuce
-Ham|steak|#ff9aa8|bacon,gammon`,
+Salad|salad||green salad,caesar salad,greek salad,garden salad
+Coleslaw|salad|#e6f0c4|slaw,cole slaw
+Ham|steak|#ff9aa8|gammon
+Bacon|bacon|#c84a3a,#ffd9c0|bacon strips,rashers
+Crab|crab|#ef5a35|crabs,crab legs
+Lobster|lobster|#e23a22|lobsters,crayfish,yabby`,
   world: `Butter chicken|soup|#f08a3c,#e8b98a,#fff3d6|butter chicken and rice,tikka masala,chicken tikka masala,chicken tikka,murgh makhani
 Curry|soup|#d99a2b,#ff8a1f,#3f8f3a|curry and rice,chicken curry,korma,vindaloo,massaman
 Biryani|rice|#f0c050,#c96a2b,#3f8f3a|biriyani,briyani,hyderabadi biryani,pulao,pilaf,pilau
+Lemon rice|rice|#ffd23a,#7a4527,#3f8f3a|pulihora,tamarind rice,chitranna
+Poha|rice|#f6d95a,#3f8f3a|aval
 Dosa|dosa|#e0a24a|masala dosa,dosai,dhosa
+Uttapam|flat|#efd3a0|uthappam,utappam
 Idli|balls|#ffffff,#e08a2b|idly,idlis
+Chutney|dip|#7fae4a|coconut chutney,mint chutney,mango chutney
+Raita|dip|#f4f8ee|cucumber raita
 Vada|donuts|#b9742f|medu vada,vadai
 Pongal|rice|#f3d27a,#8a4b2a|khichdi
 Upma|rice|#f6e3b4,#3f8f3a,#ff8a1f|
@@ -67,13 +82,15 @@ Dim sum|dumpling|#fff3e2,#d9602b|dimsum,dim sims,dim sim,yum cha,xiao long bao
 Momo|dumpling|#fff3e2,#d5301f|momos
 Bao bun|balls|#ffffff,#fff3e2|bao,steamed bun,pork bun,pork buns
 Fried rice|rice|#f3dc9a,#3f8f3a,#ff8a1f|egg fried rice,special fried rice,nasi goreng,chinese food,chinese
+Quinoa|rice|#e8d8b0,#c9a86a|
 Rice|rice|#ffffff|plain rice,white rice,steamed rice,annam,rice bowl
 Spring rolls|rolls|#dc9434|spring roll,lumpia,egg roll,egg rolls,rice paper rolls,rice paper roll
 Sweet and sour chicken|cubes|#ff7a3c,#ffd23f|sweet and sour,sweet and sour pork,orange chicken
 Peking duck|rolls|#e2bd84|duck,duck pancakes
 Chow mein|noodle|#e0b04f,#8a4b2a,#3f8f3a|stir fry,stirfry,hokkien noodles,lo mein
 Pad thai|noodle|#e8b070,#d9602b,#3f8f3a|pad see ew,thai noodles
-Green curry|soup|#a9c46a,#ffffff,#3f8f3a|thai green curry,thai curry,laksa,tom yum
+Green curry|soup|#a9c46a,#ffffff,#3f8f3a|thai green curry,thai curry
+Laksa|noodle|#f3d27a,#f08a2f|tom yum
 Satay|skewer|#c98a2b,#c98a2b,#8a4b2a|satay sticks,chicken satay,yakitori
 Pho|noodle|#fff3e2,#c98a4a,#3f8f3a|vietnamese soup
 Banh mi|sub|#e2a85a|bahn mi
@@ -86,7 +103,8 @@ Burrito|roll|#f0d29a,#8a4b2a|burritos,wrap,chicken wrap,kathi roll,shawarma,done
 Nachos|nachos||nacho,guacamole,corn chips and salsa
 Quesadilla|samosa|#f0d29a|quesadillas,cheese quesadilla
 Enchiladas|rolls|#d9502b|enchilada
-Paella|rice|#f0b52e,#e8502f,#3f8f3a|jollof rice,jollof,risotto
+Paella|rice|#f0b52e,#e8502f,#3f8f3a|jollof rice,jollof
+Risotto|rice|#f8ecc4,#6dbb3c|mushroom risotto
 Falafel|balls|#8a6a2b,#a9c46a|falafels
 Hummus|dip|#ecd3a0|hommus,houmous,humus
 Tabouli|salad|#3f9a3a|tabbouleh,tabouleh
@@ -111,37 +129,57 @@ Party mix|bowlballs|rainbow|lollies,lolly,candy,sweets,skittles,smarties,jelly b
 Cheese|cheese||cheddar,cheese stick,babybel,cheese cubes
 Cheese and crackers|crackers||crackers,cracker,biscuits and cheese,ritz,shapes,jatz
 Corn chips|nachos|plain|doritos,cc's,tortilla chips
-Sandwich|sandwich||sandwiches,cheese sandwich,ham sandwich,ham and cheese,peanut butter sandwich,pb and j,jam sandwich,subway,club sandwich,egg sandwich
+Sandwich|sandwich||sandwiches,cheese sandwich,ham sandwich,ham and cheese,peanut butter sandwich,pb and j,jam sandwich,subway,club sandwich,egg sandwich,tuna sandwich,chicken sandwich,cheese and ham sandwich
 Toastie|toastie||cheese toastie,grilled cheese,toasted sandwich,jaffle
 Sub roll|sub|#e2a85a|sub,submarine sandwich,baguette sandwich
 Boiled egg|egg||egg,eggs,hard boiled egg,soft boiled egg,boiled eggs
 Tomato soup|soup|#e23a2e,#ffffff|soup
 Pumpkin soup|soup|#f08a1f,#ffffff|
-Chicken soup|soup|#f0cf6a,#ff8a1f,#fff3d6|noodle and chicken soup,vegetable soup,minestrone
+Chicken soup|soup|#f0cf6a,#ff8a1f,#fff3d6|chicken noodle soup,noodle and chicken soup,vegetable soup,minestrone
+Miso soup|soup|#e0bd7a,#ffffff,#3f8f3a|miso
+Alphabet soup|soup|#f08a4a,#ffe9a8,#ffe9a8|letter soup
 Corn soup|soup|#ffd75a,#3f8f3a|
 Seaweed|cubes|#2f5a3a|seaweed snack,nori
+Tofu|cubes|#fffaf0|bean curd
 Nuts|bowlballs|#b9742f|peanuts,cashews,almonds,trail mix
 Yoghurt|dessertbowl|#fff6ec,#ff5c8a|yogurt,yoghurt pouch,yogurt pouch,greek yoghurt,squeezie
 Muesli bar|bar|#b9742f|granola bar,snack bar,cereal bar
 Pickles|sticks|#5f8f2c|pickle,gherkin,gherkins
 Dips and sticks|dip|#ffb0a0|dip,vegie sticks,veggie sticks
+Tomato sauce|bottle|#d5301f|ketchup,tomato ketchup,sauce,barbecue sauce,bbq sauce
+Salt|jar|#ffffff,shake|salt and pepper
+Sugar|jar|#fff6fb|sugar cubes,shuga,suger
+Ice cubes|ice||ice,ice cube
+Lunch box|lunchbox||lunchbox,packed lunch
+Mayonnaise|bottle|#fff3c8|mayo,aioli
+Gravy|pot|#7a4527|
+Butter|butter|#ffe27a|margarine
+Caramel sauce|pot|#d9973f|caramel,toffee sauce
+Whipped cream|pot|#fffdf6,swirl|cream
+Icing|pot|#ff9ac8,swirl|frosting,icing sugar
 Party pies|pie|#d9973f|
 Rice crackers|crackers||rice cakes snack`,
   bread: `Toast|toast|#ffe08a|bread and butter,buttered toast,toast and butter,bread
-Toast with jam|toast|#d8263c|jam on toast,jam toast,jam
-Chocolate spread toast|toast|#5a301a|nutella,nutella toast,chocolate toast,hazelnut spread
+Toast with jam|toast|#d8263c|jam on toast,jam toast
+Bread|loaf|#c98436,#f8e6c0|loaf of bread,slice of bread,bread roll,sourdough,bread and butter
+Jam|jar|#d8263c|strawberry jam,jam jar,marmalade
+Honey|jar|#f0a81f|jar of honey,maple syrup,golden syrup
+Peanut butter|jar|#c98a3c|
+Chocolate spread|jar|#5a301a|nutella,hazelnut spread
+Chocolate spread toast|toast|#5a301a|nutella toast,nutella on toast,chocolate toast
 Toast with brown spread|toast|#3a2418|vegemite,vegemite toast,marmite,promite
-Peanut butter toast|toast|#c98a3c|peanut butter,peanut butter on toast
-Honey toast|toast|#f0a81f|honey
+Peanut butter toast|toast|#c98a3c|peanut butter on toast
+Honey toast|toast|#f0a81f|honey on toast
 Fairy bread|toast|sprinkles|sprinkle bread
 Avocado toast|toast|#a9cf5a|avo toast,avocado on toast,smashed avo
 Beans on toast|toast|beans|baked beans,beans
-Eggs on toast|toast|egg|fried egg,poached eggs,eggs benedict,fried eggs
+Eggs on toast|toast|egg|poached eggs,eggs benedict,egg on toast,fried eggs on toast
+Fried egg|friedegg||fried eggs,sunny side up
 Scrambled eggs|rice|#ffd75a|scrambled egg,scramble eggs
 Bacon and eggs|bigbreak||big breakfast,full english,english breakfast,breakfast,brekkie
 Pancakes|pancakes|#e0a24a|pancake,hotcakes,flapjacks,pikelets,pikelet
 Waffles|waffle|#dca24a|waffle,belgian waffle
-Crepes|rolls|#f0d08a|crepe,crêpe,crepes and lemon
+Crepes|rolls|#f0d08a|kreps,crepe,crêpe,crepes and lemon
 French toast|toast|#e0a24a|eggy bread
 Cereal|cereal|#e0a24a|cornflakes,corn flakes,weetbix,weet bix,cheerios,coco pops,nutrigrain,froot loops,fruit loops,rice bubbles,rice krispies,muesli,granola,milo cereal
 Porridge|dessertbowl|#ecd9b4,#b9742f|oats,oatmeal
@@ -154,18 +192,25 @@ Scones|balls|#e8c07a,#d8263c|scone,scones and jam
 Crumpet|flat|#e8b870|crumpets,english muffin
 Cheese and bacon roll|balls|#ffc23a|cheese roll,cheesymite scroll,pizza scroll,scroll
 Cinnamon roll|scroll|#dca24a,#8a4b2a|cinnamon scroll,cinnamon bun,cinnamon rolls`,
-  fruit: `Apple|fruit|#e0322b|apples,red apple
+  fruit: `Apple|fruit|#e0322b|apel,appel,apples,red apple
 Green apple|fruit|#8cc63f|granny smith
 Banana|banana||bananas,nana
 Orange|fruit|#ff8a1f|oranges,tangerine
 Mandarin|fruit|#ff9a2f|mandarins,mandarine,clementine
 Pear|pear|#b9cf4a|pears
-Peach|fruit|#ffb07a|peaches,nectarine,apricot
+Peach|fruit|#ffb07a|peaches
+Nectarine|fruit|#ef6a45|nectarines
+Apricot|fruit|#ffa64d|apricots
 Plum|fruit|#7a3a7a|plums
+Fig|pear|#6a3a6a|figs
 Mango|mango|#ffa52b|mangoes,mangos,aam
 Strawberries|berries|#ef3e4a|strawberry
 Blueberries|bowlballs|#4a4fae|blueberry
-Raspberries|bowlballs|#d8264f|raspberry,blackberries
+Raspberries|bowlballs|#d8264f|raspberry
+Blackberries|bowlballs|#3a2350|blackberry
+Cranberries|bowlballs|#c8203f|cranberry
+Raisins|bowlballs|#5a3420|raisin,sultanas,sultana,currants,dates,prunes
+Olives|bowlballs|#7f8f35|olive
 Cherries|bowlballs|#b3142b|cherry
 Grapes|bowlballs|#7a4aa8|grape,purple grapes
 Green grapes|bowlballs|#a9cf5a|
@@ -179,23 +224,37 @@ Lychees|bowlballs|#ffe3e3|lychee,litchi
 Pomegranate|fruit|#c8263c|
 Papaya|melon|#ff8a3c,#d9b03a|pawpaw
 Passionfruit|melon|#f0b52e,#5a2a4a|passion fruit
-Lemon|fruit|#ffe03a|lemons,lime
+Lemon|fruit|#ffe03a|lemons
+Lime|fruit|#7fc43a|limes
 Fruit salad|bowlballs|rainbow|fruit,fruits,mixed fruit
 Carrots|carrots||carrot,carrot sticks
-Broccoli|broccoli||brocoli,cauliflower
+Broccoli|broccoli||brocoli
+Cauliflower|broccoli|#fff6df,#f4e6c4|cauliflowers
 Peas|bowlballs|#6dbb3c|pea,green peas
 Corn on the cob|cob||corn,sweetcorn,corn cob,maize
-Cucumber|slices|#6dbb3c,#d9f0b0|cucumbers,zucchini
+Cucumber|slices|#6dbb3c,#d9f0b0|cucumbers
+Zucchini|slices|#3f7a34,#eef4c8|courgette,zucchinis
 Tomato|fruit|#e23a2e|tomatoes,cherry tomatoes
 Capsicum|fruit|#ff7a1f|pepper,bell pepper
+Eggplant|eggplant|#4e2a73|aubergine,brinjal,egg plant
+Beetroot|bulbs|#96204e,#b8487a,leaf|beet,beets
+Radish|bulbs|#ef4a78,#ff9ab8,leaf|radishes
+Onion|bulbs|#dca25a,#c98a3f|onions,brown onion
+Garlic|bulbs|#fffaf0,#e6d6ea|garlic clove
+Asparagus|spears|#6fa83c,#4a7a34|
+Roast vegetables|cubes|#ff8a1f,#5cbf4a,#8a4fc8,#ffd23f|vegetables,vegetable,veggies,vegies,vegetable plate
 Avocado|mango|#a9cf5a|avo,avocados
 Mushrooms|bowlballs|#e8d9c4|mushroom
 Pumpkin|pumpkin||squash
 Sweet potato|chips|orange|sweet potato fries,sweet potatoes,kumara
-Edamame|bowlballs|#8cc63f|green beans,snow peas
-Spinach|salad|#2f8a3a|kale,cabbage
+Edamame|bowlballs|#8cc63f|soy beans
+Green beans|sticks|#4f9f3a|green bean,snow peas,sugar snap peas
+Spinach|salad|#2f8a3a|kale
+Lettuce|leafy|#8fce4a,#c9ec8a|lettuces
+Cabbage|leafy|#a9d47a,#e2f2c0|cabbages,brussels sprouts,bok choy
 Celery|sticks|#a9d86a|`,
-  sweet: `Chocolate cake|slice|#6b3a1f,#8a4b2a|cake,choc cake,mud cake,birthday cake,brownie cake
+  sweet: `Chocolate cake|slice|#6b3a1f,#8a4b2a|cake,choc cake,mud cake,brownie cake
+Birthday cake|partycake|#ffb3d1,#fff6ec|party cake,cake with candles
 Vanilla cake|slice|#ffe7ad,#ffffff|sponge cake,sponge,victoria sponge
 Rainbow cake|slice|rainbow,#ffffff|unicorn cake
 Strawberry cake|slice|#ffb3c7,#ff7fa0|
@@ -212,7 +271,10 @@ Gingerbread|ginger|#b9742f|gingerbread man,ginger bread,gingerbread person
 Macarons|macaron|rainbow|macaron,macaroon,macaroons
 Brownie|cubes|#5a301a|brownies,chocolate brownie,blondie
 Lamington|cubes|#5a301a,#ffffff|lamingtons
-Chocolate|bar|#6b3a1f|choccy,chocolate bar,cadbury,kitkat,kit kat,mars bar,snickers,choc,freddo,chocolates,twix
+Chocolate|bar|#6b3a1f|choccy,choklit,choclate,choklat,chocolate bar,cadbury,kitkat,kit kat,mars bar,snickers,choc,freddo,chocolates,twix
+Toffee|cubes|#b86a28|toffees,caramels,butterscotch
+Bubblegum|bowlballs|#ff8fc0|bubble gum,chewing gum,gum,gumballs
+Sprinkles|bowlballs|rainbow|hundreds and thousands
 Easter egg|eggs|rainbow|easter eggs,chocolate egg,kinder surprise,kinder egg,creme egg
 Ice cream|icecream|#ffb3c7,#fff3d6,#8a4b2a|icecream,ice creams,gelato,sundae,mcflurry,sorbet,magnum,paddle pop,frozen yoghurt,soft serve,kulfi
 Icy pole|pop|#ff5c8a|iceblock,ice block,popsicle,zooper dooper,ice lolly,icypole
@@ -225,12 +287,14 @@ Apple pie|pie|#e0a24a|fruit pie,cherry pie,apple crumble,pumpkin pie,custard tar
 Churros|sticks|#c98a3f|churro
 Marshmallows|cubes|#ffffff,#ffc2d6|marshmallow,smores,s'mores
 Fairy floss|floss|#ff9ac8|cotton candy,candy floss,fairyfloss
-Lollipop|lollipop||lolly pop,chupa chup,chupa chups,candy cane
+Lollipop|lollipop||lolly pop,chupa chup,chupa chups
+Candy cane|canes||candy canes,peppermint stick
 Toffee apple|fruit|#b3142b|candy apple
 Gulab jamun|balls|#8a3a1a,#c96a1f|gulab jaman,gulabjamun
 Ladoo|balls|#ffa52b|laddu,laddoo,ladoos
 Jalebi|pretzel|#ff9a1f|jilebi
-Barfi|cubes|#fff3d6,#8cc63f|burfi,kaju katli,fudge
+Barfi|cubes|#fff3d6,#8cc63f|burfi,kaju katli
+Fudge|cubes|#8a5a34|chocolate fudge,russian fudge
 Mochi|balls|#ffc2d6,#c9f0c0|daifuku
 Baklava|samosa|#c98a2f|
 Turkish delight|cubes|#ff8fb0|
@@ -248,6 +312,7 @@ Orange juice|drink|#ff9a2f|juice,oj,mango juice
 Apple juice|drink|#f0c86a|
 Watermelon juice|drink|#f0505a|
 Lemonade|drink|#fff3a8,fizz|sprite,soft drink,soda,fizzy drink,pop,solo,7up
+Cordial|drink|#ff5c8a|raspberry cordial,fruit punch,squash
 Cola|drink|#5a2a1a,fizz|coke,coca cola,pepsi,cocacola
 Orange fizz|drink|#ff8a1f,fizz|fanta,sunkist
 Creaming soda|drink|#ff5c8a,fizz|cream soda,raspberry lemonade,pink lemonade
@@ -271,10 +336,10 @@ export const foodById = (id) => FOODS.find((f) => f.id === id) || null;
 /* words that change how a food looks */
 const TINTS = {red: "#e8392f", pink: "#ff8fc0", blue: "#38a6f0", green: "#5cbf4a", purple: "#8a63ff", yellow: "#ffd23f", orange: "#ff8a1f", black: "#3a3340", white: "#fffaf0", gold: "#ffc531", golden: "#ffc531", brown: "#8a4b2a", rainbow: "rainbow", unicorn: "rainbow", chocolate: "#6b3a1f", choc: "#6b3a1f", strawberry: "#ff7f9f", vanilla: "#fff0c4", mint: "#a9e6c8", caramel: "#d9973f", blueberry: "#6a6fd0", banana: "#ffe08a", mango: "#ffb02b", lemon: "#ffec6a", raspberry: "#d8264f", bubblegum: "#8fd0ff", matcha: "#9cbf5a"};
 const SIZES = {giant: 1.45, big: 1.25, huge: 1.45, ginormous: 1.6, massive: 1.5, enormous: 1.5, large: 1.25, tiny: .55, small: .75, little: .75, mini: .6, baby: .65};
-const FILL = new Set("i want would like to eat can could we may have get me my some a an the please pls plz give of with and for lunch dinner tea snack yummy hot cold fresh nice warm really very lots cooked".split(" "));
+const FILL = new Set("i want would like to eat can could we may have get me my some a an the please pls plz give of with and for lunch dinner tea snack yummy hot cold fresh nice warm really very lots cooked yum yummy delicious tasty fresh piece pieces slice bowl plate cup glass syrup plain homemade best super new another more".split(" "));
 /* kinds of words that never come to the table. Grown-up drinks and things that would hurt you are plain; rude words are kept as numbers so nobody has to read them. */
-const GROWNUP = new Set("wine beer vodka whisky whiskey rum gin champagne prosecco cocktail cocktails margarita cider tequila brandy bourbon scotch sake soju lager ale stout sangria mojito liqueur alcohol booze shots cigarette cigarettes smoke smokes vape vapes vaping cigar tobacco drugs weed redbull monster energy".split(" "));
-const GROWNUP2 = ["red bull", "energy drink", "v drink", "wine glass", "martini"];
+const GROWNUP = new Set("wine beer vodka whisky whiskey rum gin champagne prosecco cocktail cocktails margarita cider tequila brandy bourbon scotch sake soju lager ale stout sangria mojito liqueur alcohol booze shots cigarette cigarettes smoke smokes vape vapes vaping cigar tobacco drugs weed redbull".split(" "));
+const GROWNUP2 = ["red bull", "energy drink", "monster energy", "v drink", "wine glass", "martini"];
 const NOTFOOD = new Set("poison soap bleach glue battery batteries medicine medicines tablet tablets pill pills panadol nurofen shampoo detergent paint petrol rubbish dirt mud sand rock rocks stone stones poo poop wee pee snot booger boogers toilet dog dogs puppy cat cats kitten horse unicorns person people brother sister mum dad mummy daddy baby teacher friend human kid kids car toy toys lego plastic paper pencil crayon crayons slime playdough money coin coins knife gun phone ipad computer house shoe shoes sock socks spider spiders worm worms bug bugs fly flies mouse rat".split(" "));
 const RUDE = new Set([193502739, 2090623203, 2090623206, 193502399, 2090248690, 258730149, 193487689, 2090269966, 193492043, 3348846476, 2090723197, 464898602, 254275567, 2090162527, 2090185024, 2090155621, 271309161, 193486540, 1127076532, 2090087536, 1538513496, 1714523622, 2090859478, 613308109, 2090727949, 279139018, 270728388, 573919259, 2090120071, 254485722, 2090760585, 275622723, 193505685, 2090720430, 2090623300, 2090679853, 270321025, 268492587, 193491379, 4242718141, 422579975, 2090775205, 1362439070, 2090616804, 193488778, 2090401420, 2090083260, 843644332, 2090158827, 2090176645, 2090324714, 4099517550, 279171510, 622724811, 193487689, 2090126788, 2090248690, 461897986, 256638737, 261604917, 2090557489, 268209384, 2090436881, 245808724, 2964888587, 2661242196, 521461420, 2090607818, 255413938, 2090299765, 515598977, 2090202706, 2090731892]);
 const hash = (s) => { let h = 5381; for (const c of s) h = (h * 33 + c.charCodeAt(0)) >>> 0; return h; };
@@ -288,10 +353,11 @@ export function findFood(text, made = []) {
   if (words.some((w) => GROWNUP.has(w)) || GROWNUP2.some((g) => (" " + raw + " ").includes(" " + g + " "))) return {no: "grownup"};
   if (/\b(coffee|latte|cappuccino|capuccino|flat white|espresso|mocha|cofee|coffe|cappucino|long black|macchiato|starbucks)\b/.test(raw)) return {coffee: 1};
   const look = {}, core = words.filter((w) => !FILL.has(w)), rest = core.filter((w, i) => { if (SIZES[w]) { look.size = SIZES[w]; return false; } if (TINTS[w] && core.length > 1) { look.tint = TINTS[w]; look.word = w; return false; } return true; });
-  let best = null; const tries = []; const span = (a, bonus) => { for (let i = 0; i < a.length; i++) for (let j = a.length; j > i; j--) tries.push([a.slice(i, j).join(" "), (a.length - (j - i)) * .9 - bonus, a.length === j - i]); }; if (core.length) span(core, .01); if (rest.length && rest.length !== core.length) span(rest, 0);
-  for (const [t, miss, whole] of tries) { const s = sound(t), L = t.length; if (L < 2) continue; for (const q of KEYS) { let d; if (q.k === t) d = 0; else if (L < 3) continue; else if (q.s === s && s.length > 2) d = .3; else { const max = L <= 3 ? .7 : L <= 5 ? 1.4 : L <= 8 ? 2 : 3; d = Math.min(apart(t, q.k, max), apart(s, q.s, Math.max(.6, max - .4)) + .35); if (d > max) continue; if (!whole) d *= 1.6; } const v = d + miss + (q.own ? 0 : .02); if (!best || v < best.v) best = {v, d, q, used: t, L}; } }
+  let best = null; const tries = []; const span = (a, bonus) => { for (let i = 0; i < a.length; i++) for (let j = a.length; j > i; j--) tries.push([a.slice(i, j).join(" "), (a.length - (j - i)) * 1.3 - bonus, a.length === j - i]); }; if (core.length) span(core, .01); if (rest.length && rest.length !== core.length) span(rest, 0);
+  for (const [t, miss, whole] of tries) { const s = sound(t), L = t.length; if (L < 2) continue; for (const q of KEYS) { let d; if (q.k === t) d = 0; else if (L < 3) continue; else if (q.s === s && s.length > 2) d = .3; else { const max = L <= 3 ? .7 : L <= 5 ? 1.4 : L <= 8 ? 2 : 3; d = Math.min(apart(t, q.k, max), apart(s, q.s, Math.max(.6, max - .4)) + .35); if (d > max) continue; if (!whole) d *= 1.6; } const v = d + miss + (q.own ? 0 : .02); if (!best || v < best.v) best = {v, d, q, used: t, L, whole}; } }
   if (core.some((w) => NOTFOOD.has(w)) && !(best && best.d === 0 && best.used.split(" ").length > 1)) return {no: "notfood"};
-  if (best && best.v <= Math.max(.9, Math.min(2.6, best.L * .34))) { const f = best.q.f; if (look.word && best.used.split(" ").includes(look.word)) { delete look.tint; delete look.word; } return {ok: 1, food: f, look, sure: best.d < .4}; }
+  const close = best && (best.d < .4 || best.d <= best.L * .22), maybe = best && best.d <= best.L * .36 && sound(best.used)[0] === best.q.s[0];
+  if (best && (close || maybe) && best.v <= Math.max(1.35, Math.min(2.6, best.L * .34))) { const f = best.q.f; if (look.word && best.used.split(" ").includes(look.word)) { delete look.tint; delete look.word; } return {ok: 1, food: f, look, sure: best.whole && (best.d < .4 || (best.L > 6 && best.d <= best.L * .17)), ...(close ? {} : {weak: 1})}; }
   const name = core.join(" ").slice(0, 18).trim() || raw.slice(0, 18); return {unknown: 1, name: name.charAt(0).toUpperCase() + name.slice(1), look};
 }
 /* what to offer while the child is still typing */
@@ -372,7 +438,7 @@ const K = {
   pineapple(g, P) { P(turned([[0, 0], [.34, .02], [.46, .35], [.44, .75], [.3, 1.05], [0, 1.1]], 30), "#e8a62b", 0, .05, 0); for (let j = 0; j < 6; j++) for (let i = 0; i < 9; i++) { const a = (i + (j % 2) * .5) / 9 * TAU, y = .18 + j * .16, r = [.41, .46, .47, .46, .42, .35][j]; P(ball(.045, 6), "#a8701a", Math.cos(a) * r, y, Math.sin(a) * r); } for (let i = 0; i < 12; i++) { const a = i * 2.4, o = P(new T.ConeGeometry(.07, .55, 6), i % 2 ? "#3f9a3a" : "#5cb84a", Math.cos(a) * .1, 1.38, Math.sin(a) * .1); o.rotation.set(Math.sin(a) * .45, 0, -Math.cos(a) * .45); } },
   coconut(g, P) { P(turned([[0, 0], [.4, .08], [.6, .4], [.62, .55], [.54, .55], [.5, .4], [.3, .18], [0, .14]], 34), mat("#7a4f2a", {r: .95, two: 1}), 0, .05, 0); P(turned([[.56, .6], [.5, .6], [.46, .42], [.28, .22], [0, .18]], 34), mat("#ffffff", {r: .5, two: 1}), 0, .05, 0); P(rod(.46, .36, .04, 30), mat("#eef8ff", {r: .1}), 0, .46, 0); P(rod(.035, .035, .9, 10), "#ff6b57", .15, .8, 0).rotation.z = -.25; },
   carrots(g, P) { for (let i = 0; i < 4; i++) { const o = P(new T.ConeGeometry(.15, 1.05, 16), mat("#ff8a1f", {r: .5}), (i - 1.5) * .34, .2, .05); o.rotation.x = Math.PI / 2; for (let j = 0; j < 3; j++) P(pill(.03, .28, 6), "#4a9a3a", (i - 1.5) * .34 + (j - 1) * .06, .22, -.6).rotation.set(Math.PI / 2, 0, (j - 1) * .3); } },
-  broccoli(g, P, c, look, s = 1, x = 0, z = 0) { for (const [a, b, k] of [[-.3, 0, 1], [.35, .1, .85], [0, -.3, .7]]) { P(rod(.12 * s * k, .15 * s * k, .5 * s * k, 12), "#a9d86a", x + a * s, .06 + .25 * s * k, z + b * s); for (let i = 0; i < 9; i++) { const q = i * 2.4, r = Math.sqrt(i / 9) * .28 * s * k; P(lumpy(ball(.17 * s * k, 9), .03, 24, i), i % 2 ? "#3f9a3a" : "#4fae48", x + a * s + Math.cos(q) * r, .06 + (.58 + (1 - Math.sqrt(i / 9)) * .16) * s * k, z + b * s + Math.sin(q) * r); } } },
+  broccoli(g, P, c, look, s = 1, x = 0, z = 0) { for (const [a, b, k] of [[-.3, 0, 1], [.35, .1, .85], [0, -.3, .7]]) { P(rod(.12 * s * k, .15 * s * k, .5 * s * k, 12), "#a9d86a", x + a * s, .06 + .25 * s * k, z + b * s); for (let i = 0; i < 9; i++) { const q = i * 2.4, r = Math.sqrt(i / 9) * .28 * s * k; P(lumpy(ball(.17 * s * k, 9), .03, 24, i), i % 2 ? cols(c, ["#3f9a3a"])[0] : C(cols(c, ["#4fae48"]), 1), x + a * s + Math.cos(q) * r, .06 + (.58 + (1 - Math.sqrt(i / 9)) * .16) * s * k, z + b * s + Math.sin(q) * r); } } },
   cob(g, P) { for (const s of [-1, 1]) { const y = .28, z = s * .3; P(pill(.2, .95, 16), "#ffc61a", 0, y, z).rotation.z = Math.PI / 2; for (let j = 0; j < 13; j++) for (let i = 0; i < 10; i++) { const a = (i + (j % 2) * .5) / 10 * TAU; P(ball(1, 6), (i * j) % 3 ? "#ffd12b" : "#ffbe0b", -.6 + j * .1, y + Math.cos(a) * .21, z + Math.sin(a) * .21, [.055, .05, .055]); } } },
   slices(g, P, c) { const k = cols(c, ["#6dbb3c", "#d9f0b0"]); for (let i = 0; i < 9; i++) { const a = i / 8 * TAU, r = i < 8 ? .62 : 0; P(rod(.28, .28, .1, 24), k[0], Math.cos(a) * r, .13 + (i % 2) * .05, Math.sin(a) * r); P(rod(.24, .24, .11, 24), k[1], Math.cos(a) * r, .13 + (i % 2) * .05, Math.sin(a) * r); } },
   potato(g, P) { P(lumpy(ball(1, 28), .05, 4, 2), "#b98448", 0, .34, 0, [.72, .34, .5]); P(ball(1, 20), "#f8e8b8", 0, .5, 0, [.5, .24, .2]); P(soft(.26, .12, .2, .03), "#ffe04a", 0, .76, 0); garnish(P, .74, .6); },
@@ -389,6 +455,31 @@ const K = {
   floss(g, P, c) { P(new T.ConeGeometry(.16, .9, 16), "#ffffff", 0, .45, 0).rotation.x = Math.PI; const k = C(cols(c, ["#ff9ac8"]), 0); for (let i = 0; i < 16; i++) { const a = i * 2.4, r = .34 * Math.sin((i + 1) / 17 * Math.PI); P(lumpy(ball(.32, 12), .06, 8, i), mat(i % 3 ? k : tint(k, "#ffffff", .35), {r: 1}), Math.cos(a) * r, .85 + i * .045, Math.sin(a) * r); } },
   lollipop(g, P) { for (const s of [-1, 1]) { const x = s * .42, y = .95 + (s > 0 ? .1 : 0); P(rod(.03, .03, 1.0, 8), "#ffffff", x, y - .45, 0); const o = P(rod(.36, .36, .14, 34), mat(s > 0 ? "#ff5c8a" : "#7b5cff", {r: .15}), x, y + .25, 0); o.rotation.x = Math.PI / 2; const pts = []; for (let i = 0; i <= 40; i++) { const a = i * .36, r = .02 + i * .0078; pts.push(new T.Vector3(x + Math.cos(a) * r, y + .25 + Math.sin(a) * r, .08)); } P(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 110, .024, 6), "#ffffff"); } },
   pav(g, P) { P(lumpy(turned([[0, 0], [.82, 0], [.92, .16], [.86, .34], [0, .36]], 40), .04, 5, 2), "#fffaf0", 0, .06, 0); P(lumpy(ball(1, 26), .05, 5, 3), mat("#ffffff", {r: .4}), 0, .44, 0, [.72, .14, .72]); for (let i = 0; i < 12; i++) { const a = i * 2.4, r = Math.sqrt(i / 12) * .6; P(ball(i % 3 ? .1 : .13, 12), ["#ef3e4a", "#4a4fae", "#8cc63f"][i % 3], Math.cos(a) * r, .6, Math.sin(a) * r); } },
+  /* sea food, and things that come whole */
+  fishy(g, P, c) { const k = cols(c, ["#8fc0dc", "#f6fbff"]), q = new T.Group(); q.position.set(-.08, .34, .05); q.rotation.set(-.5, .12, 0); g.add(q); put(q, ball(1, 30), mat(k[0], {r: .25}), 0, 0, 0, [.78, .34, .15]); put(q, ball(1, 26), mat(k[1], {r: .25}), -.02, -.1, .03, [.7, .22, .14]); for (const s of [-1, 1]) put(q, ball(1, 14), k[0], .86, s * .17, 0, [.26, .12, .05]).rotation.z = s * .8; put(q, ball(1, 14), tint(k[0], "#2b5a78", .25), .02, .33, 0, [.3, .13, .04]); put(q, ball(1, 12), tint(k[0], "#2b5a78", .25), .02, -.06, .17, [.16, .09, .03]).rotation.z = -.4; put(q, ball(.085, 14), "#ffffff", -.52, .08, .12); put(q, ball(.045, 10), "#2b2230", -.54, .08, .19); for (let i = 0; i < 9; i++) put(q, ball(1, 8), tint(k[0], "#ffffff", .35), -.2 + (i % 3) * .22, .16 - Math.floor(i / 3) * .1, .155 - (i % 3) * .012, [.055, .035, .012]); K.lemonAt(P, .55, .72); garnish(P, .16, 1.2); },
+  lemonAt(P, x, z) { const o = P(rod(.2, .2, .07, 24), "#ffe03a", x, .16, z), i = P(rod(.16, .16, .08, 24), "#fff6b0", x, .165, z); o.rotation.x = i.rotation.x = .2; },
+  fillet(g, P, c) { const k = cols(c, ["#ff8a60", "#ffd0b8"]); P(soft(1.35, .34, .62, .14), mat(k[0], {r: .35}), -.05, .28, -.12); for (let i = 0; i < 6; i++) { const pts = [-.29, 0, .29].map((z, j) => new T.Vector3(-.55 + i * .2 + (j === 1 ? .1 : 0), .455, z - .12)); P(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 12, .018, 5), k[1]); } K.lemonAt(P, .5, .58); for (let i = 0; i < 9; i++) P(ball(.075, 10), "#6dbb3c", -.55 + (i % 5) * .15, .14, .5 + (i % 2) * .16); },
+  prawns(g, P, c) { const k = C(cols(c, ["#ff9478"]), 0); for (let n = 0; n < 5; n++) { const a = n / 5 * TAU, x = Math.cos(a) * .52, z = Math.sin(a) * .5, G = new T.Group(); G.position.set(x, .2, z); G.rotation.y = -a; g.add(G); for (let i = 0; i < 7; i++) { const b = -.4 + i * .55, r = .165 - i * .014; put(G, ball(1, 14), i % 2 ? tint(k, "#ffffff", .5) : k, Math.cos(b) * .22, i === 0 ? .03 : 0, Math.sin(b) * .22, [r, r * .95, r * .9]); } const e = -.4 + 7 * .55; for (const s of [-1, 1]) put(G, ball(1, 10), "#ef5a35", Math.cos(e) * .24 + s * .05, 0, Math.sin(e) * .24, [.05, .03, .12]).rotation.y = s * .5; } K.lemonAt(P, 0, 0); },
+  crab(g, P, c) { const k = C(cols(c, ["#ef5a35"]), 0), m = mat(k, {r: .3}); P(ball(1, 28), m, 0, .34, 0, [.56, .26, .42]); P(ball(1, 20), tint(k, "#ffffff", .4), 0, .24, .08, [.46, .16, .38]); for (const s of [-1, 1]) { P(rod(.03, .03, .2, 8), k, s * .16, .62, .22); P(ball(.09, 14), "#ffffff", s * .16, .74, .24); P(ball(.048, 10), "#2b2230", s * .16, .75, .315); for (let i = 0; i < 3; i++) { const o = P(pill(.05, .34, 8), m, s * .66, .2, -.22 + i * .2); o.rotation.set(0, s * (i - 1) * -.4, s * 1.15); } P(pill(.075, .26, 10), m, s * .6, .34, .4).rotation.set(1.1, 0, s * -.8); P(ball(1, 16), m, s * .72, .4, .66, [.19, .13, .24]); P(ball(1, 12), tint(k, "#ffffff", .35), s * .62, .42, .86, [.06, .07, .15]); } },
+  lobster(g, P, c) { const k = C(cols(c, ["#e23a22"]), 0), m = mat(k, {r: .3}); P(ball(1, 22), m, 0, .3, .2, [.25, .2, .38]); for (let i = 0; i < 5; i++) P(ball(1, 18), i % 2 ? tint(k, "#ffffff", .16) : k, 0, .27, -.16 - i * .14, [.23 - i * .022, .17 - i * .012, .12]); for (const x of [-.18, 0, .18]) P(ball(1, 12), m, x, .2, -.9 + Math.abs(x) * .4, [.1, .04, .17]).rotation.y = -x * 2.4; for (const s of [-1, 1]) { P(ball(.055, 10), "#2b2230", s * .11, .44, .5); P(rod(.013, .013, .7, 5), k, s * .22, .5, .8).rotation.set(1.1, 0, s * -.4); P(pill(.06, .3, 8), m, s * .34, .26, .46).rotation.set(1.2, 0, s * -.9); P(ball(1, 16), m, s * .54, .3, .72, [.17, .12, .28]); P(ball(1, 10), tint(k, "#ffffff", .3), s * .42, .32, .86, [.06, .06, .16]); for (let i = 0; i < 3; i++) P(pill(.03, .28, 6), k, s * .34, .16, .16 - i * .16).rotation.set(0, 0, s * 1.2); } },
+  bacon(g, P, c) { const k = cols(c, ["#c84a3a", "#ffd9c0"]); for (let i = 0; i < 4; i++) for (const e of [-1, 0, 1]) { const pts = []; for (let j = 0; j <= 9; j++) pts.push(new T.Vector3(-.72 + j * .16, .2 + Math.sin(j * 1.5 + i) * .05 + (i % 2) * .03, (i - 1.5) * .34 + e * .085)); P(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 40, e ? .052 : .04, 7), e ? k[0] : k[1]); } },
+  friedegg(g, P) { for (const [x, z, s] of [[-.4, -.12, 1], [.42, .16, .92]]) { const e = (a) => .5 + .06 * Math.sin(a * 3 + x) + .03 * Math.sin(a * 5); P(disc((a) => (e(a) + .035) * s, (a, r) => .15 - r ** 4 * .05, 36, 4), mat("#d9a05a", {r: .5, two: 1}), x, .02, z); P(disc((a) => e(a) * s, (a, r) => .22 - r ** 5 * .08, 36, 6), mat("#ffffff", {r: .35, two: 1}), x, .02, z); P(ball(1, 22), mat("#ffb400", {r: .15}), x, .25, z, [.2, .14, .2]); } },
+  /* bread, cakes and sweets */
+  loaf(g, P, c) { const k = cols(c, ["#c98436", "#f8e6c0"]); P(soft(1.15, .5, .66, .16), k[0], .15, .36, -.08); P(ball(1, 24), k[0], .15, .6, -.08, [.6, .24, .36]); for (let i = 0; i < 3; i++) P(pill(.03, .3, 6), tint(k[0], "#fff0c8", .5), -.08 + i * .24, .82 - Math.abs(i - 1) * .025, -.08).rotation.set(1.35, 0, .5); for (let i = 0; i < 2; i++) { const G = new T.Group(); G.position.set(-.62 - i * .16, .3, .1 + i * .1); G.rotation.set(0, .25, .35 + i * .5); g.add(G); put(G, soft(.12, .56, .62, .06), k[0], 0, .08, 0); put(G, soft(.13, .46, .52, .05), k[1], -.005, .08, 0); } },
+  partycake(g, P, c) { const k = cols(c, ["#ffb3d1", "#fff6ec"]); P(rod(.78, .78, .42, 44), k[1], 0, .32, 0); P(rod(.8, .8, .14, 44), k[0], 0, .52, 0); P(rod(.5, .5, .32, 36), k[1], 0, .72, 0); P(rod(.52, .52, .12, 36), k[0], 0, .88, 0); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; P(ball(.075, 10), i % 2 ? "#ffffff" : k[0], Math.cos(a) * .79, .14, Math.sin(a) * .79); P(pill(.05, .1, 8), k[0], Math.cos(a) * .79, .42 - (i % 2) * .05, Math.sin(a) * .79); P(ball(.03, 6), RAINBOW[i % 7], Math.cos(a) * .66, .6, Math.sin(a) * .66); } for (let i = 0; i < 5; i++) { const a = i / 5 * TAU, x = Math.cos(a) * .3, z = Math.sin(a) * .3; P(rod(.035, .035, .34, 10), RAINBOW[i], x, 1.1, z); P(ball(1, 10), mat("#ffc531", {glow: "#ffb020", gi: .6}), x, 1.35, z, [.045, .085, .045]); } },
+  canes(g, P) { for (const s of [-1, 1]) { const at = (u) => u < .62 ? [0, .12 + u * 1.5] : [Math.sin((u - .62) / .38 * Math.PI - Math.PI / 2) * .22 + .22, 1.05 + Math.cos((u - .62) / .38 * Math.PI - Math.PI / 2) * .24], G = new T.Group(); G.position.set(s * .2, -.02, s * .1 + .1); G.rotation.set(-.25, s * .2, s * -.12); if (s < 0) G.scale.x = -1; g.add(G); const n = 14; for (let i = 0; i < n; i++) { const pts = [0, .5, 1].map((q) => { const [x, y] = at((i + q) / n); return new T.Vector3(x, y, 0); }); put(G, new T.TubeGeometry(new T.CatmullRomCurve3(pts), 5, .092, 12), mat(i % 2 ? "#ffffff" : "#e8263c", {r: .2, two: 1}), 0, 0, 0); } for (const u of [0, 1]) { const [x, y] = at(u); put(G, ball(.092, 12), u ? "#ffffff" : "#e8263c", x, y, 0); } } },
+  /* vegetables */
+  leafy(g, P, c) { const k = cols(c, ["#8fce4a", "#c9ec8a"]); P(lumpy(ball(.5, 26), .03, 6, 2), k[1], 0, .56, 0); for (let i = 0; i < 11; i++) { const a = i * 2.4, up = i < 4, G = new T.Group(); G.position.set(0, .54, 0); G.rotation.set(0, -a, 0); g.add(G); const l = put(G, lumpy(ball(1, 18), .09, 5, i), i % 2 ? k[0] : tint(k[0], k[1], .45), up ? .3 : .44, up ? .16 : -.12, 0, [.14, .4, .42]); l.rotation.z = up ? .55 : i % 3 ? -.12 : -.5; const v = put(G, pill(.018, .42, 6), k[1], up ? .43 : .585, up ? .16 : -.12, 0); v.rotation.z = l.rotation.z; } },
+  eggplant(g, P, c) { const k = C(cols(c, ["#4e2a73"]), 0); for (const s of [-1, 1]) { const G = new T.Group(); G.position.set(s * .36, .32, s * .06); G.rotation.set(0, s * .25, 0); g.add(G); put(G, ball(1, 26), mat(k, {r: .12}), 0, 0, .24, [.31, .3, .42]); put(G, ball(1, 22), mat(k, {r: .12}), 0, 0, -.2, [.21, .2, .42]); put(G, ball(1, 14), "#5cae4a", 0, .02, -.52, [.17, .17, .12]); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; put(G, ball(1, 8), "#5cae4a", Math.cos(a) * .15, .02 + Math.sin(a) * .15, -.44, [.06, .06, .13]); } put(G, rod(.04, .05, .22, 8), "#4a8a3a", 0, .03, -.7).rotation.x = Math.PI / 2; } },
+  bulbs(g, P, c) { const k = cols(c, ["#dca25a", "#c98a3f"]); for (const [x, z, s] of [[-.38, -.12, 1], [.4, -.1, .9], [.02, .42, .8]]) { P(turned([[0, 0], [.22, .02], [.4, .22], [.36, .45], [.16, .64], [.06, .86], [0, .88]], 28), mat(k[0], {r: .35}), x, .07, z, s); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, pts = [[.23, .03], [.405, .22], [.365, .45], [.165, .64], [.07, .84]].map(([r, y]) => new T.Vector3(x + Math.cos(a) * r * s, .07 + y * s, z + Math.sin(a) * r * s)); P(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 12, .011, 4), k[1]); } if (c[2]) for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .4; P(rod(.022, .03, .34, 6), k[1], x + Math.cos(a) * .07, .07 + .95 * s, z + Math.sin(a) * .07).rotation.set(Math.sin(a) * .4, 0, -Math.cos(a) * .4); P(ball(1, 12), "#4a9a3a", x + Math.cos(a) * .2, .07 + 1.2 * s, z + Math.sin(a) * .2, [.12, .2, .06]).rotation.set(Math.sin(a) * .5, -a, -Math.cos(a) * .5); } } },
+  spears(g, P, c) { const k = cols(c, ["#6fa83c", "#4a7a34"]); for (let i = 0; i < 7; i++) { const x = (i < 4 ? i - 1.5 : i - 5) * .22, y = i < 4 ? .17 : .33; P(rod(.065, .075, 1.05, 10), k[0], x, y, .12).rotation.x = -Math.PI / 2; for (let j = 0; j < 5; j++) P(ball(1, 8), j % 2 ? k[0] : k[1], x + (j % 2 ? .025 : -.025), y + .015, -.4 - j * .065, [.085 - j * .011, .08 - j * .01, .075]); } const b = P(ring(.36, .035, 24), "#ffc531", 0, .23, .28); b.scale.set(1.15, .5, 1); },
+  /* sauces, jars and other things from the cupboard */
+  pot(g, P, c) { const k = C(cols(c, ["#d9973f"]), 0); P(turned([[0, 0], [.42, 0], [.66, .3], [.7, .52], [.63, .52], [.56, .3], [0, .1]], 38), mat("#17b3a6", {r: .3, two: 1}), 0, .06, 0); P(rod(.63, .58, .06, 34), mat(k, {r: .2}), 0, .48, 0); if (c[1] === "swirl") for (let i = 0; i < 5; i++) P(ring(.44 - i * .1, .14, 26), mat(k, {r: .5}), 0, .58 + i * .13, 0).rotation.x = Math.PI / 2; else { P(ring(.3, .035, 26), tint(k, "#ffffff", .25), 0, .52, 0).rotation.x = Math.PI / 2; const o = P(rod(.035, .035, .95, 10), "#e8eef8", .42, .82, -.12); o.rotation.z = -.65; } },
+  jar(g, P, c) { const k = C(cols(c, ["#d8263c"]), 0), sh = c[1] === "shake"; P(turned([[0, 0], [.44, 0], [.5, .06], [.5, .82], [.4, .94], [0, .94]], 36), mat(k, {r: .15}), 0, .08, 0); P(rod(.42, .42, .2, 34), mat(sh ? "#b9c4d6" : "#ff6b57", {r: .3}), 0, 1.1, 0); if (sh) { P(ball(1, 24), mat("#b9c4d6", {r: .3}), 0, 1.2, 0, [.42, .16, .42]); for (let i = 0; i < 6; i++) P(ball(.035, 8), "#3a3340", Math.cos(i * 1.05) * .2, 1.33, Math.sin(i * 1.05) * .2); } P(turned([[.505, .2], [.515, .2], [.515, .64], [.505, .64]], 36), mat(sh || k === "#ffffff" || k === "#fff6fb" ? "#7fd0ff" : "#fffaf0", {r: .6, two: 1}), 0, .08, 0); const h = P(flat(SHAPES.heart(), .04, .01), sh ? "#ffffff" : k === "#fff6fb" ? "#ffffff" : k, 0, .5, .53, .17); h.scale.z = .5; },
+  bottle(g, P, c) { const k = C(cols(c, ["#d5301f"]), 0), G = new T.Group(); G.position.set(-.2, .06, -.1); g.add(G); put(G, turned([[0, 0], [.32, 0], [.36, .05], [.36, .85], [.28, 1.02], [.14, 1.12], [0, 1.12]], 34), mat(k, {r: .2}), 0, 0, 0); put(G, rod(.05, .15, .3, 20), "#ffffff", 0, 1.26, 0); put(G, turned([[.365, .25], [.375, .25], [.375, .68], [.365, .68]], 34), mat("#ffffff", {r: .6, two: 1}), 0, 0, 0); put(G, flat(SHAPES.star(), .04, .01), k === "#fff3c8" ? "#ffc531" : k, 0, .46, .385, .15); P(ball(1, 22), mat(k, {r: .15}), .58, .12, .35, [.28, .1, .24]); P(ball(1, 16), mat(k, {r: .15}), .6, .2, .33, [.14, .09, .12]); },
+  butter(g, P, c) { const k = C(cols(c, ["#ffe27a"]), 0); P(soft(.95, .44, .56, .06), mat(k, {r: .35}), .15, .33, -.05); for (let i = 0; i < 2; i++) P(soft(.09, .43, .55, .03), mat(tint(k, "#ffffff", .25), {r: .35}), -.48 - i * .2, .28 - i * .09, 0).rotation.z = .35 + i * .75; },
+  ice(g, P) { [[-.4, .28, .1, .2], [.12, .28, .32, .7], [.42, .28, -.25, .1], [-.05, .28, -.38, .5], [.02, .7, .0, .9]].forEach(([x, y, z, r], i) => { const o = P(soft(.44, .44, .44, .08), mat(i % 2 ? "#d8f3ff" : "#bfe8fb", {r: .05, a: .8}), x, y, z); o.rotation.y = r; const e = P(soft(.2, .03, .2, .01), "#ffffff", x, y + .225, z); e.rotation.y = r; }); },
+  lunchbox(g, P) { P(soft(1.7, .34, 1.15, .1), "#ff7f9f", 0, .24, .1); P(soft(1.54, .1, 1.0, .06), "#fff6ec", 0, .39, .1); P(soft(1.7, 1.05, .12, .08), "#ff7f9f", 0, .86, -.52).rotation.x = -.15; P(flat(SHAPES.star(), .05, .02), "#ffd23f", 0, .92, -.42, .26).rotation.x = -.15; P(soft(.05, .16, .96, .02), "#ff9ab4", .06, .46, .1); const s = (y, k, h) => P(soft(.58, h, .62, .04), k, -.36, y, .1); s(.5, "#f0cf94", .12); s(.59, "#7cc142", .05); s(.64, "#ffc23a", .05); s(.73, "#f0cf94", .12); P(ball(1, 22), mat("#e0322b", {r: .25}), .34, .58, -.1, [.2, .19, .2]); P(rod(.015, .02, .12, 6), "#6a4a2a", .34, .8, -.1); for (let i = 0; i < 5; i++) P(ball(.085, 12), "#7a4aa8", .22 + (i % 3) * .13, .5 + Math.floor(i / 3) * .1, .34); for (let i = 0; i < 3; i++) P(pill(.045, .3, 8), "#ff8a1f", .64, .5, -.08 + i * .13).rotation.z = 1.2; },
   drink(g, P, c, look) { drinkModel(g, {c: C(cols(c, ["#ff9a2f"]), 0), kind: c[1] || "juice", straw: "#ff6b57"}); },
   mug(g, P, c) { drinkModel(g, {c: C(cols(c, ["#7a4527"]), 0), kind: "mug", tops: ["cream"]}); },
 };
@@ -414,7 +505,7 @@ function madeUp(g, m) {
 export function foodModel(food, look = {}) {
   const w = new T.Group(), inner = new T.Group(); w.add(inner); const P = (...a) => put(inner, ...a), m = food.shape ? food : null, kind = food.kind; let c = [...(food.cols || [])];
   if (look.tint && !m) { const i = ["donuts", "cupcake", "slice"].includes(kind) && look.word && c[1] ? 1 : 0; if (kind === "slice") c[0] = look.tint; else c[i] = look.tint; if (["bowlballs", "macaron", "eggs"].includes(kind)) c = [look.tint]; }
-  if (m) madeUp(inner, m); else (K[kind] || K.balls)(inner, P, c, look); const bare = m ? m.shape === "soup" : ["noodle", "pasta", "soup", "rice", "salad", "bowlfun", "bowlballs", "cereal", "drink", "mug", "coconut"].includes(kind);
+  if (m) madeUp(inner, m); else (K[kind] || K.balls)(inner, P, c, look); const bare = m ? m.shape === "soup" : ["noodle", "pasta", "soup", "rice", "salad", "bowlfun", "bowlballs", "cereal", "drink", "mug", "coconut", "lunchbox"].includes(kind);
   if (look.tint && !m && ["burger", "pizza", "drum", "sushi", "taco", "sandwich", "toastie", "roast", "hotdog", "egg", "broccoli", "cob", "banana", "chips", "nachos", "popcorn", "cheese"].includes(kind)) { const t = new T.Color(look.tint === "rainbow" ? "#ff8fd0" : look.tint); inner.traverse((o) => { if (o.isMesh && !o.isInstancedMesh) { o.material = o.material.clone(); o.material.color.lerp(t, .55); } }); }
   if (look.size) inner.scale.setScalar(look.size); if (!bare) plate(w); inner.updateMatrixWorld(true); let live = null; inner.traverse((o) => { if (o.isInstancedMesh) live = 1; }); if (live) return w; const b = bake(w); b.children.forEach((q) => { q.castShadow = true; q.receiveShadow = true; }); const r = new T.Group(); r.add(b); return r;
 }

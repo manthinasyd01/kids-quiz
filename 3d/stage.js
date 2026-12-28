@@ -59,14 +59,20 @@ export class Stage {
   icon(key, make, rot = [0, 0, 0], n = 120) {
     if (this.icons[key]) return this.icons[key]; const g = make(), out = this.shot(g, rot, n); g.traverse((o) => o.geometry && o.geometry.dispose()); return this.icons[key] = out;
   }
-  shot(g, rot = [0, 0, 0], n = 120, fit) {
+  /* quick: draws in a corner of the big picture and puts the big picture straight back, so pictures for buttons can be made while playing */
+  shot(g, rot = [0, 0, 0], n = 120, fit, quick) {
     if (!this.iconScene) { const s = this.iconScene = new T.Scene(); s.environment = this.env.texture; s.environmentIntensity = .6; s.add(new T.HemisphereLight("#ffffff", "#ffe2ea", 1.1)); const d = new T.DirectionalLight("#fff7ea", 1.7); d.position.set(2, 4, 5); s.add(d); this.iconCam = new T.PerspectiveCamera(22, 1, .1, 60); }
     const box = new T.Group(); box.add(g); g.rotation.set(...rot); g.updateMatrixWorld(true); let c, w, z;
     if (fit) { c = new T.Vector3(...fit.at); w = fit.w; z = 1; } else { const b = new T.Box3().setFromObject(g), q = b.getSize(new T.Vector3()); c = b.getCenter(new T.Vector3()); w = Math.max(q.x, q.y); z = q.z; }
     g.position.sub(c); this.iconScene.add(box); this.iconCam.position.set(0, 0, w * .54 / Math.tan(11 * Math.PI / 180) + z / 2);
+    const out = document.createElement("canvas"); out.width = out.height = n; const done = () => { this.iconScene.remove(box); box.remove(g); g.position.set(0, 0, 0); return out.toDataURL("image/png"); };
+    if (quick && this.canvas.width >= n && this.canvas.height >= n && this.scene) {
+      const pr = this.r.getPixelRatio(), k = n / pr; this.r.setViewport(0, 0, k, k); this.r.setScissor(0, 0, k, k); this.r.setScissorTest(true); this.r.render(this.iconScene, this.iconCam); out.getContext("2d").drawImage(this.canvas, 0, this.canvas.height - n, n, n, 0, 0, n, n);
+      this.r.setScissorTest(false); this.r.setViewport(0, 0, this.W, this.H); this.r.render(this.scene, this.camera); return done();
+    }
     this.stale = true; const pr = this.r.getPixelRatio(); this.r.setPixelRatio(1); this.r.setSize(n, n, false); this.r.render(this.iconScene, this.iconCam);
-    const out = document.createElement("canvas"); out.width = out.height = n; out.getContext("2d").drawImage(this.canvas, 0, 0, n, n); this.iconScene.remove(box); box.remove(g); g.position.set(0, 0, 0);
-    this.r.setPixelRatio(pr); this.r.setSize(this.W, this.H, false); return out.toDataURL("image/png");
+    out.getContext("2d").drawImage(this.canvas, 0, 0, n, n);
+    this.r.setPixelRatio(pr); this.r.setSize(this.W, this.H, false); return done();
   }
   end() {
     this.stop(); this.canvas.removeEventListener("webglcontextlost", this.lost); for (const e of ["pointerdown", "pointermove", "keydown"]) window.removeEventListener(e, this.woke, {capture: true}); if (this.iconScene) release(this.iconScene);

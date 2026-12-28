@@ -4,6 +4,7 @@ import {COLOURS, mixPaint, makeSounds} from "../3d/kit.js";
 import {Stage, canDo3D} from "../3d/stage.js";
 import {HairRoom} from "./hairroom.js";
 import {NailRoom} from "./nails.js";
+import {HEROES} from "./heroes.js";
 import {TillRoom} from "./till.js";
 import {PLACES} from "./places.js";
 import {isHuman, loadDress, dressed, someone, STANDBY} from "./human.js";
@@ -12,8 +13,9 @@ const IRA = {id: "ira", name: "Ira", t: "unicorn", c: "#ffffff", e: "sparkle", m
 const I = {back: "M15 5l-7 7 7 7", undo: "M9 7L4 12l5 5M4 12h10a6 6 0 010 12", turn: "M20 11a8 8 0 10-2.3 6M20 5v6h-6", zoom: "M10.5 17a6.5 6.5 0 110-13 6.5 6.5 0 010 13zM15.5 15.5L21 21M10.5 8v5M8 10.5h5", swap: "M4 8h14l-4-4M20 16H6l4 4", place: "M12 21s7-6.3 7-11.5A7 7 0 005 9.5C5 14.700 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"};
 const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${I[k]}"${k === "undo" ? ' transform="translate(0 -3.5)"' : ""}/></svg>`;
 
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const UNI = `<svg class="uni" viewBox="0 0 64 64" aria-hidden="true"><path d="M38 3 L33 21 L43 19 Z" fill="#ffc531" stroke="#e0a100" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 9 L41 8 M35 14 L41.5 13" stroke="#e0a100" stroke-width="1.2"/><circle cx="16" cy="24" r="8" fill="#ff7fb0"/><circle cx="12" cy="34" r="8" fill="#b88cff"/><circle cx="13" cy="45" r="7" fill="#7fd0ff"/><circle cx="22" cy="17" r="7" fill="#b88cff"/><path d="M28 16 L24 6 L33 14 Z" fill="#fff" stroke="#d9cdf5" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 28 C20 18, 34 14, 42 20 C48 24, 56 32, 56 40 C56 47, 50 50, 44 49 C38 48, 34 46, 30 50 L28 58 L18 58 C18 48, 20 40, 20 28 Z" fill="#fff" stroke="#d9cdf5" stroke-width="1.5" stroke-linejoin="round"/><circle cx="37" cy="29" r="3" fill="#1d2340"/><circle cx="38" cy="28" r="1" fill="#fff"/><circle cx="50" cy="41" r="1.6" fill="#c9b8e8"/><circle cx="36" cy="38" r="3.5" fill="#ffc2da"/><path d="M44 45 C47 47, 51 46, 53 44" stroke="#c9b8e8" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`;
-let now = null;
+let now = null; const icons = {};   // pictures for the buttons are kept while the game is open, so a second visit is instant
 export function close() { const n = now; now = null; if (n) n.close(); }
 export async function open(box, kit) {
   close(); await Promise.all([style(), Promise.race([loadDress(), new Promise((r) => setTimeout(r, 7000))])]); if (!kit.alive()) return; box.innerHTML = ""; let actx = null; const {S} = kit;
@@ -32,21 +34,22 @@ function style() { return new Promise((r) => { let l = document.getElementById("
 
 function openSalon(api) {
   const esc = api.esc, el = document.createElement("div"); el.className = "salon"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Ira's salon"); document.body.append(el);
-  const mem = api.store(); mem.looks = mem.looks || {}; let stage = null, room = null, kind = "hair", who = null, over = false, mixing = null, sayT = 0, busy = false, watch = null; const icons = {}, $ = (s) => el.querySelector(s), snd = makeSounds(api);
+  const mem = api.store(); mem.looks = mem.looks || {}; let stage = null, room = null, kind = "hair", who = null, over = false, mixing = null, sayT = 0, busy = false, watch = null, maker = null; const $ = (s) => el.querySelector(s), snd = makeSounds(api);
   const was = document.documentElement.style.overflow, off = new AbortController(), on = (t, e, f, o = {}) => t.addEventListener(e, f, {signal: off.signal, ...o});
-  function close() { if (over) return; over = true; keep(); off.abort(); if (watch) watch.disconnect(); clearTimeout(sayT); snd.release(); if (room) room.end(); if (stage) stage.end(); room = stage = null; el.remove(); api.done(); document.documentElement.style.overflow = was; }
+  function close() { if (over) return; over = true; keep(); off.abort(); if (watch) watch.disconnect(); clearTimeout(sayT); unmake(); snd.release(); if (room) room.end(); if (stage) stage.end(); room = stage = null; el.remove(); api.done(); document.documentElement.style.overflow = was; }
   document.documentElement.style.overflow = "hidden";
   const leave = () => { close(); api.leave(); };
   if (!canDo3D()) { sorry("The 3D salon can't open here", "This device can't draw 3D pictures. Everything else in the game still works."); return {close}; }
 
   function sorry(h, p) { el.innerHTML = `<div class="sheet see" style="background:#ffe3f0"><div><div style="font-size:72px" aria-hidden="true">💇</div><h2>${h}</h2><p>${p}</p><div class="pbtns"><button type="button" class="sbtn main" data-x>Back</button></div></div></div>`; el.querySelector("[data-x]").onclick = leave; }
   /* ---------- customers: Ira, the child's own characters, then the ready-made friends */
-  const people = () => { const mine = api.chars(), have = new Set(mine.map((c) => c.from)), guests = api.guests(), met = new Set(guests.map((c) => c.id)), all = [...(mem.people || []), ...mine.map((c) => ({...c, mine: true})), ...guests, ...((dressed() || {}).STARTERS || STANDBY).filter((c) => !met.has(c.id)), IRA, ...api.friends.filter((f) => !have.has(f.id))].map((c) => ({...c, ...((mem.looks[c.id] || {}).p || {})})); return [...all.filter(isHuman), ...all.filter((c) => !isHuman(c))]; };
+  const people = () => { const mine = api.chars(), have = new Set(mine.map((c) => c.from)), guests = api.guests(), met = new Set(guests.map((c) => c.id)), all = [...(mem.people || []), ...mine.map((c) => ({...c, mine: true})), ...guests, ...HEROES, ...((dressed() || {}).STARTERS || STANDBY).filter((c) => !met.has(c.id)), IRA, ...api.friends.filter((f) => !have.has(f.id))].map((c) => ({...c, ...((mem.looks[c.id] || {}).p || {})})); return [...all.filter(isHuman), ...all.filter((c) => !isHuman(c))]; };
   const pics = {}, picAt = (id) => (mem.looks[id] || {}).at || 0, pic = (c) => `<img alt="" data-pic="${esc(c.id)}" src="${pics[c.id] ? pics[c.id].src : personIcon("person", c)}">`, face = (c, size) => isHuman(c) ? pic(c) : c.id === "ira" ? api.uni : api.svg(c, size), sig = (c) => c.h + "|" + c.hc;
   function sheet(html, cls = "") { const s = document.createElement("div"); s.className = "sheet " + cls; s.innerHTML = html; $(".sheet")?.remove(); el.append(s); for (const b of s.querySelectorAll("button")) on(b, "click", () => snd.tap()); return s; }
+  const story = (c) => HEROES.some((h) => h.id === c.id), ready = (c) => /^s_/.test(c.id);
   function choosePerson(first) {
     const s = sheet(`<button type="button" class="sbtn x3" data-x>${icon("back")} ${first ? "Leave" : "Back"}</button><h2>Who's coming to the salon?</h2>
-      <div class="people ppl"><button type="button" class="pickc new3" data-new><span class="pic"><i>+</i></span>Make a person</button>${people().filter(isHuman).map(card).join("")}</div><h3>Or a magic friend</h3><div class="people">${people().filter((c) => !isHuman(c)).map(card).join("")}</div>`);
+      <div class="people ppl"><button type="button" class="pickc new3" data-new><span class="pic"><i>+</i></span>Make a person</button>${people().filter((c) => isHuman(c) && !story(c) && !ready(c)).map(card).join("")}</div><h3>Heroes, princesses and funny animals</h3><div class="people ppl">${people().filter(story).map(card).join("")}</div><h3>More people</h3><div class="people ppl">${people().filter((c) => isHuman(c) && !story(c) && ready(c)).map(card).join("")}</div><h3>Or a magic friend</h3><div class="people">${people().filter((c) => !isHuman(c)).map(card).join("")}</div>`);
     s.querySelector("[data-new]").onclick = make; const need = people().filter((c) => isHuman(c) && (!pics[c.id] || pics[c.id].at !== picAt(c.id)));
     if (need.length && stand()) setTimeout(() => portraits(stage, need, mem.looks, (id, src) => { pics[id] = {src, at: picAt(id)}; const L = mem.looks[id]; if (api.pic && L && (L.h || L.n)) api.pic(id, src, (need.find((c) => c.id === id) || {}).name); el.querySelectorAll("[data-pic]").forEach((i) => { if (i.dataset.pic === id) i.src = src; }); }, () => !over && stage && !busy && s.isConnected), 60);
     s.querySelector("[data-x]").onclick = () => first ? leave() : s.remove();
@@ -67,30 +70,40 @@ function openSalon(api) {
     s.querySelector("[data-x]").onclick = () => s.remove(); for (const b of s.querySelectorAll("[data-l]")) b.onclick = () => { mem.place = b.dataset.l; api.save(); keep(); s.remove(); go(kind); };
   }
   /* ---------- the frame around the picture */
-  el.innerHTML = `<div class="s3"></div><div class="stop"><button type="button" class="sbtn round" data-a="leave" aria-label="Leave the salon">${icon("back")}</button><button type="button" class="sbtn who3" data-a="who" title="Choose who is in the chair"></button><span class="gap"></span>
+  el.innerHTML = `<div class="s3"></div><div class="stop"><button type="button" class="sbtn round" data-a="leave" aria-label="Leave the salon">${icon("back")}</button><button type="button" class="sbtn who3" data-a="who" title="Choose who is in the chair" aria-label="Choose who is in the chair"></button><span class="gap"></span>
       <div class="seg" role="group" aria-label="Part of the salon"><button type="button" data-k="hair">Hair</button><button type="button" data-k="nails">Nails</button><button type="button" data-k="till">Till</button></div><button type="button" class="sbtn tada" data-a="tada">Ta-da!</button></div>
     <div class="mid"><div class="midb"><button type="button" class="sbtn round" data-a="undo" aria-label="Undo">${icon("undo")}</button><button type="button" class="sbtn round" data-a="restart" aria-label="Start this look again">${icon("turn")}</button><button type="button" class="sbtn round" data-a="place" aria-label="Go somewhere else">${icon("place")}</button><button type="button" class="sbtn round" data-a="zoom" aria-label="Look closer">${icon("zoom")}</button><button type="button" class="sbtn round" data-a="swap" aria-label="Other hand">${icon("swap")}</button></div><div class="say3" role="status"></div></div>
     <div class="opts3"></div><div class="tools3" role="toolbar" aria-label="Tools"></div><div class="veil"><div><i></i>Opening the salon</div></div>`;
   const host = $(".s3"), veil = $(".veil"), wait = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
-  const ctx = {hairNames: window.KQChars && window.KQChars.HAIR_NAMES, snd, tone: api.tone, calm: api.calm, changed: () => { keep(); bar(); }, person, say(t) { const b = $(".say3"); if (!b) return; b.textContent = t; b.classList.add("on"); clearTimeout(sayT); sayT = setTimeout(() => b.classList.remove("on"), 1700); }};
+  const ctx = {hairNames: window.KQChars && window.KQChars.HAIR_NAMES, snd, tone: api.tone, calm: api.calm, changed: () => { keep(); bar(); }, person, say(t, ms = 1700) { const b = $(".say3"); if (!b) return; b.textContent = t; b.classList.add("on"); clearTimeout(sayT); sayT = setTimeout(() => b.classList.remove("on"), ms); }};
   function keep() { if (!room || !who || !room.touched || kind === "till") return; const L = mem.looks[who.id] = mem.looks[who.id] || {}; L[kind === "hair" ? "h" : "n"] = room.save(); L.at = Date.now(); const ids = Object.keys(mem.looks); if (ids.length > 30) { ids.sort((a, b) => (mem.looks[a].at || 0) - (mem.looks[b].at || 0)); delete mem.looks[ids[0]]; }
     if (kind === "hair") { if (who.mine) { const c = api.wear(who.id, room.flatLook(ctx.hairNames), room.arrived); if (c) Object.assign(who, c); } L.sig = sig(who); } api.save(); }
-  function measure() { if (!stage) return; stage.size(); const m = $(".mid").getBoundingClientRect(), b = stage.box; stage.free = {x: m.left - b.left, y: m.top - b.top, w: Math.max(80, m.width), h: Math.max(80, m.height)}; if (room) room.layout(); }
+  function measure() { if (!stage) return; stage.size(); const m = $(".mid").getBoundingClientRect(), b = stage.box; stage.free = {x: m.left - b.left, y: m.top - b.top, w: Math.max(80, m.width), h: Math.max(80, m.height)}; 
+    // the picture keeps its place when a tool has more or fewer choices, so nothing jumps
+    const t = $(".tools3").getBoundingClientRect(); if (kind !== "till" && t.height && t.width) { if (t.width > b.width * .6) stage.free.h = Math.max(80, t.top - m.top - (b.width < 641 ? 96 : 128)); else stage.free.w = Math.max(80, b.left + b.width - 188 - m.left); }
+    if (room) room.layout(); }
+  /* button pictures nobody has seen yet are made one by one, and never while a finger is down */
+  function unmake() { if (maker) { clearTimeout(maker.t); maker.end(); maker = null; } }
+  function pictures() {
+    const all = icons.hair = icons.hair || {}; const next = () => { if (over || kind !== "hair" || !room || !stage) return unmake(); if (busy || ptr !== null || room.show) { if (maker) maker.t = setTimeout(next, 250); return; } const want = [...el.querySelectorAll("img[data-i]")].map((i) => i.dataset.i), id = [...want, ...maker.ids].find((x) => maker.ids.includes(x) && !all[x]); if (!id) return unmake();
+      try { all[id] = maker.make(id); } catch (e) { return unmake(); } el.querySelectorAll("img[data-i]").forEach((i) => { if (i.dataset.i === id) { i.src = all[id]; i.removeAttribute("data-i"); } }); maker.t = setTimeout(next, 40); };
+    if (maker || !room || kind !== "hair") return; maker = room.iconMaker(); if (maker.ids.every((x) => all[x])) return unmake(); maker.t = setTimeout(next, 60);
+  }
   async function go(k, first) {
     if (busy) return; busy = true; keep(); $(".sheet")?.remove(); veil.classList.remove("off"); veil.querySelector("div").lastChild.textContent = {hair: "Getting the brushes ready", nails: "Getting the polish ready", till: "Opening the till"}[k]; await wait(); if (over) return;
     try {
-      if (!stand()) throw new Error("no stage"); stage.stop(); if (room) { room.end(); room = null; } kind = k; mixing = null; stage.size();
+      if (!stand()) throw new Error("no stage"); stage.stop(); unmake(); if (room) { room.end(); room = null; } kind = k; mixing = null; stage.size();
       const L = mem.looks[who.id] || {}, same = !L.sig || L.sig === sig(who); room = new {hair: HairRoom, nails: NailRoom, till: TillRoom}[k](ctx, who, k === "hair" ? (same ? L.h : null) : L.n, mem.place || "garden"); stage.scene = room.scene; stage.camera = room.camera; if (first) room.setTool(first);
-      if (!icons[k]) icons[k] = k === "hair" ? room.icons() : k === "nails" ? room.nailIcons() : {}; draw(); measure(); room.frame(1 / 60); stage.start((dt) => room.frame(dt));
+      if (k === "nails" && !icons.nails) icons.nails = room.nailIcons(); draw(); measure(); room.frame(1 / 60); stage.start((dt) => room.frame(dt));
     } catch (e) { busy = false; console.error(e); return broken(); }
-    veil.classList.add("off"); busy = false; if (first) ctx.say("Who will they be?");
+    veil.classList.add("off"); busy = false; if (k === "hair") pictures(); if (first) ctx.say("Who will they be?"); else if (k === "hair") ctx.say(room.hello || `Hi! I'm ${who.name}!`, 2600);
   }
   function broken() { try { if (stage) stage.end(); } catch (e) {} stage = room = null; sorry("The salon needs a little rest", "Close some other apps, then open the salon again. Everything you made is safe."); }
   function lost() { if (over || !stage) return; keep(); const k = kind; try { stage.end(); } catch (e) {} stage = room = null; ptr = null; if (lostOnce) return broken(); lostOnce = true; busy = false; go(k); } let lostOnce = false;
   /* ---------- buttons */
   function bar() { if (!room) return; const u = $('[data-a="undo"]'); u.disabled = !room.undoList?.length; }
   function draw() {
-    const till = kind === "till"; $(".who3").innerHTML = `<span class="f">${face(who, "face")}</span><b>${esc(who.name)}</b>`; for (const b of el.querySelectorAll("[data-k]")) b.setAttribute("aria-pressed", b.dataset.k === kind);
+    const till = kind === "till"; $(".who3").innerHTML = `<span class="f">${face(who, "face")}</span><b>${esc(who.name)}</b>${icon("swap")}`; for (const b of el.querySelectorAll("[data-k]")) b.setAttribute("aria-pressed", b.dataset.k === kind);
     for (const [a, show] of [["undo", !till], ["restart", !till], ["zoom", kind === "nails"], ["swap", kind === "nails"], ["tada", !till], ["place", true]]) $(`[data-a="${a}"]`).hidden = !show;
     const t = $(".tools3"); t.hidden = till; t.innerHTML = room.tools.map(([id, n]) => `<button type="button" class="tool" data-t="${id}" aria-pressed="${id === room.id}"><img alt="" src="${room.toolIcon(id)}">${n}</button>`).join(""); for (const b of t.children) b.onclick = () => { snd.tap(); mixing = null; room.setTool(b.dataset.t); for (const x of t.children) x.setAttribute("aria-pressed", x === b); options(); measure(); }; options(); bar();
   }
@@ -99,7 +112,7 @@ function openSalon(api) {
   function options() {
     const o = room.options(), box = $(".opts3"), top = box.scrollTop, ros = [...box.querySelectorAll(".row3")].map((r) => r.scrollLeft); let h = ""; const same = box.dataset.t === room.id; box.dataset.t = room.id;
     if (o.sizes) h += `<div class="siz3" role="group" aria-label="Thin or thick">${o.sizes.map(([k, n]) => `<button type="button" data-z="${k}" aria-pressed="${k === o.size}"><i class="${k}"></i>${n}</button>`).join("")}</div>`;
-    if (o.list) h += `<div class="row3">${o.list.map(([id, n]) => { const src = room.id === "person" ? personIcon(id, room.ch) : room.id === "print" ? room.printIcon(id) : kind === "hair" ? (room.id === "deco" ? room.decoIcon(id, room.colour) : icons.hair[id]) : room.icon(id, room.colour) || icons.nails[id]; return `<button type="button" class="opt3" data-o="${id}" aria-pressed="${[].concat(o.on).includes(id)}">${src ? `<img alt="" src="${src}">` : ""}${n}</button>`; }).join("")}</div>`;
+    if (o.list) h += `<div class="row3">${o.list.map(([id, n]) => { const src = room.id === "person" ? personIcon(id, room.ch) : room.id === "print" ? room.printIcon(id) : kind === "hair" ? (room.id === "deco" ? room.decoIcon(id, room.colour) : (icons.hair || {})[id]) : room.icon(id, room.colour) || icons.nails[id]; return `<button type="button" class="opt3" data-o="${id}" aria-pressed="${[].concat(o.on).includes(id)}">${src ? `<img alt="" src="${src}">` : kind === "hair" && ["style", "dye", "beads"].includes(room.id) ? `<img alt="" data-i="${id}" src="${BLANK}">` : ""}${n}</button>`; }).join("")}</div>`;
     if (mixing) h += `<div class="hint3">${mixing.a ? "Now tap another colour" : "Tap two colours to mix"}</div>`;
     if (o.colours) { const own = (mem.mix || []).map((c) => [c, "Your colour"]); h += `<div class="row3 cols"><button type="button" class="mixb" data-mix aria-pressed="${!!mixing}" style="${mixing && mixing.a ? `--a:${mixing.a};--b:#fff` : ""}"><i></i>Mix</button>${[...own, ...COLOURS].map(([c, n]) => mixing && c === "rainbow" ? "" : `<button type="button" class="sw3${c === "rainbow" ? " rb" : ""}" data-c="${c}" aria-label="${n}" aria-pressed="${c === room.colour}" ${c === "rainbow" ? "" : `style="background:${c}"`}></button>`).join("")}</div>`; }
     if (o.swatches) h += `<div class="row3 cols">${o.swatches.map(([c, n]) => `<button type="button" class="sw3" data-s="${c}" aria-label="${n}" aria-pressed="${c === o.picked}" style="background:${c}"></button>`).join("")}</div>`;
@@ -132,6 +145,7 @@ function openSalon(api) {
     const a = b.dataset.a; if (busy && a !== "leave") return; if (a !== "tada" && a !== "undo") snd.tap(); if (a === "leave") return leave(); if (!room) return; if (a === "who") choosePerson(false); if (a === "place") choosePlace(); if (a === "undo") { if (room.undo()) { room.touched = true; keep(); } bar(); options(); } if (a === "restart") { room.restart(); keep(); bar(); options(); } if (a === "zoom") room.zoom(); if (a === "swap") room.swap(); if (a === "tada" && !room.show) room.tada(photo);
   };
   for (const b of el.querySelectorAll("[data-k]")) b.onclick = () => { if (b.dataset.k !== kind && !busy && room) { snd.tap(); go(b.dataset.k); } };
-  veil.classList.add("off"); const back = people().find((c) => api.wants(c.id)); if (back) { who = back; mem.last = back.id; go("hair"); } else choosePerson(true);
+  veil.classList.add("off"); // straight to the fun: somebody is already in the chair. It's whoever was there last time, or the first person on the list.
+  const all = people(), back = all.find((c) => api.wants(c.id)) || all.find((c) => c.id === mem.last) || all[0]; who = back; mem.last = back.id; go("hair");
   return {close, get room() { return room; }, get stage() { return stage; }};
 }

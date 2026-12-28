@@ -4,7 +4,7 @@
   When online it always gets the newest version first (never a stale browser copy), then falls back to the saved copy.
   After changing the list of files, bump VERSION so devices refresh their saved copy.
 */
-const VERSION = "kqh-v19";
+const VERSION = "kqh-v20";
 // needed to open the game: saved while it installs. If one of these is missing, nothing is saved, so check the list after renaming a file.
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "icon-512.png", "characters.js", "ease.js", "fonts/fredoka-latin-500-normal.woff2",
@@ -39,7 +39,7 @@ const PLACES = [
   "monsters/monsters.css", "monsters/monsters.js", "monsters/pics.js", "monsters/play.js", "monsters/wood.js", "northpole/folk.js",
   "northpole/land.js", "northpole/lines.js", "northpole/pole.css", "northpole/pole.js", "northpole/sleigh.js", "northpole/toys.js", "office/day.js",
   "office/grown.js", "office/office.css", "office/office.js", "office/rooms.js", "office/things.js", "office/work.js", "pets/dog.js",
-  "pets/house.js", "pets/pets.css", "pets/pets.js", "pets/picture.js", "pets/rooms.js", "pets/things.js", "salon/hair.js", "salon/hairroom.js",
+  "pets/house.js", "pets/pets.css", "pets/pets.js", "pets/picture.js", "pets/rooms.js", "pets/things.js", "salon/cast.js", "salon/heroes.js", "salon/hair.js", "salon/hairroom.js",
   "salon/human.js", "salon/nails.js", "salon/people.js", "salon/places.js", "salon/print.js", "salon/salon.css", "salon/salon.js", "salon/till.js",
   "school/class.js", "school/play.js", "school/ready.js", "school/school.css", "school/school.js", "school/things.js", "sea/creatures.js",
   "sea/forge.js", "sea/sea.css", "sea/sea.js", "sea/swimmer.js", "sea/toys.js", "sea/world.js", "shops/apps.js", "shops/diary.js", "shops/gear.js",
