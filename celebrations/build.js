@@ -23,7 +23,7 @@ export function pack(root) {
   const made = [];
   for (const [f, list] of by) {
     let nv = 0, ni = 0; for (const o of list) { nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count; }
-    const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), C = new Float32Array(nv * 3), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let a = 0, b = 0;
+    const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), C = new Float32Array(nv * 3), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let a = 0, b = 0; const parts = list.map((o) => { const n = o.geometry.attributes.position.count; a += n; return [a - n, n, o.userData.dish ? 1 : 0, 0]; }); a = 0; // which points belong to which part, and is it a plate (for eat/food3.js)
     for (const o of list) {
       M4.multiplyMatrices(inv, o.matrixWorld); const g = o.geometry, p = g.attributes.position, n = g.attributes.normal, flip = M4.determinant() < 0, e = M4.clone().invert().transpose().elements; col.set(o.userData.c);
       for (let i = 0; i < p.count; i++) { const q = (a + i) * 3; V.fromBufferAttribute(p, i).applyMatrix4(M4); P[q] = V.x; P[q + 1] = V.y; P[q + 2] = V.z; const x = n.getX(i), y = n.getY(i), z = n.getZ(i);
@@ -31,7 +31,7 @@ export function pack(root) {
       const c = g.index ? g.index.count : p.count; for (let i = 0; i < c; i += 3) for (let k = 0; k < 3; k++) { const q = i + (flip ? 2 - k : k); I[b++] = a + (g.index ? g.index.getX(q) : q); }
       a += p.count;
     }
-    const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(P, 3)); g.setAttribute("normal", new T.BufferAttribute(N, 3)); g.setAttribute("color", new T.BufferAttribute(C, 3)); g.setIndex(new T.BufferAttribute(I, 1));
+    const g = new T.BufferGeometry(); g.userData.parts = parts; g.setAttribute("position", new T.BufferAttribute(P, 3)); g.setAttribute("normal", new T.BufferAttribute(N, 3)); g.setAttribute("color", new T.BufferAttribute(C, 3)); g.setIndex(new T.BufferAttribute(I, 1));
     const o = new T.Mesh(g, FINISH[f]); o.castShadow = f !== "*" && f !== "%"; o.receiveShadow = f !== "*"; o.userData.packed = 1; made.push(o);
   }
   for (const [, list] of by) for (const o of list) { o.parent.remove(o); o.geometry.dispose(); }

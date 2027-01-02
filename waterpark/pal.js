@@ -5,6 +5,7 @@ import {Swimmer, swimSpec, tailOf, ownTail} from "../sea/swimmer.js";
 import {clamp, ease} from "../sea/forge.js";
 import {DECK, OUTER, POOLS, RIVER, under, floorAt, inside, ROUND, HIPPO} from "./plan.js";
 import {ripple, waveY} from "./water.js";
+import {dine} from "../eat/eat.js";
 
 export const SIZE = 1.25, UP = new T.Vector3(0, 1, 0);
 const q0 = new T.Quaternion(), q1 = new T.Quaternion(), X = new T.Vector3(), Y = new T.Vector3(), Z = new T.Vector3(), M = new T.Matrix4(), V = new T.Vector3();
@@ -30,8 +31,12 @@ export class Pal {
   sit(seat) { this.leave(); this.goal = null; this.mode = "seat"; this.seat = seat; seat.who = this; this.x = seat.x; this.y = seat.y; this.z = seat.z; this.wantYaw = seat.yaw; this.yaw = seat.yaw; this.bob = -.12; }
   ride(f) { if (f.rider && f.rider !== this) return false; this.leave(); this.goal = null; this.mode = "float"; this.float = f; f.rider = this; f.vy = -1.2; this.p.face.happy(2); return true; }
   happy(s = 1.8) { this.p.face.happy(s); } wave() { if (["free", "seat", "float", "raft"].includes(this.mode)) { this.waving = 1.8; this.happy(2); } }
-  lolly(c) { if (this.ice) this.endLolly(); const g = this.ice = new T.Group(), k = .001; for (const [geo, m, y] of [[new T.CapsuleGeometry(.055, .11, 6, 14), c, .16], [new T.CylinderGeometry(.012, .012, .14, 6), "#e7b778", .02]]) { const o = new T.Mesh(geo, new T.MeshStandardMaterial({color: m, roughness: .25})); o.position.y = y; g.add(o); } g.scale.setScalar(1.25); this.J.handR.add(g); g.position.set(0, -.04, .05); g.rotation.x = 1.5; this.iceT = 11; }
-  endLolly() { if (!this.ice) return; this.ice.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); this.ice.parent && this.ice.parent.remove(this.ice); this.ice = null; }
+  /* an ice lolly in the hand: lick, lick, and a bit less each time (eat/eat.js) */
+  lolly(c) {
+    if (this.ice) this.endLolly(); const g = this.ice = new T.Group(), top = new T.Group(); for (const [geo, m, y, par] of [[new T.CapsuleGeometry(.3, .55, 8, 18), c, .3, top], [new T.CapsuleGeometry(.31, .12, 6, 18), "#ffffff", .28, top], [new T.CylinderGeometry(.07, .07, .75, 8), "#e7b778", .3, g]]) { const o = new T.Mesh(geo, new T.MeshStandardMaterial({color: m, roughness: .25})); o.position.y = y; par.add(o); } top.children[1].scale.y = .55; top.position.y = .75; top.scale.set(1, 1, .6); g.add(top); this.park.scene.add(g); const s = this.J.hips.getWorldScale(V).x * this.p.d.hr * .82; g.scale.setScalar(s); this.root.getWorldPosition(g.position);
+    this.p.meal && this.p.meal.stop(); dine(this.p, g, {scene: this.park.scene, calm: this.park.calm, manual: 1, carry: 1, left: 0, bites: 6, slow: 1.2, how: {tool: "hand", mode: "lick"}, tip: new T.Vector3(0, 1.45, 0), grip: new T.Vector3(0, .12, 0), onBite: (i) => { const k = 1 - (i + 1) / 6; top.scale.y = Math.max(.02, k); top.visible = k > .01; }, onDone: () => { this.endLolly(); this.happy(2); this.park.sound.yum(); }});
+  }
+  endLolly() { const m = this.p.meal; if (m) m.stop(); if (!this.ice) return; this.ice.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); this.ice.parent && this.ice.parent.remove(this.ice); this.ice = null; }
 
   step(dt) {
     const pk = this.park, calm = pk.calm, p = this.p, J = this.J, t = this.t += dt; let act = "idle", pose = null, tail = false; this.root.visible = true; let tilt = null;
@@ -77,11 +82,13 @@ export class Pal {
     if (pose !== null && pose >= 0) this.stroke(dt, pose); else if (pose === -1) { const s = this.flip ? 1 : 0; if (s) { J.legL.rotation.set(-1.9, 0, 0); J.legR.rotation.set(-1.9, 0, 0); J.kneeL.rotation.x = J.kneeR.rotation.x = 2.0; J.armL.rotation.set(-1.2, 0, -.2); J.armR.rotation.set(-1.2, 0, .2); J.elbowL.rotation.x = J.elbowR.rotation.x = -.9; } else { J.legL.rotation.x = -.5; J.legR.rotation.x = .25; J.kneeL.rotation.x = .9; J.kneeR.rotation.x = .7; } } else if (pose === -2) { J.armL.rotation.set(0, 0, -1.4); J.armR.rotation.set(0, 0, 1.4); }
     if (this.flip) { this.flip = Math.min(1, this.flip + dt / .85); B.rotation.x = ease(this.flip) * Math.PI * 2; }
     if (this.mode === "held") { J.armL.rotation.z = -2.3 - Math.sin(t * 9) * .15; J.armR.rotation.z = 2.3 + Math.sin(t * 9) * .15; B.rotation.z = calm ? 0 : Math.sin(t * 5) * .14; }
-    if (this.waving > 0) { J.armR.rotation.set(0, 0, 2.5); J.elbowR.rotation.set(-.2, 0, Math.sin(t * 13) * .5); } else if (this.ice) { const l = Math.sin(t * 2.2) > .2 ? 1 : 0; this.lick = (this.lick || 0) + (l - (this.lick || 0)) * (1 - Math.exp(-dt * 6)); J.armR.rotation.set(-1.15 - this.lick * .1, 0, -.18); J.elbowR.rotation.set(-1.25 - this.lick * .45, 0, 0); this.ice.rotation.x = 1.9 + this.lick * .3; if ((this.iceT -= dt) < 0) { this.endLolly(); this.happy(2); pk.sound.yum(); } }
+    if (this.waving > 0) { J.armR.rotation.set(0, 0, 2.5); J.elbowR.rotation.set(-.2, 0, Math.sin(t * 13) * .5); }
     if (this.lookAt && this.mode !== "slide") { const a = clamp(near(this.yaw, Math.atan2(this.lookAt.x - this.x, this.lookAt.z - this.z)), -.9, .9); this.hl = (this.hl || 0) + (a - (this.hl || 0)) * (1 - Math.exp(-dt * 5)); J.head.rotation.y += this.hl; }
     if (act === "slide" || act === "sit") J.head.rotation.x -= this.mode === "slide" ? .42 : .26; // chin up, so we see their faces
     if (this.sw.hasTail) this.sw.tailM.step(calm ? dt * .6 : dt, this.mode === "free" ? .25 + this.swim * .75 : .1, act === "sit" || act === "slide");
     if (!tilt && this.mode !== "slide" && this.mode !== "raft") this.root.quaternion.setFromAxisAngle(UP, this.yaw); this.root.position.set(this.x, this.y, this.z).addScaledVector(this.up, this.mid); this.bub.position.set(this.x, this.y + this.H * .5, this.z);
+    /* no lollies on slides or under water */
+    if (this.ice) { if (this.swim > .3 || !["free", "seat"].includes(this.mode)) this.endLolly(); else if (this.p.meal) { this.root.updateMatrixWorld(true); this.p.meal.step(Math.min(dt, .06)); } }
   }
   turn(dt, k) { this.yaw += near(this.yaw, this.wantYaw) * (1 - Math.exp(-dt * k)); }
   spring(dt) { const n = 3; for (let i = 0; i < n; i++) { this.bobV += (-46 * this.bob - 6.5 * this.bobV) * dt / n; this.bob += this.bobV * dt / n; } this.bob = clamp(this.bob, -1.0, .35); }

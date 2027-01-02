@@ -19,7 +19,7 @@ const KINDS = {
 const TOPS = [["cream", "Cream"], ["cherry", "Cherry"], ["sprinkles", "Sprinkles"], ["sauce", "Choc sauce"], ["scoop", "Ice cream"], ["mallow", "Marshmallows"], ["fruit", "Fruit slice"], ["star", "Star stick"], ["ice", "Ice"], ["dust", "Choc dust"], ["heart", "Heart"]];
 const STRAWS = [["#ff6b57", "Red straw"], ["#1fa6e0", "Blue straw"], ["#2bb673", "Green straw"], ["#ff7ab8", "Pink straw"], ["#8a63ff", "Purple straw"], ["rainbow", "Rainbow straw"]];
 const fits = (id, mug) => mug ? !["ice", "fruit", "scoop"].includes(id) : !["dust", "heart"].includes(id);
-const make = (d) => { const g = new T.Group(); drinkModel(g, d); const b = bake(g); b.children.forEach((o) => { o.castShadow = true; }); const r = new T.Group(); r.add(b); return r; };
+const make = (d) => { const g = new T.Group(); drinkModel(g, d); const b = bake(g); b.children.forEach((o) => { o.castShadow = true; }); const r = new T.Group(); r.add(b); r.userData = {straw: g.userData.straw, food: {kind: "drink"}}; return r; };
 const TILT = [.35, -.3, 0];
 export const shakeIcon = () => make({c: "#ffb3c7", kind: "shake", straw: "#1fa6e0", tops: ["cream", "cherry"]});
 export class Drinks extends Place {
@@ -56,8 +56,8 @@ export class Drinks extends Place {
     g.tray([{id: "give", label: "Give it", big: true, icon: this.list[3].icon, tap: () => this.give()}]); g.say(`Give it to ${this.who}! Tap the drink.`); this.touch = (x, y) => { if (touched(g, x, y, [this.hold, this.guest && this.guest.root])) this.give(); };
   }
   give() {
-    const g = this.g, G = this.guest, o = this.hold; if (this.given || !o) return; this.given = true; g.tray([]); g.idle = -99; g.busyFor(5); g.tick(1); g.snd.swoosh(); const f = o.position.clone(); if (G) { const m = G.mouth(); m.y -= 1.05; m.z += .75; g.tween(.7, (t) => { o.position.lerpVectors(f, m, t); o.scale.setScalar(1.15 - .5 * t); G.p.setMood("oh", .3); }, () => { for (let i = 0; i < 4; i++) g.after(i * .32, () => { G.p.setMood("oh", .28); g.snd.hiss(.16, 480 + i * 60, .1); }); g.tween(.5, (t) => { o.position.y = m.y - t * 2.4; o.visible = t < .9; }, null, 1.4); }); }
-    g.after(2.6, () => { if (G) G.happy(2.4); g.snd.tada(); g.burst(new T.Vector3(0, 3, -2.2), 34); g.say(`Yum! ${this.who} loves it!`); }); g.after(4.6, () => { g.order(null); this.done = true; g.idle = 0; g.tray([{id: "next", label: "Next customer", big: true, icon: this.list[0].icon, tap: () => this.go(0)}, {id: "food", label: "Something to eat", big: true, icon: g.icon("dk-eat", () => make({c: "#7a4527", kind: "mug", tops: ["cream"]}), TILT), tap: () => g.go("diner")}]); });
+    const g = this.g, G = this.guest, o = this.hold; if (this.given || !o) return; this.given = true; g.tray([]); g.idle = -99; g.busyFor(12); g.tick(1); g.snd.swoosh(); g.view([0, 1.62, -2.4], [0, .3, 1], [4.4, 3.5]); const here = () => !this.over && this.given && this.guest === G; if (G) G.eat(this.cup, this.scene, () => here() && fin(), {size: .7}); else g.after(1, () => here() && fin()); this.cup = null;
+    const fin = () => { if (G) G.happy(2.4); g.snd.tada(); g.burst(new T.Vector3(0, 3, -2.2), 34); g.say(`Yum! ${this.who} loves it!`); g.after(2, () => { if (!here()) return; g.order(null); this.done = true; g.idle = 0; g.tray([{id: "next", label: "Next customer", big: true, icon: this.list[0].icon, tap: () => this.go(0)}, {id: "food", label: "Something to eat", big: true, icon: g.icon("dk-eat", () => make({c: "#7a4527", kind: "mug", tops: ["cream"]}), TILT), tap: () => g.go("diner")}]); }); };
   }
   leave() { this.g.snd.release(); this.pouring = false; this.cup = this.hold = null; }
   down(x, y) { this.touch && this.touch(x, y); }

@@ -6,7 +6,8 @@ export function makeVan() {
   // burnt toast on the roof, and a patch
   const t = v.sub(-.6, 2.75, .1, 1); t.g.rotation.z = -.18; t.box(.95, .8, .22, "-#6b3d1c", 0, 0, 0, .1); t.box(.74, .6, .24, "-#24160f", 0, 0, .01, .07); for (const s of [-1, 1]) { t.ball(.09, "#ffffff", s * .16, .08, .14, [1, 1, .4], 10); t.ball(.045, "#2b2340", s * .16, .06, .17, [1, 1, .4], 8); } t.tube([[-.13, -.18, .14], [0, -.1, .15], [.13, -.18, .14]], .02, "#ffffff", 0, 0, 0, 8); v.box(.42, .34, .04, "#17c1b4", -.95, 1.25, .86, .02).rotation.z = .2; pack(g); return g;
 }
-const plate = (p) => { p.turn([[0, 0], [.75, 0], [1.12, .09], [1.18, .12], [1.1, .13], [.74, .05], [0, .05]], "~#ffffff", 0, 0, 0, 1, 34); }, bowl = (p, c = "#8fd3ff") => p.turn([[0, 0], [.42, 0], [.48, .05], [.88, .42], [1, .66], [.94, .68], [.8, .44], [.4, .12], [0, .1]], "=" + c, 0, 0, 0, 1, 32);
+const dish = (o) => { o.userData.dish = 1; return o; };
+const plate = (p) => { dish(p.turn([[0, 0], [.75, 0], [1.12, .09], [1.18, .12], [1.1, .13], [.74, .05], [0, .05]], "~#ffffff", 0, 0, 0, 1, 34)); }, bowl = (p, c = "#8fd3ff") => dish(p.turn([[0, 0], [.42, 0], [.48, .05], [.88, .42], [1, .66], [.94, .68], [.8, .44], [.4, .12], [0, .1]], "=" + c, 0, 0, 0, 1, 32));
 /* [name, how it's drawn, what the eater says, sound] */
 export const YUCK = [
   ["Burnt toast", (p) => { plate(p); for (let i = 0; i < 3; i++) { const o = p.box(.95, .16, .85, "-#1f1510", -.1 + i * .1, .16 + i * .17, i * .05, .06); o.rotation.y = i * .5; p.box(.7, .17, .6, "-#3a2417", -.1 + i * .1, .165 + i * .17, i * .05, .04).rotation.y = i * .5; } }, "It's as black as the night! Crunch!", "crunch", 1],

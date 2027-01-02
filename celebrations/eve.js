@@ -1,6 +1,7 @@
 /* The Christmas Eve game, inside Christmas. A family goes on holiday and takes the snowman by mistake instead of one of the children,
    who guards the house with silly traps until everyone is home again. Our own story and characters: Muddle the raccoon and Honk the goose
    only want a biscuit, every trap is soft, nobody gets hurt, and nothing can be lost. */
+import {nibbles} from "./munch.js";
 import {T, Pen, pack, mix} from "./build.js";
 import {makeThing} from "./things.js";
 const PI = Math.PI, S = Math.sin, r2 = (n) => Math.round(n * 100) / 100, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = (l) => l[Math.floor(Math.random() * l.length)], ease = (q) => q * q * (3 - 2 * q), mixAll = (l) => l.slice().sort(() => Math.random() - .5);
@@ -78,7 +79,7 @@ export class Eve {
   set(a) {
     const c = this.g.camera.position, o = a.o; o.position.set(a.x, 0, a.z); const turn = a.kind === "who" ? Math.atan2(c.x - a.x, c.z - a.z) : a.face === null ? Math.atan2(c.x - a.x, c.z - a.z) * .8 : a.face; if (a.kind === "bus") { o.rotation.y = a.face || 0; o.position.y = a.hop; return; }
     let dr = turn - o.rotation.y; dr = Math.atan2(S(dr), Math.cos(dr)); o.rotation.y += this.calm || a.kind === "who" ? dr : dr * .22; const b = a.parts.body; if (!b) return; const base = a.kind === "who" ? .66 : 0; b.position.y = base + a.hop; b.rotation.z = a.tilt; b.scale.set(a.sx, a.sy, a.kind === "who" ? 1 : a.sx); if (a.parts.footL) { const w = a.walk; for (const [n, k] of [["footL", 0], ["footR", PI]]) { const f = a.parts[n]; f.position.z = .04 + (w ? S(w + k) * .13 : 0); f.position.y = .06 + a.hop + (w ? Math.max(0, Math.cos(w + k)) * .1 : 0); } }
-    for (const [n, k] of [["armL", -1], ["armR", 1]]) if (a.parts[n]) { a.parts[n].rotation.z = k * (a.arms || 0); a.parts[n].rotation.x = a.walk ? S(a.walk + (k > 0 ? 0 : PI)) * .5 : 0; } if (a.parts.head) a.parts.head.rotation.z = a.nod || 0; if (a.shadow) a.shadow.scale.setScalar(Math.max(.5, 1 - a.hop * .4));
+    for (const [n, k] of [["armL", -1], ["armR", 1]]) if (a.parts[n]) { a.parts[n].rotation.z = a.reach ? -k * .62 : k * (a.arms || 0); a.parts[n].rotation.x = a.reach ? -a.reach : a.walk ? S(a.walk + (k > 0 ? 0 : PI)) * .5 : 0; } if (a.parts.head) a.parts.head.rotation.z = a.nod || 0; if (a.shadow) a.shadow.scale.setScalar(Math.max(.5, 1 - a.hop * .4));
   }
 
   /* ---------- the clock: a story is a list of [seconds, what happens as it goes from 0 to 1] */
@@ -137,7 +138,11 @@ export class Eve {
   sorryNow() { this.phase = "sorry"; this.buttons([["biscuit", "Give them a biscuit", 1], ["bye", "Wave goodbye"]]); this.g.say("What will you do?", 0); }
   *finish(treat) {
     const g = this.g, [kx, kz] = this.spot, all = this.two; this.buttons([]);
-    if (treat) { const L = all.map((a) => { const o = makeThing("gingerman", "#c98446"); o.traverse((m) => { if (m.isMesh) m.userData.shared = 1; }); o.scale.setScalar(.34); g.scene.add(o); return [a, o]; }); yield [1, (q) => { for (const [a, o] of L) { const e = ease(q); o.position.set(kx + (a.x - kx) * e, .7 + S(q * PI) * .5, kz + .2 + (a.z + .3 - kz - .2) * e); o.rotation.y = q * 6.3; } }]; for (let i = 0; i < 3; i++) this.tone(300 + i * 30, .07, i * .2); yield [1.1, (q) => { for (const [a, o] of L) { o.scale.setScalar(Math.max(.01, .34 * (1 - q))); a.nod = S(q * PI * 6) * .1; } }]; for (const [a, o] of L) { g.scene.remove(o); this.hearts(a.x, 1.2, a.z + .2, 6); } yield [this.say("Yum! Thank you! Merry Christmas!"), (q) => { for (const a of all) { a.arms = .6 + S(q * 20) * .5; a.hop = Math.abs(S(q * PI * 4)) * .12; } }]; }
+    if (treat) { const L = all.map((a) => { const o = makeThing("gingerman", "#c98446"); o.traverse((m) => { if (m.isMesh) m.geometry = m.geometry.clone(); }); o.scale.setScalar(.34); g.scene.add(o); return [a, o]; }); /* it comes into their paws, and goes up to the mouth three times: open wide, bite, chew */
+      const held = (a, h) => { const r = a.o.rotation.y; return new T.Vector3(a.x + S(r) * (.36 + h * .03), .4 + h * .2, a.z + Math.cos(r) * (.36 + h * .03)); }, eat = L.map(([, o]) => nibbles(g, o, "#c98446"));
+      yield [1, (q) => { for (const [a, o] of L) { const e = ease(q), h = held(a, 0); o.position.set(kx + (h.x - kx) * e, .7 + (h.y - .7) * e + S(q * PI) * .4, kz + .2 + (h.z - kz - .2) * e); o.rotation.y = q * PI * 2 + a.o.rotation.y; a.reach = .01 + 1.1 * e; } }];
+      for (let i = 0; i < 3; i++) { yield [.45, (q) => { for (const [a, o] of L) { o.position.copy(held(a, ease(q))); a.reach = 1.1 + .8 * ease(q); a.nod = 0; } }]; eat.forEach((f) => f()); yield [.65, (q) => { for (const [a, o] of L) { const e = 1 - Math.min(1, q * 1.6); if (i < 2) o.position.copy(held(a, e)); a.reach = 1.1 + .8 * e; a.nod = S(q * PI * 6) * .07; } }]; }
+      for (const [a] of L) a.reach = 0; for (const [a, o] of L) { if (o.parent) { g.scene.remove(o); o.traverse((m) => m.isMesh && m.geometry.dispose()); } this.hearts(a.x, 1.2, a.z + .2, 6); } yield [this.say("Yum! Thank you! Merry Christmas!"), (q) => { for (const a of all) { a.arms = .6 + S(q * 20) * .5; a.hop = Math.abs(S(q * PI * 4)) * .12; } }]; }
     else yield [this.say("Bye bye! Merry Christmas!"), (q) => { for (const a of all) { a.arms = .9 + S(q * 22) * .5; } this.kid.tilt = S(q * 18) * .08; }];
     for (const a of all) Object.assign(a, {arms: 0, hop: 0}); this.kid.tilt = 0; this.look(-1.2, kz + 1, 6, 3.4); yield* this.go(all, 2.6, {to: [[-7.4, 3.4], [-7.6, 4.1]], pad: 1}); for (const a of all) this.gone(a); this.two = [];
     if (!this.busA) { this.bus = makeBus(); g.scene.add(this.bus); this.busA = this.actor(this.bus, 9.5, 2.9, "bus"); } const b = this.busA; b.o.visible = true; b.x = 9.5; b.z = 2.9; b.face = PI; this.look(1.1, 2.6, 6.8, 3.6); g.shine(); this.tone(392, .2, 0, "square", .03); this.tone(523, .3, .22, "square", .03); this.say("Here's the snow bus! Everyone is home!"); yield* this.go([b], 2.4, {to: [[3.1, 2.7]], ease: 1}); g.shine();

@@ -93,7 +93,7 @@ export class Shop {
   run(secs, fn) { return new Promise((res) => { this.jobs.add({t: 0, secs, fn, res, seq: this.seq}); }); }
   wait(secs) { return this.run(secs, null); }
   stopJobs() { this.seq++; this.jobs.clear(); }
-  runJobs(dt) { for (const j of [...this.jobs]) { if (j.seq !== this.seq) { this.jobs.delete(j); continue; } j.t += dt; const k = Math.min(1, j.t / j.secs); if (j.fn) j.fn(smooth(k), k); if (k >= 1) { this.jobs.delete(j); j.res(); } } }
+  runJobs(dt) { for (const j of [...this.jobs]) { if (j.seq !== this.seq) { this.jobs.delete(j); continue; } j.t += dt; const k = Math.min(1, j.t / j.secs); let bad = false; if (j.fn) try { j.fn(smooth(k), k); } catch (e) { bad = true; setTimeout(() => { throw e; }); } if (k >= 1 || bad) { this.jobs.delete(j); j.res(); } } }
   say(t, quiet) { const s = this.q(".ws-say"); if (!t) return s.classList.add("off"); s.textContent = t; s.classList.remove("off"); clearTimeout(this.sayT); this.timers.delete(this.sayT); this.sayT = this.after(() => s.classList.add("off"), 3200 + t.length * 80); if (!quiet) Promise.resolve(this.kit.speak(t)).catch(() => {}); }
   hush() { this.kit.hush && this.kit.hush(); }
 

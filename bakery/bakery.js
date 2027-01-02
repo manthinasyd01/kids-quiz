@@ -122,7 +122,7 @@ function begin(api) {
   resize();
   st.start((dt) => {
     if (!root.isConnected || (api.alive && !api.alive())) return close();
-    for (const k of [...g.tw]) { if (!g.tw.includes(k)) continue; k.t += dt; if (k.t < 0) continue; if (k.d) { const q = Math.min(1, k.t / k.d); k.fn && k.fn(q); if (q < 1) continue; } const i = g.tw.indexOf(k); if (i >= 0) g.tw.splice(i, 1); k.done && k.done(); if (g.over) return; }
+    for (const k of [...g.tw]) { if (!g.tw.includes(k)) continue; k.t += dt; if (k.t < 0) continue; if (k.d) { const q = Math.min(1, k.t / k.d); let bad = false; if (k.fn) try { k.fn(q); } catch (e) { bad = true; setTimeout(() => { throw e; }); } if (q < 1 && !bad) continue; } const i = g.tw.indexOf(k); if (i >= 0) g.tw.splice(i, 1); k.done && k.done(); if (g.over) return; }
     g.place.step(dt); g.bits.step(dt); g.puffs.step(dt); const f = g.calm ? 1 : 1 - Math.exp(-dt * g.speed); if (g.eyeTo) { g.eye.lerp(g.eyeTo, f); g.at.lerp(g.atTo, f); } g.cam.position.copy(g.eye); g.cam.lookAt(g.at);
     g.idle += dt; if (popT > 0 && (popT -= dt) <= 0) pop.hidden = true; if (g.idle > 4.5 && finger === null) { tipAt -= dt; if (hand.hidden || tipAt <= 0) { tipAt = 1.8; g.point(); } }
   });

@@ -9,19 +9,20 @@ export const tint = (c, to, k) => "#" + new T.Color(c).lerp(new T.Color(to), k).
 /* the same numbers every time, so a pattern of seeds never jumps about */
 export const seeded = (n) => () => { n = (n * 16807) % 2147483647; return n / 2147483647; };
 
-/* joins everything in a group that never moves, so an older iPad draws it in a few goes instead of hundreds */
+/* joins everything in a group that never moves, so an older iPad draws it in a few goes instead of hundreds. It keeps a note of where each part went (parts: first point, how many, is it a plate or a cup, which piece of several), so that eat/eat.js can take food away bit by bit */
+const pieceOf = (o, top) => { while (o && o !== top) { if (o.userData.piece) return o.userData.piece; o = o.parent; } return 0; };
 export function bake(group) {
   group.updateMatrixWorld(true); const inv = group.matrixWorld.clone().invert(), sets = new Map(), m4 = new T.Matrix4(), v = new T.Vector3(), out = new T.Group(); out.position.copy(group.position); out.quaternion.copy(group.quaternion); out.scale.copy(group.scale);
   group.traverse((o) => { if (!o.isMesh || !o.visible) return; const k = o.material.uuid + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0); if (!sets.has(k)) sets.set(k, []); sets.get(k).push(o); });
   for (const list of sets.values()) {
-    const P = [], N = [], U = [], I = []; let base = 0;
+    const P = [], N = [], U = [], I = [], parts = []; let base = 0;
     for (const o of list) {
       const g = o.geometry, p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv; m4.multiplyMatrices(inv, o.matrixWorld); const nm = m4.clone().invert().transpose(), flip = m4.determinant() < 0;
       for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m4); P.push(v.x, v.y, v.z); v.fromBufferAttribute(n, i).transformDirection(nm); N.push(v.x, v.y, v.z); if (u) U.push(u.getX(i), u.getY(i)); else U.push(0, 0); }
       const c = g.index ? g.index.count : p.count; for (let i = 0; i < c; i += 3) { const a = g.index ? g.index.getX(i) : i, b = g.index ? g.index.getX(i + 1) : i + 1, d = g.index ? g.index.getX(i + 2) : i + 2; flip ? I.push(base + a, base + d, base + b) : I.push(base + a, base + b, base + d); }
-      base += p.count;
+      parts.push([base, p.count, o.userData.dish ? 1 : 0, pieceOf(o, group)]); base += p.count;
     }
-    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(N, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(U, 2)); g.setIndex(I);
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(N, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(U, 2)); g.setIndex(I); g.userData.parts = parts;
     const m = new T.Mesh(g, list[0].material); m.castShadow = list[0].castShadow; m.receiveShadow = list[0].receiveShadow; out.add(m);
   }
   group.traverse((o) => o.geometry && o.geometry.dispose()); return out;

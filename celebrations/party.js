@@ -63,7 +63,7 @@ class Party {
   tidyArt() { const used = new Set(); for (const k in this.p.d) for (const s of ["o", "i"]) for (const it of this.p.d[k][s] || []) if (it[8]) used.add(it[8]); for (const [, j] of this.past) for (const id of Object.keys(this.p.a)) if (j.includes(`"${id}"`)) used.add(id); for (const id of Object.keys(this.p.a)) if (!used.has(id)) delete this.p.a[id]; }
 
   /* ---------- building the scene */
-  clear() { for (const it of this.items) this.drop(it); this.items = []; this.live.clear(); this.tw = []; if (this.bg) this.bg.dispose(); this.bg = null; release2(this.scene); this.scene = null; }
+  clear() { for (const it of this.items) this.drop(it); this.items.forEach((it) => it.mine && it.mine.forEach((x) => x.dispose())); this.items = []; this.live.clear(); this.tw = []; if (this.bg) this.bg.dispose(); this.bg = null; release2(this.scene); this.scene = null; }
   build() {
     if (this.scene) this.clear(); this.pickNone(); const s = this.scene = this.st.scene = new T.Scene(), sky = this.sky(), space = HOMES[this.p.h].space && this.place === "o", inn = this.place === "i", shop = this.place === "s", night = shop ? false : !!(sky.night || (space && !sky.sun)) , dusk = !!sky.dusk && !shop;
     this.night = night; const top = shop ? "#ffe9c8" : space ? "#0b0f2e" : sky.top, bot = shop ? "#ffe9c8" : space ? "#3a3470" : sky.bot;
@@ -128,7 +128,7 @@ class Party {
   frame(dt) {
     if (!this.alive()) { if (now === this && !this.kit.alive()) close(); return; } this.t += dt; const t = this.t, c = this.camera, to = this.cam.to;
     if (!this.cam.pos) { this.cam.pos = to.pos.clone(); this.cam.look = to.look.clone(); } else { const k = this.calm ? 1 : 1 - Math.exp(-dt * (this.eve ? 3.2 : 9)); this.cam.pos.lerp(to.pos, k); this.cam.look.lerp(to.look, k); } c.position.copy(this.cam.pos); c.lookAt(this.cam.look); c.updateMatrixWorld();
-    for (const w of [...this.tw]) { w.t += dt; if (w.t < 0) continue; const q = Math.min(1, w.t / w.len); w.fn && w.fn(q, dt); if (q >= 1) { this.tw.splice(this.tw.indexOf(w), 1); w.done && w.done(); } }
+    for (const w of [...this.tw]) { if (!this.tw.includes(w)) continue; w.t += dt; if (w.t < 0) continue; const q = Math.min(1, w.t / w.len); let bad = false; if (w.fn) try { w.fn(q, dt); } catch (e) { bad = true; setTimeout(() => { throw e; }); } if (q >= 1 || bad) { this.tw.splice(this.tw.indexOf(w), 1); w.done && w.done(); } }
     for (const it of this.items) if (it.id.startsWith("who:")) { const b = it.parts.body; if (b) { it.o.rotation.y = Math.atan2(c.position.x - it.o.position.x, c.position.z - it.o.position.z); if (!this.calm && !it.busy) { b.rotation.z = Math.sin(t * 1.5 + it.o.position.x * 3) * .02; b.scale.y = 1 + Math.sin(t * 1.9 + it.o.position.x) * .008; } } }
     if (!this.calm) { for (const it of this.live) if (!it.busy) IDLE[it.id](it, t, dt); if (this.trim && this.trim[0]) { const k = 1 + .08 * Math.sin(t * .9); this.halos.bright((this.night ? 1 : this.sky().dusk ? .75 : .45) * k); } if (this.clouds) for (const q of this.clouds) { q.position.x += dt * .18; if (q.position.x > 26) q.position.x = -26; } this.weather(dt); }
     if (this.showing) { this.showing.t += dt; this.showing.fn(this, this.showing.t, dt); if (this.showing.t > this.showing.len) this.showing = null; } this.shopStep && this.place === "s" && this.shopStep(dt);

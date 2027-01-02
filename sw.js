@@ -4,7 +4,7 @@
   When online it always gets the newest version first (never a stale browser copy), then falls back to the saved copy.
   After changing the list of files, bump VERSION so devices refresh their saved copy.
 */
-const VERSION = "kqh-v20";
+const VERSION = "kqh-v21";
 // needed to open the game: saved while it installs. If one of these is missing, nothing is saved, so check the list after renaming a file.
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "icon-512.png", "characters.js", "ease.js", "fonts/fredoka-latin-500-normal.woff2",
@@ -23,13 +23,15 @@ const PLACES = [
   "airport/scoops.js", "airport/suitcase.js", "animals/animals.css", "animals/animals.js", "animals/beasts.js", "animals/foods.js",
   "animals/places.js", "animals/sculpt.js", "bakery/bakery.css", "bakery/bakery.js", "bakery/bakes.js", "bakery/bench.js", "bakery/clay.js",
   "bakery/puff.js", "bakery/shop.js", "ballroom/ballroom.css", "ballroom/ballroom.js", "ballroom/cake.js", "ballroom/dance.js", "ballroom/guests.js",
-  "ballroom/lines.js", "ballroom/music.js", "ballroom/pics.js", "ballroom/plume.js", "ballroom/room.js", "candles/art.js", "candles/candles.css",
+  "ballroom/lines.js", "ballroom/music.js", "ballroom/pics.js", "ballroom/plume.js", "ballroom/room.js",
+  "bottles/art.js", "bottles/bottles.css", "bottles/bottles.js", "candles/art.js", "candles/candles.css",
   "candles/folk.js", "candles/home.js", "candles/shop.js", "celebrations/build.js", "celebrations/eve.js", "celebrations/fun.js",
-  "celebrations/gifts.js", "celebrations/houses.js", "celebrations/modes.js", "celebrations/party.css", "celebrations/party.js",
+  "celebrations/gifts.js", "celebrations/houses.js", "celebrations/modes.js", "celebrations/munch.js", "celebrations/party.css", "celebrations/party.js",
   "celebrations/things.js", "cooking/buffet.js", "cooking/burger.js", "cooking/cake.js", "cooking/carnival.js", "cooking/chicken.js",
   "cooking/cook.css", "cooking/cook.js", "cooking/diner.js", "cooking/drinks.js", "cooking/foods.js", "cooking/guest.js", "cooking/make.js",
   "cooking/menu.js", "cooking/person.js", "cooking/pizza.js", "cooking/place.js", "cooking/room.js", "cooking/tables.js", "dressup/cloth.js",
-  "dressup/dressup.css", "dressup/dressup.js", "dressup/people.js", "dressup/worlds.js", "family/family.css", "family/family.js", "family/sleep.js",
+  "dressup/dressup.css", "dressup/dressup.js", "dressup/people.js", "dressup/worlds.js", "eat/eat.js", "eat/flat.js", "eat/food3.js", "eat/how.js", "eat/shots.js",
+  "family/family.css", "family/family.js", "family/sleep.js",
   "furniture/furniture.css", "furniture/home.js", "furniture/pieces.js", "furniture/shop.js", "garden/garden.css", "garden/garden.js",
   "garden/plants.js", "garden/scene.js", "houses/build.js", "houses/folk.js", "houses/fridge.js", "houses/home.css", "houses/home.js",
   "houses/rooms.js", "library/art.js", "library/books.js", "library/books/berry.js", "library/books/bun.js", "library/books/case.js",

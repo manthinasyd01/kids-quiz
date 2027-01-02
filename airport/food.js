@@ -2,6 +2,7 @@
 import {T, PI, ease, pick, RAINBOW} from "./parts.js";
 import {findFood, foodById, foodModel, suggest, SHAPES_UP, TOPS_UP} from "../cooking/foods.js";
 import {ICON} from "./airport.js";
+import {dine} from "../eat/eat.js";
 export {foodById, foodModel};
 /* a food is an id from the big list, or our own: {name, kind, cols} */
 export const foodOf = (f) => typeof f === "string" ? {food: foodById(f), name: (foodById(f) || {}).name || f} : {food: f, name: f.name};
@@ -37,8 +38,9 @@ export function typeFood(a, title, done) {
     ask();
   }, "Back");
 }
-/* food flies from `from` to `to`, and `w` (a walker) eats it bite by bite. how: "yum" or "yuck" */
-export function feed(sc, w, model, from, to, size, {done, bites = 5, each, wait = .5} = {}) {
-  const a = sc.a; w.busy = true; model.scale.setScalar(size); model.position.copy(from); sc.scene.add(model); a.snd.swoosh();
-  a.tween(.8, (t) => { model.position.lerpVectors(from, to, ease(t)); model.position.y += Math.sin(t * PI) * .35; }, () => { a.snd.tap(); w.f.face.happy(1); let n = 0; const bite = () => { if (sc.over || !model.parent) return; n++; w.chew = .55; w.f.face.look.set(0, -.6); a.snd.hiss(.08, 1400, .1); a.burst(to.clone().add(new T.Vector3(0, .12, 0)), 4, ["#e9b45e", "#d98a2b", "#fff3d2"], {k: .4}); each && each(n); model.scale.setScalar(size * (1 - n / (bites + .8))); if (n < bites) a.after(.75, bite); else a.after(.6, () => { model.removeFromParent(); model.traverse((o) => o.geometry && o.geometry.dispose()); w.busy = false; w.f.face.look.set(0, 0); done && done(); }); }; a.after(wait, bite); });
+/* food goes from `from` to `to`, the place in front of `w` (a walker), who eats it bite by bite with whatever suits it (eat/eat.js) */
+export function feed(sc, w, model, from, to, size, {done, bites = 4, wait = .4} = {}) {
+  const a = sc.a, bin = () => { model.removeFromParent(); model.traverse((o) => o.geometry && o.geometry.dispose()); }; w.busy = true; model.scale.setScalar(size); model.position.copy(from); sc.scene.add(model); a.snd.swoosh();
+  a.tween(.8, (t) => { model.position.lerpVectors(from, to, ease(t)); model.position.y += Math.sin(t * PI) * .35; }, () => { a.snd.tap(); w.f.face.happy(1); a.after(wait, () => { if (sc.over || !model.parent) return;
+    dine(w.f, model, {scene: sc.scene, calm: a.calm, bites, alive: () => !sc.over, onPick: () => a.snd.tap(), onSip: () => a.snd.hiss(.14, 520, .07), onBite: (i, m) => { a.snd.hiss(.08, 1400, .1); if (w.f.meal && w.f.meal.how.mode !== "drink") a.burst(m, 4, ["#e9b45e", "#d98a2b", "#fff3d2"], {k: .4}); }, onDone: () => { bin(); w.busy = false; done && done(); }}); }); });
 }

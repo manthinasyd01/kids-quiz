@@ -1,4 +1,4 @@
-/* My house: the fridge. Type any food and it pops up; pick it for the fridge; tap it to put it in the room; drop it on someone and they eat it.
+/* My house: the fridge. Type any food and it pops up; pick it for the fridge; tap it to put it in the room; drop it on someone, or tap it, and they eat it with their own hands, bite by bite.
    The foods, the forgiving finder and the 3D pictures come from cooking/foods.js, which is only fetched when a fridge is opened or there's food in the room.
    The fridge never runs out and nothing goes off. It's one fridge for all the child's houses: S.fridge = [{i: food id, n: name, l?: look} | {m: {name, shape, c, c2, tops}} | {e: emoji, n}]. Nothing typed leaves the device. */
 (() => {
@@ -14,7 +14,7 @@ const fromFind = (r) => { if (r.mine) return {m: {...r.mine, tops: [...(r.mine.t
 const BIG = {giant: 1.450, big: 1.250, tiny: .55, small: .75, mini: .6, baby: .65};
 
 // ------------------------------------------------------------------ pictures: 3D foods, photographed once each and kept while the game is open
-const shots = {}, wait = []; let stage = null, box = null, busy = 0, rest = 0;
+const shots = {}, wait = [], drop = () => { wait.splice(0).forEach((f) => f.ok && f.ok(null)); }; let stage = null, box = null, busy = 0, rest = 0;
 const PLATE = `<ellipse cx="24" cy="36" rx="20" ry="7" fill="#dfe5f2"/><ellipse cx="24" cy="34.500" rx="20" ry="7" fill="#fff"/><ellipse cx="24" cy="34.500" rx="13" ry="4" fill="#eef1f8"/>`;
 /* without 3D, or before the photo is ready: a plate, with the nearest little picture on it */
 function flat(f) { const e = f.e || H.emojiFor(nameOf(f)), c = K.okCol(f.m ? f.m.c === "rainbow" ? "#ff8fd0" : f.m.c : f.l && f.l.tint, "#ffb03a"); return `<svg viewBox="0 0 48 48" aria-hidden="true">${PLATE}${e ? `<text x="24" y="33" font-size="27" text-anchor="middle">${e}</text>` : `<path d="M10 34a14 15 0 0 1 28 0q-14 6-28 0Z" fill="${c}"/><path d="M15 26q3-6 9-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`}</svg>`; }
@@ -26,28 +26,48 @@ function snap() {
   foods().then(async () => {
     if (!stage && !dead) { const m = await (H.stageFrom ? H.stageFrom() : import("../3d/stage.js")); if (!m.canDo3D()) dead = true; else { box = document.createElement("div"); box.style.cssText = "position:fixed;left:-900px;top:0;width:150px;height:150px;overflow:hidden"; document.body.append(box); stage = new m.Stage(box, {calm: true, onLost: () => { dead = true; }}); } }
   }).catch(() => { dead = true; }).then(function step() {
-    if (!$("v-house") || !kit().here()) { wait.length = 0; busy = 0; end(); return; }
+    if (!$("v-house") || !kit().here()) { drop(); busy = 0; end(); return; }
     const f = wait.shift(); if (!f) { busy = 0; rest = setTimeout(end, 4000); return; }
+    if (f.eat) { const food = f.eat.m || F.foodById(f.eat.i); if (dead || !food) { f.ok(null); return setTimeout(step, 0); } (H.eatFrom ? H.eatFrom() : import("../eat/shots.js")).then((m) => { const g = m.eatSteps(stage, () => F.foodModel(food, {...(f.eat.l || {}), size: 0}), food), on = () => { if (!stage) { f.ok(null); return step(); } try { const r = g.next(); if (r.done) { f.ok(r.value); setTimeout(step, 24); } else setTimeout(on, 8); } catch (e) { f.ok(null); setTimeout(step, 24); } }; on(); }).catch(() => { f.ok(null); step(); }); return; }
     if (!dead) try { const food = f.m || F.foodById(f.i); if (food) { const g = F.foodModel(food, {...(f.l || {}), size: 0}); shots[keyOf(f)] = stage.shot(g, [.62, -.35, 0], 150); g.traverse((o) => o.geometry && o.geometry.dispose()); } } catch (e) { dead = true; }
     fill(f); setTimeout(step, 24);
   });
 }
 /* the 3D goes away as soon as the photos are taken, so the older iPad has its memory back */
 function end() { clearTimeout(rest); if (stage) { try { stage.end(); } catch (e) {} } if (box) box.remove(); stage = box = null; }
-H.LEAVE.push(() => { wait.length = 0; end(); if (dead && F) dead = false; });
+H.LEAVE.push(() => { drop(); end(); if (dead && F) dead = false; });
 
 // ------------------------------------------------------------------ food in the room
 const MUNCH = ["Yum!", "Nom nom nom!", "Delicious!", "More, please!", "Mmm, tasty!"];
 const biteLook = (t) => { const s = t.v || 0; return `<span class="hbite b${Math.min(2, s)}">${pic(t.fd)}</span>`; };
 const relook = (t) => { const el = kit().elOf(t); if (el) el.querySelector(".tk").innerHTML = biteLook(t); };
-function bite(t, eater) {
-  const k = kit(), st = $("stage"); t.v = (t.v || 0) + 1; [190, 160].forEach((f, i) => k.tone(f, .06, i * .09, "square", .05)); if (eater) k.fx(eater, "hop");
+function bite1(t, who, end) {
+  const k = kit(), st = $("stage"); t.v = (t.v || 0) + 1; [190, 160].forEach((f, i) => k.tone(f, .06, i * .09, "square", .05)); if (who) k.fx(who, "hop");
   if (t.v < 3) { relook(t); k.fx(t, "wob"); k.pops(st, t.x, t.y - 7, ["✨"]); k.save(); return false; }
-  const l = k.roomList(), i = l.indexOf(t); if (i >= 0) l.splice(i, 1); k.unselect(); k.renderStage(); k.pops(st, t.x, t.y - 6, ["😋"]); k.sayBubble(eater || t, eater ? H.pick([...MUNCH, `I love ${nameOf(t.fd).toLowerCase()}!`]) : "All gone! Yum!"); k.save(); return true;
+  finish(t, who, end); return true;
 }
-const feed = (c, t) => { const k = kit(); if (c.z) return false; k.sayBubble(c, H.pick(["For me? Thank you!", "Ooh, " + nameOf(t.fd).toLowerCase() + "!"])); const go = () => { if (k.roomList().includes(t) && k.roomList().includes(c) && !bite(t, c)) H.later(go, k.calm ? 200 : 520); }; H.later(go, 600); return true; };
+function finish(t, who, end) {
+  const k = kit(), st = $("stage"), l = k.roomList(), i = l.indexOf(t); if (i >= 0) l.splice(i, 1); k.unselect(); k.renderStage(); if (end) end(); else { if (who) k.fx(who, "hop"); k.pops(st, who ? who.x : t.x, (who || t).y - (who ? 12 : 6), ["😋"]); k.sayBubble(who || t, who ? H.pick([...MUNCH, `I love ${nameOf(t.fd).toLowerCase()}!`]) : "All gone! Yum!"); } k.save();
+}
+const feed = (c, t) => { if (c.z || !t.fd) return false; if (!eaten.has(t) && !eater.has(c)) kit().sayBubble(c, H.pick(["For me? Thank you!", "Ooh, " + nameOf(t.fd).toLowerCase() + "!"])); return dine(c, t, (svg, o) => window.KQEat && window.KQEat.flat && window.KQEat.flat(svg, o)); };
+/* someone eats it properly: it's in front of them on a plate or in a cup, their own hand picks it up with what suits it, and each bite goes to their mouth (eat/flat.js, with photos from eat/shots.js) */
+const eater = new WeakMap(), eaten = new WeakSet(), sets = new Map();   // eater: who is busy with what, and what they get next. eaten: foods somebody has already started on
+function eatPics(f) { const q = keyOf(f); if (sets.has(q)) return Promise.resolve(sets.get(q)); if (f.e || dead) return Promise.resolve(null); return new Promise((ok) => { wait.unshift({eat: f, ok}); snap(); }).then((p) => { if (p) { if (sets.size > 9) sets.delete(sets.keys().next().value); sets.set(q, p); } return p; }); }
+const plain = (f) => { const e = f.e || H.emojiFor(nameOf(f)), c = K.okCol(f.m ? f.m.c === "rainbow" ? "#ff8fd0" : f.m.c : f.l && f.l.tint, "#ffb03a"); return `<svg viewBox="0 0 100 100">${e ? `<text x="50" y="80" font-size="80" text-anchor="middle">${e}</text>` : `<path d="M10 80a40 44 0 0 1 80 0q-40 16-80 0Z" fill="${c}"/>`}</svg>`; };
+const glass = (f, i) => `<svg viewBox="0 0 100 100"><path d="M28 14H72L66 94H34Z" fill="#e8f3ff" stroke="#b9c9e4" stroke-width="2.500" stroke-linejoin="round"/>${i > 2 ? "" : `<path d="M${30 + i * 1.600} ${28 + i * 20}H${70 - i * 1.600}L64.500 91H35.500Z" fill="${K.okCol(f.m ? f.m.c : f.l && f.l.tint, {milk: "#ffffff", water: "#bfe6ff", "orange-juice": "#ffa62b"}[f.i] || "#ffb45e")}"/>`}</svg>`;
+const meal = (f, pics, v) => { const food = f.m || (F && f.i && F.foodById(f.i)) || nameOf(f), sip = window.KQEat && window.KQEat.how && window.KQEat.how(food).mode === "drink"; return {food, ...(pics ? {pics, how: pics.how, straw: pics.straw} : sip ? {arts: [0, 1, 2, 3].map((i) => glass(f, i)), art: glass(f, 0), lip: [50, 14]} : {art: plain(f)}), part: (v || 0) / 3, calm: kit().calm}; };
+const nom = (t, i, n) => { t.v = Math.min(3, i + 1 >= n ? 3 : Math.max(1, Math.round((i + 1) * 3 / n))); [190, 160].forEach((f, j) => kit().tone(f, .06, j * .09, "square", .05)); kit().save(); };
+/* c eats t. go(svg, meal options) starts the drawing's own way of eating and gives it back, or nothing when it can't */
+function dine(c, t, go, end) {
+  const q = eater.get(c); if (eaten.has(t)) return true; eaten.add(t); if (q) { q.push([t, go, end]); return true; } eater.set(c, []);
+  const over = () => { if (!kit()) return; const l = eater.get(c) || []; eater.delete(c); eaten.delete(t); const x = l.shift(); if (x) { eaten.delete(x[0]); dine(c, ...x); l.forEach((y) => { eaten.delete(y[0]); dine(c, ...y); }); } }, both = () => { if (!$("stage") || !kit().here()) return false; const l = kit().roomList(); return l.includes(t) && l.includes(c); };
+  let tries = 0; const run = (pics) => { if (!both()) return over(); const el = kit().elOf(c), dish = kit().elOf(t), svg = el && el.querySelector(".tk svg"), o = meal(t.fd, pics, t.v), bite = (i, last, n) => nom(t, i, n); if (dish) dish.style.visibility = "hidden";
+    const done = () => { if (dish) dish.style.visibility = ""; if (!both()) return over(); if (t.v >= 3) { over(); return finish(t, c, end); } if (++tries > 9) return over(); setTimeout(() => run(pics), 60); };
+    if (!svg || !go(svg, {...o, onBite: bite, onSip: bite, onDone: done})) { if (dish) dish.style.visibility = ""; over(); const old = () => { if (both() && !bite1(t, c, end)) H.later(old, 520); }; old(); } };
+  Promise.all([eatPics(t.fd).catch(() => null), new Promise((ok) => setTimeout(ok, 600))]).then(([p]) => run(p)); return true;
+}
 const near = (t, ok) => kit().roomList().filter((o) => o !== t && ok(o) && Math.hypot(o.x - t.x, (o.y - t.y) * .75) < 14)[0];
-H.KINDS.food = {look: (t) => t.fd ? biteLook(t) : "", name: (t) => t.fd ? nameOf(t.fd) : "", react: (t) => { bite(t); }, settled: (t) => { const c = near(t, (o) => kit().isChar(o.id) && !o.z); return c ? feed(c, t) : false; }};
+H.KINDS.food = {look: (t) => t.fd ? biteLook(t) : "", name: (t) => t.fd ? nameOf(t.fd) : "", react: (t) => { if (eaten.has(t)) return; const l = kit().roomList().filter((o) => kit().isChar(o.id) && !o.z).map((o) => [Math.hypot(o.x - t.x, (o.y - t.y) * .75) + (eater.has(o) ? 20 : 0), o]).filter(([d]) => d < 45).sort((a, b) => a[0] - b[0]); if (!l.length || !feed(l[0][1], t)) bite1(t); }, settled: (t) => { const c = near(t, (o) => kit().isChar(o.id) && !o.z); return c ? feed(c, t) : false; }};
 H.SETTLED.push((t) => { if (!kit().isChar(t.id)) return false; const f = near(t, (o) => o.id === "food" && o.fd); return f ? feed(t, f) : false; });
 /* put a food in the room. Returns the thing, or null when the room is full */
 function serve(f, x = 30 + Math.random() * 40, y = 70 + Math.random() * 16) { const k = kit(); if (!k.addToRoom("food", x, y)) return null; const t = k.roomList().slice(-1)[0]; t.fd = JSON.parse(JSON.stringify(f)); t.s = Math.max(.7, Math.min(1.6, f.l && f.l.size || 1)); k.unselect(); k.save(); return t; }
@@ -82,7 +102,7 @@ function panel(b) {
   };
   $("fType").onsubmit = (e) => { e.preventDefault(); $("fWord").blur(); foods().then(() => { if (alive()) { look(true); if (found.length) kit().tone(880, .12); } }).catch(lost); };
   $("fWord").oninput = () => { if (F) look(false); }; const lost = () => { if (alive()) tell("The foods didn't open. Check the internet, then try again."); };
-  foods().then(() => { if (!alive()) return; const seg = () => { $("fSeg").innerHTML = F.GROUPS.map(([id, n]) => `<button type="button" data-g="${id}" aria-pressed="${grp === id}">${esc(n)}</button>`).join(""); $("fSeg").querySelectorAll("[data-g]").forEach((x) => x.onclick = () => { grp = grp === x.dataset.g ? "" : x.dataset.g; wait.length = 0; seg(); }); const list = grp ? F.FOODS.filter((f) => f.grp === grp).map((f) => ({i: f.id, n: f.name})) : []; $("fMore").innerHTML = list.map((f, i) => btn(f, i, "more", `<i class="hadd">+ Fridge</i>`)).join(""); $("fMore").querySelectorAll("[data-more]").forEach((x) => x.onclick = () => take(list[+x.dataset.more])); };
+  foods().then(() => { if (!alive()) return; const seg = () => { $("fSeg").innerHTML = F.GROUPS.map(([id, n]) => `<button type="button" data-g="${id}" aria-pressed="${grp === id}">${esc(n)}</button>`).join(""); $("fSeg").querySelectorAll("[data-g]").forEach((x) => x.onclick = () => { grp = grp === x.dataset.g ? "" : x.dataset.g; wait.splice(0, wait.length, ...wait.filter((w) => w.eat)); seg(); }); const list = grp ? F.FOODS.filter((f) => f.grp === grp).map((f) => ({i: f.id, n: f.name})) : []; $("fMore").innerHTML = list.map((f, i) => btn(f, i, "more", `<i class="hadd">+ Fridge</i>`)).join(""); $("fMore").querySelectorAll("[data-more]").forEach((x) => x.onclick = () => take(list[+x.dataset.more])); };
     seg(); if (typed) look(false); }).catch(lost);
 }
 /* a food the game doesn't know: the child says what it's like */
@@ -97,5 +117,5 @@ function invent(b, m0) {
 const {R, C, E, L} = T;
 H.PARTS.push({id: "fridge", n: "Fridge", art: () => `<svg viewBox="0 0 48 48" aria-hidden="true">${R(11, 4, 26, 40, "#9be3dc", 5) + L("M11 18H37", "none", "#5fb8b0", 2) + R(31, 9, 3, 6, "#fff", 1.500) + R(31, 22, 3, 12, "#fff", 1.500) + C(20, 28, 5, "#ff5c5c") + L("M20 23q1-4 4-4", "none", "#3f8f3a", 2) + R(14, 43, 5, 3, "#5b6470", 1) + R(29, 43, 5, 3, "#5b6470", 1)}</svg>`, panel});
 H.HOOK.fridge = ({snd}) => { snd("chime"); note = note || "What's in the fridge?"; H.show("fridge"); };
-Object.assign(H, {fridge: {list: fridge, stock, serve, pic, nameOf, foods, find: (t) => foods().then(() => { const r = F.findFood(t, made()); return r.ok ? fromFind(r) : null; })}});
+Object.assign(H, {fridge: {dine, list: fridge, stock, serve, pic, nameOf, foods, find: (t) => foods().then(() => { const r = F.findFood(t, made()); return r.ok ? fromFind(r) : null; })}});
 })();

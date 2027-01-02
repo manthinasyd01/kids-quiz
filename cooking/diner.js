@@ -118,9 +118,9 @@ export class Diner extends Place {
     g.tray([{id: "give", label: "Give it", big: true, icon: this.pic(w), tap: () => this.give()}]); g.say(`Give it to ${this.who}! Tap the food.`); this.touch = (x, y) => { if (touched(g, x, y, [this.food, this.guest && this.guest.root])) this.give(); };
   }
   give() {
-    const g = this.g, G = this.guest, w = this.want, n = this.title(w), nm = this.who; if (this.given) return; this.given = true; g.tray([]); g.idle = -99; g.busyFor(5); g.snd.swoosh(); g.tick(1); const f = this.food; if (G) G.eat(f, this.scene, null, .35);
-    g.after(1.7, () => { if (G) G.happy(2.6); g.snd.tada(); g.burst(new T.Vector3(0, 3, -2.2), 34); g.say(`Yum! ${nm} loves ${w.mine ? n : "the " + n.toLowerCase()}!`); });
-    g.after(4.0, () => { g.order(null); this.done = true; g.idle = 0; g.tray([{id: "next", label: "Next customer", big: true, icon: this.pics.ask, tap: () => super.go(0)}, {id: "more", label: `More for ${nm}`, big: true, icon: this.pics.food, tap: () => { this.done = false; this.want = null; super.go(0); }}, {id: "again", label: "Make it again", icon: this.pic(w), tap: () => { this.done = false; this.take(w); }}]); });
+    const g = this.g, G = this.guest, w = this.want, n = this.title(w), nm = this.who; if (this.given) return; this.given = true; g.tray([]); g.idle = -99; g.busyFor(12); g.snd.swoosh(); g.tick(1); const f = this.food, here = () => !this.over && this.given && this.guest === G; g.view([0, 1.62, -2.4], [0, .3, 1], [4.4, 3.5]); if (G) G.eat(f, this.scene, () => here() && fin()); else g.after(1, () => here() && fin());
+    const fin = () => { if (G) G.happy(2.6); g.snd.tada(); g.burst(new T.Vector3(0, 3, -2.2), 34); g.say(`Yum! ${nm} loves ${w.mine ? n : "the " + n.toLowerCase()}!`);
+    g.after(1.8, () => { if (!here()) return; g.order(null); this.done = true; g.idle = 0; g.tray([{id: "next", label: "Next customer", big: true, icon: this.pics.ask, tap: () => super.go(0)}, {id: "more", label: `More for ${nm}`, big: true, icon: this.pics.food, tap: () => { this.done = false; this.want = null; super.go(0); }}, {id: "again", label: "Make it again", icon: this.pic(w), tap: () => { this.done = false; this.take(w); }}]); }); };
   }
   leave() { this.g.mid(""); this.stirring = false; this.turn = null; this.g.snd.release(); }
   down(x, y) { this.touch && this.touch(x, y); }

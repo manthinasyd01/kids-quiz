@@ -14,8 +14,10 @@ export class Clay {
     const q = r && r.isQuaternion ? r : new T.Quaternion(); if (r && !r.isQuaternion) q.setFromEuler(new T.Euler(...r));
     this.l.push([geo, new T.Matrix4().compose(new T.Vector3(x, y, z), q, Array.isArray(s) ? new T.Vector3(...s) : new T.Vector3(s, s, s)), new T.Color(c || "#ffffff")]); return this;
   }
+  /* the last thing added is a plate or a stand, not food (for eat/food3.js) */
+  dish() { this.l.at(-1)[3] = 1; return this; }
   /* everything in another lump of clay, moved as one */
-  join(o, x = 0, y = 0, z = 0, s = 1, r = null) { const n = this.l.length; this.add(null, null, x, y, z, s, r); const m = this.l[n][1]; this.l.length = n; for (const [g, a, c] of o.l) this.l.push([g, m.clone().multiply(a), c]); return this; }
+  join(o, x = 0, y = 0, z = 0, s = 1, r = null) { const n = this.l.length; this.add(null, null, x, y, z, s, r); const m = this.l[n][1]; this.l.length = n; for (const [g, a, c, dish] of o.l) this.l.push([g, m.clone().multiply(a), c, dish]); return this; }
   geo() {
     let nv = 0, ni = 0; for (const [g] of this.l) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
     const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), C = new Float32Array(nv * 3), U = new Float32Array(nv * 2), I = new Uint32Array(ni), v = new T.Vector3(), nm = new T.Matrix4(); let b = 0, k = 0;
@@ -25,7 +27,8 @@ export class Clay {
       const q = g.index ? g.index.count : p.count; for (let i = 0; i < q; i += 3) { const A = g.index ? g.index.getX(i) : i, B = g.index ? g.index.getX(i + 1) : i + 1, D = g.index ? g.index.getX(i + 2) : i + 2; I[k++] = b + A; I[k++] = b + (flip ? D : B); I[k++] = b + (flip ? B : D); }
       b += p.count;
     }
-    const o = new T.BufferGeometry(); o.setAttribute("position", new T.BufferAttribute(P, 3)); o.setAttribute("normal", new T.BufferAttribute(N, 3)); o.setAttribute("color", new T.BufferAttribute(C, 3)); o.setAttribute("uv", new T.BufferAttribute(U, 2)); o.setIndex(new T.BufferAttribute(I, 1));
+    let at = 0; const parts = this.l.map(([g, , , dish]) => { const n = g.attributes.position.count; at += n; return [at - n, n, dish ? 1 : 0, 0]; });
+    const o = new T.BufferGeometry(); o.userData.parts = parts; o.setAttribute("position", new T.BufferAttribute(P, 3)); o.setAttribute("normal", new T.BufferAttribute(N, 3)); o.setAttribute("color", new T.BufferAttribute(C, 3)); o.setAttribute("uv", new T.BufferAttribute(U, 2)); o.setIndex(new T.BufferAttribute(I, 1));
     new Set(this.l.map((q) => q[0])).forEach((g) => { if (!g.keep) g.dispose(); }); return o;
   }
   mesh(m = paint(), shadow = true) { const o = new T.Mesh(this.geo(), m); o.castShadow = shadow; o.receiveShadow = true; return o; }

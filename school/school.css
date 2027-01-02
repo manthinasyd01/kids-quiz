@@ -71,7 +71,6 @@
 .sfizz.still i{animation:none;transform:translate(calc(var(--x)*3),calc(var(--y)*1))}
 .sheld svg{width:100%}
 /* lunch and play */
-.sbite{position:absolute;top:58%;width:10%;z-index:230;pointer-events:none;opacity:0}.sbite svg{width:100%}.sbite.in{opacity:1}.sbite[data-n="1"]{-webkit-mask:radial-gradient(circle at 92% 18%,transparent 30%,#000 31%);mask:radial-gradient(circle at 92% 18%,transparent 30%,#000 31%)}.sbite[data-n="2"]{-webkit-mask:radial-gradient(circle at 78% 30%,transparent 48%,#000 49%);mask:radial-gradient(circle at 78% 30%,transparent 48%,#000 49%)}.sbite[data-n="3"]{-webkit-mask:radial-gradient(circle at 60% 36%,transparent 62%,#000 63%);mask:radial-gradient(circle at 60% 36%,transparent 62%,#000 63%)}
 .sswing{position:absolute;width:12%;pointer-events:none;transform-origin:50% 0}.sswing svg{width:100%;overflow:visible}.sswing.riding{animation:sswing 1.900s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.8s)}
 .splank{transform-box:view-box;transform-origin:61px 73px;transform:rotate(-9deg)}.riding .splank{animation:splank 1.500s ease-in-out infinite alternate}
 .k-seesaw{margin-top:-8.500%}

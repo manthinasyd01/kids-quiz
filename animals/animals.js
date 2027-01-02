@@ -49,7 +49,7 @@ function play(box, api) {
   const jobs = new Set();
   const run = (dur, fn) => new Promise((res) => { const j = {t: 0, dur, fn, res, seq}; jobs.add(j); });
   const wait = (s) => run(s, null);
-  function runJobs(dt) { for (const j of jobs) { if (j.seq !== seq) { jobs.delete(j); continue; } j.t += dt; const k = Math.min(1, j.t / j.dur); if (j.fn) j.fn(k * k * (3 - 2 * k), k); if (k >= 1) { jobs.delete(j); j.res(); } } }
+  function runJobs(dt) { for (const j of jobs) { if (j.seq !== seq) { jobs.delete(j); continue; } j.t += dt; const k = Math.min(1, j.t / j.dur); let bad = false; if (j.fn) try { j.fn(k * k * (3 - 2 * k), k); } catch (e) { bad = true; setTimeout(() => { throw e; }); } if (k >= 1 || bad) { jobs.delete(j); j.res(); } } }
 
   /* ---------- sky and light */
   function paintSky() { const [a, b] = PLACES[place.id].sky, [c, d] = PLACES[place.id].night; q(".zday").style.background = `linear-gradient(${a}, ${b} 78%)`; q(".znight").style.background = `linear-gradient(${c}, ${d} 78%)`; q(".znight").style.opacity = night ? 1 : 0; root.classList.toggle("dark", night); place.sunBall.visible = !night; place.moon.visible = night; }

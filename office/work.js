@@ -1,5 +1,7 @@
 /* The office: a room of your own, and things to do at the desk. Work here is pretend play. Nothing can go wrong, and the team chooses things too.
    Scenes get (A, room, from): A is made in office.js. */
+import "../eat/how.js";
+import "../eat/flat.js";
 const HELLO = ["Good morning!", "I like your ideas!", "Shall we have a meeting?", "Tea time soon?", "Your desk looks great!", "I drew a robot today!"], KIDWORK = ["I'm helping!", "Can I press the buttons?", "I made you a paper hat!", "Your office is so cool!"], ME = ["Let's get to work!", "What shall we make today?", "I love my job!"];
 const JOBSTO = [["idea", "Have an idea", (A) => A.O.ICON.idea()], ["meet", "Meeting", (A) => A.O.ICON.meet()], ["pc", "Computer", (A) => A.O.ICON.screen(A.O.viewIn(A.D.desk.view, 0, 0, 150, 90))], ["call", "Phone", (A) => A.O.ICON.phone()], ["stamp", "Stamp papers", (A) => A.O.ICON.stamp()], ["snack", "Make drinks", (A) => A.O.ICON.cup()]];
 const sign = (A, x, y, s = 1) => { const co = A.D.co, o = A.O.draw, w = Math.max(90, 46 + co.n.length * 9.500); return o.G(x, y, s, o.R(-w / 2, -17, w, 34, co.c, 10) + o.G(-w / 2 + 19, 0, 2, A.C.SHAPES[co.logo](co.c2)) + `<text x="${w / 2 - (w - 38) / 2}" y="6" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="17" fill="${A.T.onCol(co.c)}">${A.esc(co.n)}</text>`); };
@@ -147,6 +149,13 @@ function snack(A, room) {
     + `<div class="oside"><h4 aria-level="3">${A.esc(A.name(to))} would like: ${nm(want).toLowerCase()}</h4>${A.opts("d", A.O.DRINKS, c.d, (k) => A.O.cupSvg({d: k, c: c.c}), "three")}<h4 aria-level="3">On top</h4>${A.opts("t", A.O.TOPS, c.t, (k) => A.O.cupSvg({d: c.d || "milk", t: k, c: c.c}), "small")}<h4 aria-level="3">Cup</h4>${A.dots("c", c.c, A.T.COLS.slice(0, 12), "Cup colours")}<button type="button" class="obtn main" data-do="give"${c.d ? "" : " disabled"}>Give it to ${A.esc(A.name(to))}</button></div>`;
   const keep = (q) => { const b = [...room.querySelectorAll("[data-do]")].find((x) => x.dataset.do === q); if (b && !b.disabled) b.focus({preventScroll: true}); };
   A.do = {for: (id) => { m.for = id; A.ding(1); again(); keep("for:" + id); A.hop(id); A.tell(nm(w[id]) + ", please!", `${A.name(id)}: ${nm(w[id])}, please!`); }, d: (k) => { c.d = k; [300, 340, 390, 450].forEach((f, i) => A.tone(f, .12, i * .08, "sine", .05)); again(); keep("d:" + k); }, t: (k) => { c.t = k; A.ding(3); again(); keep("t:" + k); }, c: (k) => { c.c = A.D.cup = k; A.save(); A.ding(1); again(); keep("c:" + k); },
-    give: () => { const ok = c.d === want.d && c.t === want.t; w[to] = roll(); m.cup = null; m.for = team[(team.indexOf(to) + 1) % team.length]; again(); keep("d:" + A.O.DRINKS[0][0]); A.chime(); A.say(to, A.pick(ok ? JUST : ODD)); }};
+    give: () => { const ok = c.d === want.d && c.t === want.t; m.sip = {id: to, cup: {...c}, n: 0, ok}; w[to] = roll(); m.cup = null; m.for = team[(team.indexOf(to) + 1) % team.length]; again(); keep("d:" + A.O.DRINKS[0][0]); A.chime(); }};
+  sip(A, room);
+}
+/* whoever was given a drink picks it up from the bar and drinks it. If the picture is drawn again half way (the next drink is being made), they carry on where they were */
+function sip(A, room) {
+  const p = A.mem.sip, el = p && [...room.querySelectorAll(".oact")].find((x) => x.dataset.who === p.id), f = el && el.querySelector(".chsvg"); if (!f) { A.mem.sip = null; return; }
+  const straw = p.cup.t === "straw", end = () => { if (A.mem.sip !== p) return; A.mem.sip = null; A.say(p.id, A.pick(p.ok ? JUST : ODD)); }, tall = A.tall(p.id);
+  const m = globalThis.KQEat.flat(f, {food: "drink", art: A.O.cupSvg(p.cup), arts: [p.cup, p.cup, {...p.cup, t: straw ? "straw" : "none"}, {c: p.cup.c, t: straw ? "straw" : "none"}].map(A.O.cupSvg), from: Math.min(2, p.n), straw, at: tall ? [50, 47, 34] : [50, 82, 35], over: {el, z: 245}, calm: A.calm, onSip: (i) => { p.n = i + 1; A.tone(420 + i * 40, .06, 0, "sine", .05); }, onDone: (ok) => { if (ok) end(); }}); if (!m) end();
 }
 export {work, idea, meet, pc, call, stamp, snack};

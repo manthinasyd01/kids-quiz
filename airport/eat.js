@@ -5,6 +5,7 @@ import {landOf} from "./lands.js";
 import {ICON} from "./airport.js";
 import {foodOf, foodCard, typeFood, feed, modelOf} from "./food.js";
 import {OOPS, YUCK, yuckModel} from "./oops.js";
+import {dine} from "../eat/eat.js";
 export async function make(a, arg) { const l = landOf(arg.id), m = await import(`./lands/${l.id}.js`); return new Table(a, l, m.default, arg); }
 const TY = .64, SEAT = .42;
 class Table extends Scene {
@@ -41,10 +42,11 @@ class Table extends Scene {
     const a = this.a, w = this.cur, m = yuckModel(y); if (w.busy) return; w.busy = true; this.who = w; this.pickd = null; a.tray([]); a.act([]); a.view(); a.say(`Ta-da! ${y[0]}!`); this.chef.f.act("cheer"); const from = new T.Vector3(this.chef.g.position.x - .3, 1, -.3), to = new T.Vector3(w.sx, TY + .01, .62); m.scale.setScalar(.22); this.scene.add(m); a.snd.swoosh();
     a.tween(.8, (t) => { m.position.lerpVectors(from, to, ease(t)); m.position.y += Math.sin(t * PI) * .35; m.rotation.y = t * 6; }, () => {
       m.rotation.y = 0; a.snd.tap(); w.f.face.look.set(0, -.6); const smoke = y[4] ? [.2, .7, 1.2, 1.8, 2.4] : []; for (const s of smoke) a.after(s, () => m.parent && a.burst(to.clone().add(new T.Vector3(0, .2, 0)), 2, ["#6b6776", "#8a8796"], {v: .1, up: .5, g: .2, s: .06, life: 1.6}));
-      a.after(.9, () => { w.chew = .5; this.noise(y[3]); }); a.after(1.5, () => { if (this.over) return; w.f.face.setMood("oh", 2.4); w.f.face.wide = 2; a.say(y[2], 3.6); a.kit.tone(300, .15, .1, "triangle", .08); a.kit.tone(220, .3, .28, "triangle", .08); this.we.forEach((q) => { if (q !== w) q.f.face.happy(2.6); }); this.chef.f.face.setMood("oh", 2);
+      /* one brave bite, and that is enough */
+      const soup = /soup|porridge/.test(y[0]); a.after(.3, () => { if (this.over) return; dine(w.f, m, {scene: this.scene, calm: a.calm, bites: 4, only: 1, chew: false, pull: false, alive: () => !this.over, how: soup ? {tool: "spoon", mode: "level"} : {tool: "fork", mode: "sweep"}, onPick: () => a.snd.tap(), onBite: () => { this.noise(y[3]); a.after(.45, yuk); }}); }); const yuk = () => { if (this.over) return; w.f.face.setMood("oh", 2.4); w.f.face.wide = 2; a.say(y[2], 3.6); a.kit.tone(300, .15, .1, "triangle", .08); a.kit.tone(220, .3, .28, "triangle", .08); this.we.forEach((q) => { if (q !== w) q.f.face.happy(2.6); }); this.chef.f.face.setMood("oh", 2);
         if (y[5]) { const p0 = m.position.clone(); a.tween(2.2, (t) => { m.position.set(p0.x + t * 3.6, TY + Math.abs(Math.sin(t * PI * 4)) * .45 * (1 - t * .3) - t * .55, p0.z + t * .5); m.scale.set(.22 * (1 + Math.sin(t * 25) * .12), .22 * (1 - Math.sin(t * 25) * .15), .22); }, null, .5); for (let i = 0; i < 4; i++) a.after(.5 + i * .55, () => this.noise("boing")); } else if (y[3] === "clonk") { a.tween(.6, (t) => { m.position.y = to.y + Math.abs(Math.sin(t * PI * 3)) * .1 * (1 - t); }); }
-        const turn = a.calm ? 0 : 1; a.tween(1.2, (t) => { w.g.rotation.y = Math.sin(t * PI * 6) * .16 * turn * (1 - t); }, () => { w.g.rotation.y = 0; }, .3); });
-      a.after(4.8, () => { if (this.over) return; a.say(pick(["Oops! I'll try again!", "Oops! Maybe a bit less cooking next time.", "Oops! Was it meant to do that?", "Oops! I'll read the recipe next time!"]), 3); this.chef.f.act("jump"); a.tween(.5, (t) => m.scale.setScalar(.22 * (1 - t) + .001), () => { m.removeFromParent(); m.traverse((o) => o.geometry && o.geometry.dispose()); w.busy = false; w.fed = 1; w.f.face.look.set(0, 0); this.oopsMenu(true); }, .4); });
+        const turn = a.calm ? 0 : 1; a.tween(1.2, (t) => { w.g.rotation.y = Math.sin(t * PI * 6) * .16 * turn * (1 - t); }, () => { w.g.rotation.y = 0; }, .3);
+      a.after(3.3, () => { if (this.over) return; a.say(pick(["Oops! I'll try again!", "Oops! Maybe a bit less cooking next time.", "Oops! Was it meant to do that?", "Oops! I'll read the recipe next time!"]), 3); this.chef.f.act("jump"); a.tween(.5, (t) => m.scale.setScalar(.22 * (1 - t) + .001), () => { m.removeFromParent(); m.traverse((o) => o.geometry && o.geometry.dispose()); w.busy = false; w.fed = 1; w.f.face.look.set(0, 0); this.oopsMenu(true); }, .4); }); };
     });
   }
   touches() { return [...(this.who ? [] : this.we.filter((w) => !w.busy && w !== this.cur).map((w) => ({n: `Food for ${w.name}`, tap: () => this.hit({hit: "we", o: w.g})}))), {n: "Say hi to the chef", tap: () => this.hit({hit: "chef", o: this.chef.g})}]; }

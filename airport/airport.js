@@ -94,7 +94,7 @@ class Trip {
   after(secs, fn) { return this.tween(.001, null, fn, secs); }
   frame(dt) {
     if (!this.alive()) { if (now === this && !this.kit.alive()) close(); return; } const at = this.at; if (!at) { this.st.scene = this.st.scene || new T.Scene(); return; } this.t += dt;
-    for (const w of [...this.tw]) { w.t += dt; if (w.t < 0) continue; const q = Math.min(1, w.t / w.len); w.fn && w.fn(q, dt); if (q >= 1) { const i = this.tw.indexOf(w); if (i >= 0) this.tw.splice(i, 1); w.done && w.done(); } if (this.at !== at) return; }
+    for (const w of [...this.tw]) { w.t += dt; if (w.t < 0) continue; const q = Math.min(1, w.t / w.len); let bad = false; if (w.fn) try { w.fn(q, dt); } catch (e) { bad = true; setTimeout(() => { throw e; }); } if (q >= 1 || bad) { const i = this.tw.indexOf(w); if (i >= 0) this.tw.splice(i, 1); w.done && w.done(); } if (this.at !== at) return; }
     at.step && at.step(dt, this.t); if (this.at !== at) return;
     const to = this.cam.to, c = this.camera; if (to) { if (!this.cam.pos) { this.cam.pos = to.pos.clone(); this.cam.look = to.look.clone(); } else { const k = this.calm ? 1 : 1 - Math.exp(-dt * this.cam.k); this.cam.pos.lerp(to.pos, k); this.cam.look.lerp(to.look, k); } c.position.copy(this.cam.pos); c.lookAt(this.cam.look); c.updateMatrixWorld(); }
     this.bits && this.bits.step(dt); if (this.jobs.length && !this.finger) { this.jobs.shift()(); }
